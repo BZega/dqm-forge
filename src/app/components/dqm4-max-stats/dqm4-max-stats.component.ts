@@ -1,14 +1,37 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, ElementRef, HostListener, Input, OnChanges, viewChild } from '@angular/core';
+import { DecimalPipe, PercentPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ModernMonster, Talent, Trait } from '../../data/dark-prince';
-import { StatName, statNames } from '../max-stats/max-stats';
+import { familyStatBonuses, StatName, statNames } from '../max-stats/max-stats';
 import { SearchableSelectComponent, SearchOption } from '../searchable-select/searchable-select.component';
-import { calculateDqm4MaxStats, calculateTalentBonuses, Dqm4StatOptions, getActionTrait, personalities,
-  Personality, rankPlusCaps, StatValues, TalentSelection, TalentStatProgression } from './dqm4-max-stats';
+import { calculateDqm4StatBreakdown, calculateTalentBonuses, Dqm4StatBreakdown, Dqm4StatOptions, personalities,
+  Personality, rankPlusCaps, StatCaps, StatValues, TalentSelection, TalentStatProgression } from './dqm4-max-stats';
+
+interface ContributionRow {
+  label: string;
+  description: string;
+  gains: StatCaps;
+  bonusPercent: StatValues;
+}
+
+interface CalculationRow {
+  label: string;
+  description: string;
+  values: StatCaps;
+  delta: boolean;
+}
+
+interface CalculatorPreview {
+  breakdown: Dqm4StatBreakdown;
+  ancestors: ContributionRow[];
+  talents: { name: string; bonuses: StatValues; hasBonuses: boolean }[];
+  talentBonuses: StatValues;
+  rows: CalculationRow[];
+}
 
 @Component({
   selector: 'app-dqm4-max-stats',
-  imports: [FormsModule, SearchableSelectComponent],
+  imports: [DecimalPipe, PercentPipe, FormsModule, SearchableSelectComponent],
   templateUrl: './dqm4-max-stats.component.html',
   styleUrls: ['../max-stats/max-stats.component.scss', './dqm4-max-stats.component.scss'],
 })
@@ -22,6 +45,9 @@ export class Dqm4MaxStatsComponent implements OnChanges {
   readonly personalities = Object.keys(personalities) as Personality[];
   readonly personalityOptions = this.personalities.map(personality => ({ value: personality, label: personality }));
   readonly statLabels: Record<StatName, string> = { hp: 'HP', mp: 'MP', attack: 'ATK', defense: 'DEF', agility: 'AGI', wisdom: 'WIS' };
+  readonly familyBoostMap = familyStatBonuses.map((stats, family) => ({
+    family, name: this.families[family], stats: stats.map(stat => this.statLabels[stat]),
+  }));
   monsterOptions: SearchOption<number | null>[] = [];
   talentOptions: SearchOption<number | null>[] = [];
   talentSlots: [TalentSelection, TalentSelection, TalentSelection] = [
@@ -38,7 +64,16 @@ export class Dqm4MaxStatsComponent implements OnChanges {
   };
   result: Record<StatName, number | null> | undefined;
   talentBonuses: StatValues | undefined;
+  preview: CalculatorPreview | undefined;
+  previewError = '';
   error = '';
+  private readonly breakdownDialog = viewChild<ElementRef<HTMLDialogElement>>('breakdownDialog');
+
+  @HostListener('window:hashchange')
+  closeBreakdown(): void {
+    const dialog = this.breakdownDialog()?.nativeElement;
+    if (dialog?.open) dialog.close();
+  }
 
   ngOnChanges(): void {
     if (!this.monsters.some(monster => monster.id === this.monsterId)) this.selectMonster(this.monsters[0]?.id ?? null);
@@ -89,6 +124,7 @@ export class Dqm4MaxStatsComponent implements OnChanges {
     this.result = undefined;
     this.talentBonuses = undefined;
     this.error = '';
+    this.updatePreview();
   }
 
   talentMaxPoints(id: number | null): number | undefined {
@@ -96,45 +132,81 @@ export class Dqm4MaxStatsComponent implements OnChanges {
   }
 
   selectTalent(index: number, id: number | null): void {
-    this.clearResult();
     const slot = this.talentSlots[index];
     slot.talentId = id;
     if (id === null) {
       slot.points = 0;
+      this.clearResult();
       return;
     }
     const max = this.talentMaxPoints(id);
     if (max === undefined) {
       slot.points = 0;
+      this.clearResult();
       this.error = `No point data for talent #${id}.`;
       return;
     }
     slot.points = max;
+    this.clearResult();
   }
 
   calculate(): void {
-    const monster = this.monster;
-    if (!monster) {
-      this.result = undefined;
-      this.talentBonuses = undefined;
-      this.error = 'Select a monster.';
-      return;
-    }
-    try {
-      const talentBonuses = calculateTalentBonuses(this.talentSlots, this.talentProgressions, this.traits);
-      const extraBonuses = { ...this.options.extraBonuses };
-      for (const stat of statNames) extraBonuses[stat] += talentBonuses[stat];
-      this.result = calculateDqm4MaxStats(monster, { ...this.options, extraBonuses });
-      this.talentBonuses = talentBonuses;
+    this.result = undefined;
+    this.talentBonuses = undefined;
+    this.updatePreview();
+    if (this.preview) {
+      this.result = this.preview.breakdown.values;
+      this.talentBonuses = this.preview.talentBonuses;
       this.error = '';
-    } catch (error) {
-      this.result = undefined;
-      this.talentBonuses = undefined;
-      this.error = error instanceof Error ? error.message : 'Unable to calculate stats.';
+    } else {
+      this.error = this.previewError || 'Select a monster.';
     }
   }
 
-  get actionTrait(): string {
-    return this.monster ? getActionTrait(this.monster, this.options.size).name : 'None';
+  private updatePreview(): void {
+    this.preview = undefined;
+    this.previewError = '';
+    const monster = this.monster;
+    if (!monster) return;
+    try {
+      const talents = this.talentSlots.map(slot => {
+        const bonuses = calculateTalentBonuses([slot], this.talentProgressions, this.traits);
+        const talent = this.talents.find(item => item.id === slot.talentId);
+        if (slot.talentId !== null && !talent) throw new Error(`Missing talent #${slot.talentId}.`);
+        return { name: talent?.name ?? 'None', bonuses, hasBonuses: statNames.some(stat => bonuses[stat] !== 0) };
+      });
+      const talentBonuses: StatValues = { hp: 0, mp: 0, attack: 0, defense: 0, agility: 0, wisdom: 0 };
+      for (const talent of talents) for (const stat of statNames) talentBonuses[stat] += talent.bonuses[stat];
+      const extraBonuses = { ...this.options.extraBonuses };
+      for (const stat of statNames) extraBonuses[stat] += talentBonuses[stat];
+      const breakdown = calculateDqm4StatBreakdown(monster, { ...this.options, extraBonuses });
+      const ancestors: ContributionRow[] = [
+        ...breakdown.parents.map((row, index) => ({
+          label: `Parent ${index + 1}: ${this.families[row.family]}`,
+          description: row.family === 0 ? 'No family bonus' : `${row.coefficientPercent}% coefficient per matching stat`,
+          gains: row.gains, bonusPercent: row.bonusPercent,
+        })),
+        ...breakdown.grandparents.map((row, index) => ({
+          label: `Grandparent ${index + 1}: ${this.families[row.family]}`,
+          description: row.family === 0 ? 'No family bonus' : `${row.coefficientPercent}% coefficient per matching stat`,
+          gains: row.gains, bonusPercent: row.bonusPercent,
+        })),
+      ];
+      this.preview = {
+        breakdown, ancestors, talents, talentBonuses,
+        rows: [
+          { label: 'Base species cap', description: 'Before any modifiers', values: breakdown.base, delta: false },
+          { label: 'Ancestry', description: 'Parents, grandparents, and diversity bonus', values: breakdown.ancestryGains, delta: true },
+          { label: 'Size', description: this.options.size === 'large' ? 'HP/MP 150%; other stats 110%' : 'Small: all stats 100%', values: breakdown.sizeAdjustment, delta: true },
+          { label: 'Action trait', description: `${breakdown.action.name}: retain ${breakdown.action.multiplier * 100}% of scaled caps`, values: breakdown.actionAdjustment, delta: true },
+          { label: 'Rounding', description: 'Round down after all multipliers', values: breakdown.roundingAdjustment, delta: true },
+          { label: 'Personality', description: this.options.personality, values: breakdown.personality, delta: true },
+          { label: 'Talents', description: 'Total unlocked flat stat-cap boosts', values: talentBonuses, delta: true },
+          { label: 'Equipment and other', description: 'Your additional flat modifiers', values: this.options.extraBonuses, delta: true },
+        ],
+      };
+    } catch (error) {
+      this.previewError = error instanceof Error ? error.message : 'Unable to preview stats.';
+    }
   }
 }

@@ -122,7 +122,12 @@ describe('AppComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(tool.querySelector('.stat-grid')!.textContent).toContain('1904');
-    expect(tool.textContent).toContain('hp +200');
+    const dialog = tool.querySelector('#dqm4-stat-breakdown') as HTMLDialogElement;
+    dialog.showModal = vi.fn(() => { dialog.open = true; });
+    dialog.close = vi.fn(() => { dialog.open = false; });
+    (tool.querySelector('[aria-controls="dqm4-stat-breakdown"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(tool.querySelector('[aria-label="Total talent stat boosts"] dd')!.textContent).toBe('+200');
   });
 
   it('searches DQM3 max-stat monsters by keyboard and updates the selected profile', async () => {

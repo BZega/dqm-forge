@@ -26,9 +26,9 @@
           [(value)]="options.personality" (valueChange)="clearResult()" />
       </div>
     </div>
-    <div class="personality-summary" aria-live="polite" aria-atomic="true">
+    <div class="personality-summary bonus-summary" aria-live="polite" aria-atomic="true">
       <p>{{ options.personality }} stat cap changes</p>
-      <dl class="personality-stats">
+      <dl class="personality-stats contribution-stats">
         @for (change of personalityChanges; track change.stat) {
           <div [class.increase]="change.value > 0" [class.decrease]="change.value < 0">
             <dt>{{ statLabels[change.stat] }}</dt>
@@ -38,7 +38,10 @@
       </dl>
       <small>Positive values increase the cap; negative values decrease it. 0 means no change.</small>
     </div>
-    <p class="hint">Action trait: {{ actionTrait }} (automatically selected from this monster's {{ options.size }}-size traits).</p>
+    @if (preview; as current) {
+      <p class="hint">Action trait: {{ current.breakdown.action.name }} (automatically selected from this monster's {{ options.size }}-size traits).
+        Retains {{ current.breakdown.action.multiplier | percent:'1.0-2' }} of scaled caps.</p>
+    }
 
     <div class="group-heading"><span>02</span><h4>Parents</h4><small>FAMILY</small></div>
     <div class="grandparent-grid">
@@ -60,7 +63,7 @@
         </div>
       }
     </div>
-    <p class="hint">Unknown families add no bonus. Four different known grandparent families add a bonus to every stat.</p>
+    <p class="hint">Unknown families add no bonus. Four different known grandparent families add a bonus to every stat. View the stat breakdown for details.</p>
 
     <div class="group-heading"><span>04</span><h4>Talents</h4><small>UP TO THREE</small></div>
     <p class="hint">Selected talents start at their maximum points. Adjust points to include only unlocked stat bonuses.</p>
@@ -89,26 +92,165 @@
       }
     </div>
     <button class="button button--primary calculate-button" type="button" (click)="calculate()">Calculate max stats <span aria-hidden="true">&rarr;</span></button>
-    @if (error) { <p class="alert" role="alert">{{ error }}</p> }
+    @if (error || previewError) { <p class="alert" role="alert">{{ error || previewError }}</p> }
   </section>
 
   @if (monster; as selected) {
     <section class="surface result-card" aria-labelledby="dqm4-stat-result-heading">
       <div class="result-top">
-        <div class="result-topline"><span class="overline">{{ result ? 'CALCULATED POTENTIAL' : 'MONSTER PROFILE' }}</span><span class="profile-index">#{{ selected.id }}</span></div>
+        <div class="result-topline"><span class="overline">{{ result ? 'CALCULATED POTENTIAL' : 'LIVE STAT PREVIEW' }}</span><span class="profile-index">#{{ selected.id }}</span></div>
         <div class="profile-name"><div><p class="overline">THE WITHERED WORLD</p><h3 id="dqm4-stat-result-heading">{{ selected.name }}</h3></div><span class="tag">RANK {{ selected.rank }}</span></div>
       </div>
       <div class="result-bottom">
-        <div class="surface-header"><div><h3>Maximum stats</h3><p>{{ result ? 'Estimated from your selections' : 'Base species caps before modifiers' }}</p></div><span class="stat-state">{{ result ? 'CALCULATED' : 'BASE' }}</span></div>
-        <dl class="stat-grid">
-          @for (stat of statNames; track stat) {
-            <div class="stat-tile"><dt>{{ stat }}</dt><dd>{{ (result ? result[stat] : selected.maxStat[stat]) ?? 'Unavailable' }}</dd></div>
+        @if (preview; as current) {
+          <div class="surface-header"><div><h3>Maximum stats</h3><p>Updates live from your current selections.</p></div><span class="stat-state">{{ result ? 'CALCULATED' : 'PREVIEW' }}</span></div>
+          <dl class="stat-grid">
+            @for (stat of statNames; track stat) {
+              <div class="stat-tile"><dt>{{ stat }}</dt><dd>{{ current.breakdown.values[stat] ?? 'Unavailable' }}</dd></div>
+            }
+          </dl>
+
+          <button class="button button--secondary breakdown-toggle" type="button" aria-haspopup="dialog"
+            aria-controls="dqm4-stat-breakdown" (click)="breakdownDialog.showModal()">
+            View stat breakdown
+          </button>
+          <dialog #breakdownDialog class="breakdown-modal" id="dqm4-stat-breakdown" aria-modal="true"
+            aria-labelledby="dqm4-breakdown-heading" aria-describedby="dqm4-breakdown-note"
+            (keydown.escape)="closeBreakdown(); $event.preventDefault(); $event.stopPropagation()">
+          <header class="modal-header surface-header">
+            <div><h3 id="dqm4-breakdown-heading">Stat boost breakdown</h3><p>{{ selected.name }}</p></div>
+            <button class="button button--secondary modal-close" type="button" autofocus aria-label="Close stat breakdown" (click)="closeBreakdown()">&times;</button>
+          </header>
+          <div class="modal-body">
+          <h4 class="breakdown-heading">How the fields combine</h4>
+          <p class="hint" id="dqm4-breakdown-note">Read-only reference for the current selections. Percentage effects are shown as percentages; fixed bonuses and final caps are labelled as stat points.</p>
+          <ol class="formula-flow" aria-label="Stat cap calculation order">
+            <li><span>1</span><div><strong>Species base cap</strong><small>The selected monster's starting cap for each stat.</small></div></li>
+            <li><span>2</span><div><strong>100% + ancestry boost at +{{ options.plus }}</strong><small>Add parent, grandparent, and four-family coefficients, then scale them by the plus value.</small></div></li>
+            <li><span>3</span><div><strong>&times; Size</strong><small>{{ options.size === 'large' ? 'Large' : 'Small' }}:
+              HP/MP {{ current.breakdown.sizeMultipliers.hp | percent:'1.0-2' }} of the ancestry-adjusted cap;
+              other stats {{ current.breakdown.sizeMultipliers.attack | percent:'1.0-2' }}.</small></div></li>
+            <li><span>4</span><div><strong>&times; Action trait</strong><small>{{ current.breakdown.action.name }}:
+              retain {{ current.breakdown.action.multiplier | percent:'1.0-2' }} of scaled caps.</small></div></li>
+            <li><span>5</span><div><strong>Round down</strong><small>Round once, after ancestry, size, and action multipliers.</small></div></li>
+            <li><span>6</span><div><strong>+ Flat bonuses &rarr; Final cap</strong><small>Add personality, unlocked talent boosts, equipment, and other modifiers.</small></div></li>
+          </ol>
+
+          <h4 class="breakdown-heading">Monster family boost map</h4>
+          <p class="hint">The arrows show which base stats each family boosts.
+            Parents contribute +{{ current.breakdown.parents[0].coefficientPercent | number:'1.0-2' }}% &times; plus value;
+            grandparents contribute +{{ current.breakdown.grandparents[0].coefficientPercent | number:'1.0-2' }}% &times; plus value to the listed stats.</p>
+          <div class="family-boost-map" role="list" aria-label="Monster family stat boost map">
+            @for (family of familyBoostMap; track family.family) {
+              <div class="family-map-row" role="listitem">
+                <span [class]="'family-pill family-' + family.family">{{ family.name }}</span>
+                <span class="family-map-arrow" aria-hidden="true">&rarr;</span>
+                <span class="family-map-stats">
+                  @for (stat of family.stats; track stat) { <span class="pill">{{ stat }}</span> }
+                  @empty { <span>No family bonus</span> }
+                </span>
+              </div>
+            }
+          </div>
+          <div class="diversity-summary" [class.active]="current.breakdown.diversity.active" role="status">
+            <strong>Four-family bonus: {{ current.breakdown.diversity.active ? 'Active' : 'Inactive' }}</strong>
+            <span>{{ current.breakdown.diversity.distinctFamilies }} / 4 distinct known grandparent families.</span>
+            @if (current.breakdown.diversity.active) {
+              <span>+{{ current.breakdown.diversity.coefficientPercent | number:'1.0-2' }}% &times; +{{ options.plus }}
+                = +{{ current.breakdown.diversity.bonusPercent | number:'1.0-2' }}% to every base cap, in addition to each grandparent's own bonus.</span>
+            } @else {
+              <span>Select four different known families to activate the extra bonus.</span>
+            }
+          </div>
+
+          <h4 class="breakdown-heading">Family contributions at +{{ options.plus }}</h4>
+          <p class="hint">Each cell shows the percentage boost to the base cap, with the equivalent stat-point gain underneath. These gains add together <strong>before</strong> size, action traits, and rounding; they are not separate final-cap increases.</p>
+          <div class="table-scroll">
+            <table class="contribution-table">
+              <caption class="visually-hidden">Parent, grandparent, and four-family contributions before size and action multipliers</caption>
+              <thead><tr><th scope="col">Source</th>@for (stat of statNames; track stat) { <th scope="col">{{ statLabels[stat] }}</th> }</tr></thead>
+              <tbody>
+                @for (row of current.ancestors; track row.label) {
+                  <tr><th scope="row">{{ row.label }}<small>{{ row.description }}</small></th>
+                    @for (stat of statNames; track stat) {
+                      <td>+{{ row.bonusPercent[stat] | number:'1.0-2' }}%
+                        <small>@if (row.gains[stat] !== null) { +{{ row.gains[stat] | number:'1.0-6' }} points } @else { Unavailable }</small>
+                      </td>
+                    }
+                  </tr>
+                }
+                <tr [class.bonus-active]="current.breakdown.diversity.active">
+                  <th scope="row">Four-family bonus<small>{{ current.breakdown.diversity.active ? 'Active' : 'Inactive' }} &mdash; {{ current.breakdown.diversity.distinctFamilies }}/4 distinct families</small></th>
+                  @for (stat of statNames; track stat) {
+                    <td>+{{ current.breakdown.diversity.bonusPercent | number:'1.0-2' }}%
+                      <small>@if (current.breakdown.diversity.gains[stat] !== null) { +{{ current.breakdown.diversity.gains[stat] | number:'1.0-6' }} points } @else { Unavailable }</small>
+                    </td>
+                  }
+                </tr>
+                <tr class="total-row"><th scope="row">Total ancestry gain<small>All family contributions combined</small></th>
+                  @for (stat of statNames; track stat) {
+                    <td>+{{ current.breakdown.ancestryPercent[stat] | number:'1.0-2' }}%
+                      <small>@if (current.breakdown.ancestryGains[stat] !== null) { +{{ current.breakdown.ancestryGains[stat] | number:'1.0-6' }} points } @else { Unavailable }</small>
+                    </td>
+                  }
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="breakdown-heading">Talent boosts in stat points</h4>
+          @for (talent of current.talents; track $index; let index = $index) {
+            @if (talentSlots[index].talentId !== null) {
+              <div class="talent-contribution bonus-summary">
+                <p>{{ talent.name }} at {{ talentSlots[index].points }} points: flat stat-cap boosts</p>
+                <dl class="contribution-stats" [attr.aria-label]="'Talent ' + (index + 1) + ' stat boosts'">
+                  @for (stat of statNames; track stat) {
+                    <div><dt>{{ statLabels[stat] }}</dt><dd>{{ talent.bonuses[stat] > 0 ? '+' : '' }}{{ talent.bonuses[stat] }}</dd></div>
+                  }
+                </dl>
+                @if (!talent.hasBonuses) {
+                  <small>No unlocked flat stat-cap boosts at these points. Skills and other combat effects are not included in this calculator.</small>
+                }
+              </div>
+            }
           }
-        </dl>
-        @if (talentBonuses; as bonuses) {
-          <p class="hint">Talent bonuses:
-            @for (stat of statNames; track stat; let last = $last) { {{ stat }} +{{ bonuses[stat] }}{{ last ? '' : ', ' }} }
-          </p>
+          <div class="bonus-summary">
+            <p>Total talent boosts in stat points</p>
+            <dl class="contribution-stats" aria-label="Total talent stat boosts">
+              @for (stat of statNames; track stat) {
+                <div><dt>{{ statLabels[stat] }}</dt><dd>{{ current.talentBonuses[stat] > 0 ? '+' : '' }}{{ current.talentBonuses[stat] }}</dd></div>
+              }
+            </dl>
+            <small>All unlocked stat boosts are added, including repeated unlocks. These flat bonuses are applied after rounding and are not multiplied by ancestry, size, or action traits.</small>
+          </div>
+
+          <h4 class="breakdown-heading">From base cap to final cap</h4>
+          <p class="hint">Values in this table are stat points, not multipliers. Add each signed adjustment to the base cap. The rounding row accounts for fractions removed before flat bonuses are added.</p>
+          <div class="table-scroll">
+            <table class="contribution-table calculation-table">
+              <caption class="visually-hidden">Reconciliation of each estimated final stat cap</caption>
+              <thead><tr><th scope="col">Step</th>@for (stat of statNames; track stat) { <th scope="col">{{ statLabels[stat] }}</th> }</tr></thead>
+              <tbody>
+                @for (row of current.rows; track row.label) {
+                  <tr><th scope="row">{{ row.label }}<small>{{ row.description }}</small></th>
+                    @for (stat of statNames; track stat) {
+                      @let value = row.values[stat];
+                      <td>@if (value !== null) {
+                        {{ row.delta && value > 0 ? '+' : '' }}{{ value | number:'1.0-6' }}
+                      } @else { Unavailable }</td>
+                    }
+                  </tr>
+                }
+                <tr class="total-row"><th scope="row">Final estimated cap</th>
+                  @for (stat of statNames; track stat) { <td>{{ current.breakdown.values[stat] ?? 'Unavailable' }}</td> }
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+          </dialog>
+        } @else {
+          <p class="hint">Correct the invalid fields to see the live caps and contribution breakdown.</p>
         }
         <p class="result-note">Results are estimates based on currently documented mechanics. Unavailable base stats cannot be calculated.</p>
       </div>

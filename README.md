@@ -68,6 +68,19 @@ documented mechanics and do not account for unverified global stat clamps.
 The selected personality's increases and decreases are shown immediately
 below the settings, with signed cap changes for all six stats (+100, +200,
 -100, or 0 for unchanged).
+The **View stat breakdown** button opens a read-only modal while keeping the
+main form compact. It includes a numbered formula diagram, a family-to-stat
+boost map, per-parent and per-grandparent gains, and the four-family bonus
+status. Family gains are shown as percentages before size and action
+multipliers, with equivalent stat points underneath. Size and action factors
+also use percentages (for example, 150% and 80%, not 1.5 and 0.8).
+Use the close button or **Escape** to dismiss the modal; keyboard focus
+stays inside it while open and returns to its opener when closed.
+Each talent shows its flat stat-point boosts at the chosen points, plus a combined total;
+these boosts are applied only once, after rounding. A reconciliation table
+shows the base caps, signed ancestry/size/action/rounding adjustments,
+personality, talents, equipment, and final estimates. Invalid input hides the
+preview and displays an error rather than retaining stale totals.
 See the [family bonus worked example](https://gamewith.ai/dragon-quest-monsters-the-withered-world/en/articles/family-bonus),
 [stat calculator guide](https://gamewith.ai/dragon-quest-monsters-the-withered-world/en/stat-calculator),
 [plus value limits](https://meowdb.com/db/dragon-quest-monsters-withered-world/mechanics/plus-values),

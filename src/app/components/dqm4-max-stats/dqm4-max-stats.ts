@@ -2,7 +2,41 @@ import { ModernMonster, Trait } from '../../data/dark-prince';
 import { familyStatBonuses, StatName, statNames } from '../max-stats/max-stats';
 
 export type StatValues = Record<StatName, number>;
+export type StatCaps = Record<StatName, number | null>;
 type PersonalityValues = readonly [number, number, number, number, number, number];
+
+const zeroStats = (): StatValues => ({ hp: 0, mp: 0, attack: 0, defense: 0, agility: 0, wisdom: 0 });
+
+export interface FamilyContribution {
+  family: number;
+  coefficientPercent: number;
+  units: StatValues;
+  bonusPercent: StatValues;
+  gains: StatCaps;
+}
+
+export interface Dqm4StatBreakdown {
+  base: StatCaps;
+  parents: FamilyContribution[];
+  grandparents: FamilyContribution[];
+  diversity: {
+    active: boolean;
+    distinctFamilies: number;
+    coefficientPercent: number;
+    bonusPercent: number;
+    gains: StatCaps;
+  };
+  ancestryPercent: StatValues;
+  ancestryGains: StatCaps;
+  sizeMultipliers: StatValues;
+  sizeAdjustment: StatCaps;
+  action: { name: string; multiplier: number };
+  actionAdjustment: StatCaps;
+  roundingAdjustment: StatCaps;
+  personality: StatValues;
+  rounded: StatCaps;
+  values: StatCaps;
+}
 
 export const personalities = {
   Professional: [0, 0, 0, 0, 0, 0],
@@ -55,7 +89,7 @@ export function calculateTalentBonuses(
 ): StatValues {
   const progressById = new Map(progressions.map(item => [item.talentId, item]));
   const traitsById = new Map(traits.map(trait => [trait.id, trait]));
-  const bonuses: StatValues = { hp: 0, mp: 0, attack: 0, defense: 0, agility: 0, wisdom: 0 };
+  const bonuses = zeroStats();
   for (const selection of selections) {
     if (selection.talentId === null) continue;
     const progression = progressById.get(selection.talentId);
@@ -86,7 +120,11 @@ export function getActionTrait(monster: ModernMonster, size: Dqm4StatOptions['si
   return actions.length ? actionTraits[actions[0].id] : { name: 'None', multiplier: 10 };
 }
 
-export function calculateDqm4MaxStats(monster: ModernMonster, options: Dqm4StatOptions): Record<StatName, number | null> {
+export function calculateDqm4MaxStats(monster: ModernMonster, options: Dqm4StatOptions): StatCaps {
+  return calculateDqm4StatBreakdown(monster, options).values;
+}
+
+export function calculateDqm4StatBreakdown(monster: ModernMonster, options: Dqm4StatOptions): Dqm4StatBreakdown {
   const cap = rankPlusCaps[monster.rank];
   if (cap === undefined) throw new Error(`Unknown monster rank: ${monster.rank}.`);
   if (!Number.isInteger(options.plus) || options.plus < 0 || options.plus > cap) {
@@ -102,24 +140,83 @@ export function calculateDqm4MaxStats(monster: ModernMonster, options: Dqm4StatO
   }
   const action = getActionTrait(monster, options.size);
   const differentFamilies = options.grandparents.every(type => type !== 0) && new Set(options.grandparents).size === 4;
-  const result = {} as Record<StatName, number | null>;
-
-  for (const [index, stat] of statNames.entries()) {
+  const base: StatCaps = zeroStats();
+  for (const stat of statNames) {
     const raw = monster.maxStat[stat];
     if (raw === null) {
-      result[stat] = null;
-      continue;
+      base[stat] = null;
+    } else {
+      const value = Number(raw);
+      if (!Number.isSafeInteger(value) || value <= 0) throw new Error(`Invalid base ${stat} stat for ${monster.name}.`);
+      base[stat] = value;
     }
-    const base = Number(raw);
-    if (!Number.isSafeInteger(base) || base <= 0) throw new Error(`Invalid base ${stat} stat for ${monster.name}.`);
-    const familyUnits = options.grandparents.reduce((total, type) => total + (familyStatBonuses[type].includes(stat) ? 1 : 0), 0) +
-      options.parents.reduce((total, type) => total + (familyStatBonuses[type].includes(stat) ? 2 : 0), 0) +
+  }
+
+  const contribution = (family: number, coefficientUnits: number): FamilyContribution => {
+    const units = zeroStats();
+    const bonusPercent = zeroStats();
+    const gains: StatCaps = zeroStats();
+    for (const stat of statNames) {
+      units[stat] = familyStatBonuses[family].includes(stat) ? coefficientUnits : 0;
+      bonusPercent[stat] = units[stat] * options.plus / 50;
+      const cap = base[stat];
+      gains[stat] = cap === null ? null : cap * units[stat] * options.plus / 5000;
+    }
+    return { family, coefficientPercent: coefficientUnits / 50, units, bonusPercent, gains };
+  };
+  const parents = options.parents.map(family => contribution(family, 2));
+  const grandparents = options.grandparents.map(family => contribution(family, 1));
+  const diversityGains: StatCaps = zeroStats();
+  const ancestryPercent = zeroStats();
+  const ancestryGains: StatCaps = zeroStats();
+  const sizeMultipliers = zeroStats();
+  const sizeAdjustment: StatCaps = zeroStats();
+  const actionAdjustment: StatCaps = zeroStats();
+  const roundingAdjustment: StatCaps = zeroStats();
+  const personality = zeroStats();
+  const rounded: StatCaps = zeroStats();
+  const values: StatCaps = zeroStats();
+
+  for (const [index, stat] of statNames.entries()) {
+    const familyUnits = [...parents, ...grandparents].reduce((total, row) => total + row.units[stat], 0) +
       (differentFamilies ? 2 : 0);
     const sizeMultiplier = options.size === 'large' ? (stat === 'hp' || stat === 'mp' ? 15 : 11) : 10;
-    const scaled = Math.floor(base * (5000 + familyUnits * options.plus) * sizeMultiplier * action.multiplier / 500000);
-    const value = scaled + personalities[options.personality][index] * 100 + options.extraBonuses[stat];
+    ancestryPercent[stat] = familyUnits * options.plus / 50;
+    sizeMultipliers[stat] = sizeMultiplier / 10;
+    personality[stat] = personalities[options.personality][index] * 100;
+    const cap = base[stat];
+    if (cap === null) {
+      diversityGains[stat] = ancestryGains[stat] = sizeAdjustment[stat] = actionAdjustment[stat] =
+        roundingAdjustment[stat] = rounded[stat] = values[stat] = null;
+      continue;
+    }
+    diversityGains[stat] = cap * (differentFamilies ? 2 : 0) * options.plus / 5000;
+    ancestryGains[stat] = cap * familyUnits * options.plus / 5000;
+    const ancestryNumerator = cap * (5000 + familyUnits * options.plus);
+    const afterAncestry = ancestryNumerator / 5000;
+    const afterSize = ancestryNumerator * sizeMultiplier / 50000;
+    // Keep the original integer-scaled expression so the explanation cannot change rounding.
+    const beforeRounding = ancestryNumerator * sizeMultiplier * action.multiplier / 500000;
+    const scaled = Math.floor(beforeRounding);
+    sizeAdjustment[stat] = afterSize - afterAncestry;
+    actionAdjustment[stat] = beforeRounding - afterSize;
+    roundingAdjustment[stat] = scaled - beforeRounding;
+    rounded[stat] = scaled;
+    const value = scaled + personality[stat] + options.extraBonuses[stat];
     if (!Number.isSafeInteger(value)) throw new Error(`Calculated ${stat} exceeds the supported number range.`);
-    result[stat] = value;
+    values[stat] = value;
   }
-  return result;
+  return {
+    base, parents, grandparents,
+    diversity: {
+      active: differentFamilies,
+      distinctFamilies: new Set(options.grandparents.filter(family => family !== 0)).size,
+      coefficientPercent: 2 / 50,
+      bonusPercent: differentFamilies ? 2 * options.plus / 50 : 0,
+      gains: diversityGains,
+    },
+    ancestryPercent, ancestryGains, sizeMultipliers, sizeAdjustment,
+    action: { name: action.name, multiplier: action.multiplier / 10 },
+    actionAdjustment, roundingAdjustment, personality, rounded, values,
+  };
 }
