@@ -8,10 +8,7 @@
       <div class="selection-heading"><span class="selection-icon">01</span><div><h4>Your monsters</h4><p>Add duplicates separately.</p></div><span class="selection-count">{{ availableMonsters.length }}</span></div>
       <div class="field"><label for="team-available">AVAILABLE MONSTER</label>
         <div class="add-row">
-          <select class="control" id="team-available" [(ngModel)]="available">
-            <option value="">Select a monster</option>
-            @for (name of names; track name) { <option [value]="name">{{ name }}</option> }
-          </select>
+          <app-searchable-select inputId="team-available" [options]="monsterOptions" [emptyValue]="''" [(value)]="available" />
           <button class="button button--secondary" type="button" (click)="addAvailable()" [disabled]="!available" aria-label="Add available monster">+ Add</button>
         </div>
       </div>
@@ -28,10 +25,8 @@
       <div class="selection-heading"><span class="selection-icon">02</span><div><h4>Your targets</h4><p>Choose the monsters you want.</p></div><span class="selection-count">{{ targetMonsters.length }}/3</span></div>
       <div class="field"><label for="team-target">TARGET MONSTER</label>
         <div class="add-row">
-          <select class="control" id="team-target" [(ngModel)]="target" [disabled]="targetMonsters.length >= 3">
-            <option value="">Select a monster</option>
-            @for (name of names; track name) { <option [value]="name">{{ name }}</option> }
-          </select>
+          <app-searchable-select inputId="team-target" [options]="monsterOptions" [emptyValue]="''"
+            [(value)]="target" [disabled]="targetMonsters.length >= 3" />
           <button class="button button--secondary" type="button" (click)="addTarget()" [disabled]="!target || targetMonsters.length >= 3 || targetMonsters.includes(target)" aria-label="Add target monster">+ Add</button>
         </div>
       </div>

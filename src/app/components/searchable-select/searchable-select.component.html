@@ -1,0 +1,15 @@
+<input #searchInput class="control" type="text" role="combobox" autocomplete="off" [id]="inputId()"
+  aria-autocomplete="list" aria-haspopup="listbox" [attr.aria-expanded]="isOpen()" [attr.aria-controls]="listId()"
+  [attr.aria-activedescendant]="activeId()" [placeholder]="placeholder()" [disabled]="disabled()" [value]="text()"
+  (focus)="open(); searchInput.select()" (click)="isOpen() || open()" (input)="onInput(searchInput.value)" (keydown)="onKeydown($event)" (blur)="close()">
+@if (isOpen()) {
+  <div class="options" role="listbox" [id]="listId()" aria-label="Matching options">
+    @for (option of filtered(); track option.value; let index = $index) {
+      <div #optionElement class="option" role="option" [id]="listId() + '-' + index"
+        [class.active]="index === activeIndex()" [attr.aria-selected]="option.value === value()"
+        (mouseenter)="activeIndex.set(index)" (mousedown)="$event.preventDefault()" (click)="choose(option)">{{ option.label || 'None' }}</div>
+    } @empty {
+      <div class="no-matches" role="status">No matches found.</div>
+    }
+  </div>
+}

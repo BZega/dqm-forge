@@ -7,18 +7,14 @@
     <div class="fields">
       <div class="field">
         <label for="available">AVAILABLE MONSTER</label>
-        <select class="control" id="available" [(ngModel)]="available" (ngModelChange)="results = undefined; error = ''">
-          <option value="">Select a monster</option>
-          @for (name of names; track name) { <option [value]="name">{{ name }}</option> }
-        </select>
+        <app-searchable-select inputId="available" [options]="monsterOptions" [emptyValue]="''"
+          [(value)]="available" (valueChange)="results = undefined; error = ''" />
       </div>
       <div class="connection" aria-hidden="true"><span>+</span><i></i></div>
       <div class="field">
         <label for="target">TARGET MONSTER</label>
-        <select class="control" id="target" [(ngModel)]="target" (ngModelChange)="results = undefined; error = ''">
-          <option value="">Select a monster</option>
-          @for (name of names; track name) { <option [value]="name">{{ name }}</option> }
-        </select>
+        <app-searchable-select inputId="target" [options]="monsterOptions" [emptyValue]="''"
+          [(value)]="target" (valueChange)="results = undefined; error = ''" />
       </div>
       <label class="mode-control">
         <input type="checkbox" [(ngModel)]="direct" (ngModelChange)="results = undefined; error = ''">

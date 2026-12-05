@@ -26,10 +26,7 @@
     </fieldset>
     <div class="filter-group field">
       <label [for]="game() + '-skill-attribute'">Attribute</label>
-      <select class="control" [id]="game() + '-skill-attribute'" [ngModel]="attribute()" (ngModelChange)="attribute.set($event)">
-        <option value="">Any attribute</option>
-        @for (item of attributes(); track item) { <option [value]="item">{{ item }}</option> }
-      </select>
+      <app-searchable-select [inputId]="game() + '-skill-attribute'" [options]="attributeOptions()" [(value)]="attribute" />
     </div>
     <div class="filter-group field">
       <label [for]="game() + '-skill-attack-type'">Attack type</label>

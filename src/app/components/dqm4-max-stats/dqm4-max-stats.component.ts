@@ -2,12 +2,13 @@ import { Component, Input, OnChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ModernMonster, Talent, Trait } from '../../data/dark-prince';
 import { StatName, statNames } from '../max-stats/max-stats';
+import { SearchableSelectComponent, SearchOption } from '../searchable-select/searchable-select.component';
 import { calculateDqm4MaxStats, calculateTalentBonuses, Dqm4StatOptions, getActionTrait, personalities,
   Personality, rankPlusCaps, StatValues, TalentSelection, TalentStatProgression } from './dqm4-max-stats';
 
 @Component({
   selector: 'app-dqm4-max-stats',
-  imports: [FormsModule],
+  imports: [FormsModule, SearchableSelectComponent],
   templateUrl: './dqm4-max-stats.component.html',
   styleUrls: ['../max-stats/max-stats.component.scss', './dqm4-max-stats.component.scss'],
 })
@@ -19,11 +20,14 @@ export class Dqm4MaxStatsComponent implements OnChanges {
   readonly statNames = statNames;
   readonly families = ['Unknown / none', 'Slime', 'Dragon', 'Nature', 'Beast', 'Material', 'Demon', 'Undead', '???'];
   readonly personalities = Object.keys(personalities) as Personality[];
-  sortedTalents: Talent[] = [];
+  readonly personalityOptions = this.personalities.map(personality => ({ value: personality, label: personality }));
+  readonly statLabels: Record<StatName, string> = { hp: 'HP', mp: 'MP', attack: 'ATK', defense: 'DEF', agility: 'AGI', wisdom: 'WIS' };
+  monsterOptions: SearchOption<number | null>[] = [];
+  talentOptions: SearchOption<number | null>[] = [];
   talentSlots: [TalentSelection, TalentSelection, TalentSelection] = [
     { talentId: null, points: 0 }, { talentId: null, points: 0 }, { talentId: null, points: 0 },
   ];
-  monsterId: number | undefined;
+  monsterId: number | null = null;
   options: Dqm4StatOptions = {
     size: 'small',
     plus: 0,
@@ -37,8 +41,15 @@ export class Dqm4MaxStatsComponent implements OnChanges {
   error = '';
 
   ngOnChanges(): void {
-    if (!this.monsters.some(monster => monster.id === this.monsterId)) this.monsterId = this.monsters[0]?.id;
-    this.sortedTalents = [...this.talents].sort((a, b) => a.name.localeCompare(b.name));
+    if (!this.monsters.some(monster => monster.id === this.monsterId)) this.monsterId = this.monsters[0]?.id ?? null;
+    this.monsterOptions = [
+      { value: null, label: '' },
+      ...[...this.monsters].sort((a, b) => a.name.localeCompare(b.name)).map(monster => ({ value: monster.id, label: monster.name })),
+    ];
+    this.talentOptions = [
+      { value: null, label: 'None' },
+      ...[...this.talents].sort((a, b) => a.name.localeCompare(b.name)).map(talent => ({ value: talent.id, label: talent.name })),
+    ];
     this.clearResult();
   }
 
@@ -48,6 +59,10 @@ export class Dqm4MaxStatsComponent implements OnChanges {
 
   get plusCap(): number | undefined {
     return this.monster ? rankPlusCaps[this.monster.rank] : undefined;
+  }
+
+  get personalityChanges(): { stat: StatName; value: number }[] {
+    return statNames.map((stat, index) => ({ stat, value: personalities[this.options.personality][index] * 100 }));
   }
 
   clearResult(): void {

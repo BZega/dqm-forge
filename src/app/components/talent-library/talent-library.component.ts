@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ModernMonster, Skill, Talent, TalentUnlock, Trait } from '../../data/dark-prince';
 import { compareValues, includesText, ResourceLink, SortState, toggleValue } from '../../shared/resource';
 import { DetailDrawerComponent } from '../detail-drawer/detail-drawer.component';
+import { SearchableSelectComponent } from '../searchable-select/searchable-select.component';
 
 type SortKey = 'name' | 'maxTp' | 'skills' | 'traits' | 'monsters';
 type Availability = 'standard' | 'egg';
@@ -13,7 +14,7 @@ const statLabels = { hp: 'HP', mp: 'MP', attack: 'ATK', defense: 'DEF', agility:
 
 @Component({
   selector: 'app-talent-library',
-  imports: [FormsModule, DetailDrawerComponent],
+  imports: [FormsModule, DetailDrawerComponent, SearchableSelectComponent],
   templateUrl: './talent-library.component.html',
 })
 export class TalentLibraryComponent {
@@ -43,6 +44,9 @@ export class TalentLibraryComponent {
   readonly skillsById = computed(() => new Map(this.skills().map(skill => [skill.id, skill])));
   readonly traitsById = computed(() => new Map(this.traits().map(trait => [trait.id, trait])));
   readonly attributes = computed(() => [...new Set(this.skills().flatMap(skill => skill.attributes))].sort((a, b) => a.localeCompare(b)));
+  readonly attributeOptions = computed(() => [
+    { value: '', label: 'Any attribute' }, ...this.attributes().map(attribute => ({ value: attribute, label: attribute })),
+  ]);
   readonly monstersByTalent = computed(() => {
     const result = new Map<number, { monster: ModernMonster; isPrimary: boolean }[]>();
     for (const monster of this.monsters()) {

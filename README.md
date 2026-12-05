@@ -33,6 +33,13 @@ as local application chunks when selected. The
 interface uses in-page navigation and retains selections when switching tools.
 Existing DWM2 fragment links continue to open the corresponding tool.
 
+Long dropdowns use searchable controls: type any part of a monster, talent,
+personality, or attribute name, use the arrow keys to move through matching
+options, and press **Enter** to select. **Escape** closes the list; **Tab**
+moves to the next control. Searches ignore case and match every typed word.
+Monster and talent inputs clear their selection when the typed name is not
+an exact match, so unfinished searches cannot use the previous selection.
+
 The DQM3 and DQM4 synthesis path pages accept a start, a target, or both:
 both finds the shortest recorded route, a target alone lists its recipes, and
 a start alone lists every monster it can lead to, grouped by synthesis steps.
@@ -57,6 +64,9 @@ avoid counting talent bonuses twice. The calculator does not validate whether
 the chosen talent combination is obtainable in-game. Unavailable base stats
 remain unavailable. Calculations are estimates based on currently
 documented mechanics and do not account for unverified global stat clamps.
+The selected personality's increases and decreases are shown immediately
+below the settings, with signed cap changes for all six stats (+100, +200,
+-100, or 0 for unchanged).
 See the [family bonus worked example](https://gamewith.ai/dragon-quest-monsters-the-withered-world/en/articles/family-bonus),
 [stat calculator guide](https://gamewith.ai/dragon-quest-monsters-the-withered-world/en/stat-calculator),
 [plus value limits](https://meowdb.com/db/dragon-quest-monsters-withered-world/mechanics/plus-values),
@@ -206,11 +216,25 @@ This compiles the project and stores production build artifacts in `dist/`.
 
 ### GitHub Pages
 
-Run `npm run build:pages` to build with the `/dqm-forge/` base URL.
-Publish the contents of `dist/dqm-forge/browser/` to the `gh-pages` branch,
-including `.nojekyll`. In the repository's **Settings > Pages**, choose
+Build and deploy with one command:
+
+```bash
+npm run deploy
+```
+
+The `predeploy` script runs `npm run build:pages` with the `/dqm-forge/`
+base URL. If the build succeeds, deployment publishes
+`dist/dqm-forge/browser/`, including `.nojekyll`, to the `gh-pages` branch
+of the Git `origin` remote. You must have Git installed and push access
+to the repository. A failed build or push makes the command fail.
+Deployment publishes the current local files, including uncommitted changes;
+it does not commit or push your source branch.
+
+For the initial setup, in the repository's **Settings > Pages**, choose
 **Deploy from a branch**, then **gh-pages** and **/ (root)**.
-The site will be available at <https://bzega.github.io/dqm-forge/>.
+The site will update at <https://bzega.github.io/dqm-forge/> after GitHub
+finishes deployment. `npm run build` remains build-only, and
+`npm run build:pages` builds Pages assets without publishing them.
 
 ## Running unit tests
 

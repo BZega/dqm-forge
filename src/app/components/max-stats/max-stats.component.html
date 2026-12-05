@@ -7,9 +7,8 @@
 
     <div class="field monster-field">
       <label for="stat-monster">MONSTER</label>
-      <select class="control" id="stat-monster" [(ngModel)]="name" (ngModelChange)="result = undefined; error = ''">
-        @for (monster of monsters; track monster.id) { <option [value]="monster.name">{{ monster.name }}</option> }
-      </select>
+      <app-searchable-select inputId="stat-monster" [options]="monsterOptions" [emptyValue]="''"
+        [(value)]="name" (valueChange)="result = undefined; error = ''" />
     </div>
 
     <div class="group-heading"><span>01</span><h4>Parents</h4><small>FAMILY &amp; LEVEL</small></div>

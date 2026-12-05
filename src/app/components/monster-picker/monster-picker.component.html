@@ -1,6 +1,3 @@
 <label [for]="inputId()">{{ label() }}</label>
-<input class="control" type="text" autocomplete="off" [id]="inputId()" [attr.list]="listId()" [placeholder]="placeholder()"
-  [disabled]="disabled()" [value]="text()" (input)="onInput($any($event.target).value)">
-<datalist [id]="listId()">
-  @for (monster of sorted(); track monster.id) { <option [value]="monster.name"></option> }
-</datalist>
+<app-searchable-select [options]="options()" [inputId]="inputId()" [placeholder]="placeholder()"
+  [disabled]="disabled()" [emptyValue]="null" [(value)]="value" />

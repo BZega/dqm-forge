@@ -6,6 +6,7 @@ import { MonsterLookupComponent } from './components/monster-lookup/monster-look
 import { SynthesisPathComponent } from './components/synthesis-path/synthesis-path.component';
 import { Dqm4MaxStatsComponent } from './components/dqm4-max-stats/dqm4-max-stats.component';
 import { TeamPlannerComponent } from './components/team-planner/team-planner.component';
+import { MaxStatsComponent } from './components/max-stats/max-stats.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
@@ -105,10 +106,12 @@ describe('AppComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(tool.textContent).toContain('Tactical Genius');
-    expect(tool.querySelector('dl')!.textContent).toContain('1704');
-    const talent = tool.querySelector('#dqm4-talent-0') as HTMLSelectElement;
-    talent.value = Array.from(talent.options).find(option => option.textContent?.trim() === 'HP Booster IV')!.value;
-    talent.dispatchEvent(new Event('change'));
+    expect(tool.querySelector('.stat-grid')!.textContent).toContain('1704');
+    const talent = tool.querySelector('#dqm4-talent-0') as HTMLInputElement;
+    talent.value = 'booster iv hp';
+    talent.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    talent.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
     await fixture.whenStable();
     fixture.detectChanges();
     const calculator = fixture.debugElement.query(By.directive(Dqm4MaxStatsComponent)).componentInstance as Dqm4MaxStatsComponent;
@@ -118,8 +121,67 @@ describe('AppComponent', () => {
     tool.querySelector('button')!.click();
     await fixture.whenStable();
     fixture.detectChanges();
-    expect(tool.querySelector('dl')!.textContent).toContain('1904');
+    expect(tool.querySelector('.stat-grid')!.textContent).toContain('1904');
     expect(tool.textContent).toContain('hp +200');
+  });
+
+  it('searches DQM3 max-stat monsters by keyboard and updates the selected profile', async () => {
+    window.history.replaceState(null, '', '#monster-finder');
+    await TestBed.configureTestingModule({ imports: [AppComponent] }).compileComponents();
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const tool = fixture.nativeElement.querySelector('#monster-finder') as HTMLElement;
+    const input = tool.querySelector('#stat-monster') as HTMLInputElement;
+    input.value = 'slime king';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    const option = tool.querySelector('[role="option"]')!.textContent!.trim();
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    const calculator = fixture.debugElement.query(By.directive(MaxStatsComponent)).componentInstance as MaxStatsComponent;
+    expect(calculator.name).toBe(option);
+    expect(tool.querySelector('#stat-result-heading')!.textContent).toBe(option);
+    tool.querySelector('button')!.click();
+    fixture.detectChanges();
+    expect(calculator.result?.name).toBe(option);
+  });
+
+  it('shows personality cap changes immediately and uses them in the DQM4 calculation', async () => {
+    window.history.replaceState(null, '', '#dqm4-max-stats');
+    await TestBed.configureTestingModule({ imports: [AppComponent] }).compileComponents();
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(fixture.componentInstance.dqm4Data).toBeDefined());
+    fixture.detectChanges();
+    const tool = fixture.nativeElement.querySelector('#dqm4-max-stats') as HTMLElement;
+    const calculator = fixture.debugElement.query(By.directive(Dqm4MaxStatsComponent)).componentInstance as Dqm4MaxStatsComponent;
+    const monsterInput = tool.querySelector('#dqm4-stat-monster') as HTMLInputElement;
+    monsterInput.value = 'slime king';
+    monsterInput.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    const selectedName = tool.querySelector('[role="option"]')!.textContent!.trim();
+    monsterInput.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    expect(calculator.monster?.name).toBe(selectedName);
+    expect(tool.querySelector('#dqm4-stat-result-heading')!.textContent).toBe(selectedName);
+    calculator.calculate();
+    const baseline = calculator.result!.hp!;
+    const input = tool.querySelector('#dqm4-personality') as HTMLInputElement;
+    input.value = 'DRU';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    const changes = () => Array.from(tool.querySelectorAll('.personality-stats > div'),
+      cell => `${cell.querySelector('dt')!.textContent} ${cell.querySelector('dd')!.textContent}`);
+    expect(changes()).toEqual(['HP +200', 'MP -100', 'ATK 0', 'DEF 0', 'AGI -100', 'WIS 0']);
+    expect(calculator.result).toBeUndefined();
+    calculator.calculate();
+    expect(calculator.result!.hp).toBe(baseline + 200);
+    input.value = 'professional';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(changes()).toEqual(['HP 0', 'MP 0', 'ATK 0', 'DEF 0', 'AGI 0', 'WIS 0']);
   });
 
   it('plans a DQM4 team and lists recipes from the header navigation', async () => {

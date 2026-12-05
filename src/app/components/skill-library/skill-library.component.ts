@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Skill, Talent } from '../../data/dark-prince';
 import { compareValues, includesText, ResourceLink, SortState, toggleValue } from '../../shared/resource';
 import { DetailDrawerComponent } from '../detail-drawer/detail-drawer.component';
+import { SearchableSelectComponent } from '../searchable-select/searchable-select.component';
 
 type SortKey = 'name' | 'type' | 'mpCost' | 'damageMin' | 'damageMax' | 'talents';
 
@@ -11,7 +12,7 @@ const unique = (values: (string | null)[]): string[] =>
 
 @Component({
   selector: 'app-skill-library',
-  imports: [FormsModule, DetailDrawerComponent],
+  imports: [FormsModule, DetailDrawerComponent, SearchableSelectComponent],
   templateUrl: './skill-library.component.html',
 })
 export class SkillLibraryComponent {
@@ -33,6 +34,9 @@ export class SkillLibraryComponent {
 
   readonly types = computed(() => unique(this.skills().map(skill => skill.type)));
   readonly attributes = computed(() => unique(this.skills().flatMap(skill => skill.attributes)));
+  readonly attributeOptions = computed(() => [
+    { value: '', label: 'Any attribute' }, ...this.attributes().map(attribute => ({ value: attribute, label: attribute })),
+  ]);
   readonly attackTypes = computed(() => unique(this.skills().map(skill => skill.attackType)));
   readonly learnedFrom = computed(() => {
     const result = new Map<number, { talent: Talent; tpCost: number }[]>();

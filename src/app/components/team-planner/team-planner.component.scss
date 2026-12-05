@@ -8,6 +8,7 @@
 .selection-icon { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 10px; color: var(--accent); background: var(--accent-soft); font-size: .68rem; font-weight: 800; }
 .selection-count { padding: 5px 8px; border-radius: 7px; color: var(--muted); background: var(--surface-3); font-size: .65rem; font-weight: 800; }
 .add-row { display: flex; gap: 8px; }
+.add-row app-searchable-select { flex: 1; }
 .add-row .button { flex-shrink: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0 0; padding: 0; list-style: none; }
 .chips li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 7px 5px 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); font-size: .73rem; font-weight: 700; }

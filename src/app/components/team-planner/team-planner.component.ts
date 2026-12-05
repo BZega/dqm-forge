@@ -2,16 +2,18 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { dwm2Monsters, getMonster, monsterTypes } from '../../dwm2';
 import { BreedingGuide, planBreedingGuide } from './team-planner';
+import { SearchableSelectComponent } from '../searchable-select/searchable-select.component';
 
 @Component({
   selector: 'app-team-planner',
-  imports: [FormsModule],
+  imports: [FormsModule, SearchableSelectComponent],
   templateUrl: './team-planner.component.html',
   styleUrl: './team-planner.component.scss',
 })
 export class TeamPlannerComponent {
   @Output() readonly lookup = new EventEmitter<string>();
   readonly names = dwm2Monsters.map(monster => monster.name).sort((a, b) => a.localeCompare(b));
+  readonly monsterOptions = [{ value: '', label: '' }, ...this.names.map(name => ({ value: name, label: name }))];
   available = '';
   target = '';
   availableMonsters: string[] = [];

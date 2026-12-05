@@ -5,4 +5,12 @@
 .talent-row { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 12px; }
 .calculate-button { width: 100%; margin-top: 20px; }
 .profile-name { margin-top: 18px; }
+.personality-summary { margin-top: 16px; padding: 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); }
+.personality-summary p { margin: 0 0 10px; color: var(--heading); font-size: .75rem; font-weight: 750; }
+.personality-summary small { display: block; margin-top: 10px; color: var(--muted); font-size: .7rem; line-height: 1.5; }
+.personality-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0; text-align: center; }
+.personality-stats dt { color: var(--muted); font-size: .65rem; }
+.personality-stats dd { margin: 4px 0 0; font-size: .8rem; font-weight: 750; }
+.personality-stats .increase dd { color: var(--success); }
+.personality-stats .decrease dd { color: var(--danger); }
 @media (max-width: 430px) { .bonus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
