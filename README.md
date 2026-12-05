@@ -204,6 +204,14 @@ ng build
 
 This compiles the project and stores production build artifacts in `dist/`.
 
+### GitHub Pages
+
+Run `npm run build:pages` to build with the `/dqm-forge/` base URL.
+Publish the contents of `dist/dqm-forge/browser/` to the `gh-pages` branch,
+including `.nojekyll`. In the repository's **Settings > Pages**, choose
+**Deploy from a branch**, then **gh-pages** and **/ (root)**.
+The site will be available at <https://bzega.github.io/dqm-forge/>.
+
 ## Running unit tests
 
 To execute unit tests with Vitest, run:
