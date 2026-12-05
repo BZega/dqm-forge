@@ -41,7 +41,7 @@ export class Dqm4MaxStatsComponent implements OnChanges {
   error = '';
 
   ngOnChanges(): void {
-    if (!this.monsters.some(monster => monster.id === this.monsterId)) this.monsterId = this.monsters[0]?.id ?? null;
+    if (!this.monsters.some(monster => monster.id === this.monsterId)) this.selectMonster(this.monsters[0]?.id ?? null);
     this.monsterOptions = [
       { value: null, label: '' },
       ...[...this.monsters].sort((a, b) => a.name.localeCompare(b.name)).map(monster => ({ value: monster.id, label: monster.name })),
@@ -63,6 +63,26 @@ export class Dqm4MaxStatsComponent implements OnChanges {
 
   get personalityChanges(): { stat: StatName; value: number }[] {
     return statNames.map((stat, index) => ({ stat, value: personalities[this.options.personality][index] * 100 }));
+  }
+
+  selectMonster(id: number | null): void {
+    this.monsterId = id;
+    const cap = this.plusCap;
+    if (cap !== undefined) this.options.plus = cap;
+    else if (id === null) this.options.plus = 0;
+    this.clearResult();
+  }
+
+  setPlus(input: HTMLInputElement): void {
+    const cap = this.plusCap;
+    const value = input.valueAsNumber;
+    if (cap !== undefined && value > cap) {
+      this.options.plus = cap;
+      input.value = String(cap);
+    } else {
+      this.options.plus = value;
+    }
+    this.clearResult();
   }
 
   clearResult(): void {

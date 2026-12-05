@@ -53,8 +53,9 @@ The DQM4 calculator estimates each stat cap as
 `floor(base × (1 + family coefficient × plus value) × size × action) + personality + additional bonuses`.
 Each matching parent contributes 0.04% to the coefficient and each matching
 grandparent 0.02%; four different known grandparent families add 0.04% to
-all stats. Unknown families contribute nothing. Plus values are entered for
-the offspring and checked against its rank's limit. Large size multiplies
+all stats. Unknown families contribute nothing. The offspring's plus value
+defaults to its rank's maximum when selecting a monster. Lower values are
+allowed, and edits above the maximum are clamped to that limit. Large size multiplies
 HP and MP by 1.5 and other stats by 1.1; the appropriate tactical action
 trait is selected from the monster's recorded small and large traits.
 Choose up to three talents; each defaults to its maximum points and can be
