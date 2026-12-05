@@ -1,0 +1,119 @@
+<section class="surface surface-pad" aria-labelledby="team-setup-heading">
+  <div class="surface-header">
+    <div><h3 id="team-setup-heading">Build your breeding plan</h3><p>Add your available monsters and up to three targets. Targets are planned in order.</p></div>
+    <span class="tag">UP TO 3 TARGETS</span>
+  </div>
+  <div class="team-grid">
+    <div class="selection-card">
+      <div class="selection-heading"><span class="selection-icon">01</span><div><h4>Your monsters</h4><p>Add duplicates separately.</p></div><span class="selection-count">{{ availableMonsters.length }}</span></div>
+      <div class="field"><label for="team-available">AVAILABLE MONSTER</label>
+        <div class="add-row">
+          <select class="control" id="team-available" [(ngModel)]="available">
+            <option value="">Select a monster</option>
+            @for (name of names; track name) { <option [value]="name">{{ name }}</option> }
+          </select>
+          <button class="button button--secondary" type="button" (click)="addAvailable()" [disabled]="!available" aria-label="Add available monster">+ Add</button>
+        </div>
+      </div>
+      @if (availableMonsters.length) {
+        <ul class="chips">
+          @for (name of availableMonsters; track $index; let i = $index) {
+            <li>{{ name }} <button type="button" (click)="removeAvailable(i)" [attr.aria-label]="'Remove available ' + name">&#215;</button></li>
+          }
+        </ul>
+      } @else { <p class="selection-hint">Your available monsters will appear here.</p> }
+    </div>
+
+    <div class="selection-card">
+      <div class="selection-heading"><span class="selection-icon">02</span><div><h4>Your targets</h4><p>Choose the monsters you want.</p></div><span class="selection-count">{{ targetMonsters.length }}/3</span></div>
+      <div class="field"><label for="team-target">TARGET MONSTER</label>
+        <div class="add-row">
+          <select class="control" id="team-target" [(ngModel)]="target" [disabled]="targetMonsters.length >= 3">
+            <option value="">Select a monster</option>
+            @for (name of names; track name) { <option [value]="name">{{ name }}</option> }
+          </select>
+          <button class="button button--secondary" type="button" (click)="addTarget()" [disabled]="!target || targetMonsters.length >= 3 || targetMonsters.includes(target)" aria-label="Add target monster">+ Add</button>
+        </div>
+      </div>
+      @if (targetMonsters.length) {
+        <ol class="chips">
+          @for (name of targetMonsters; track $index; let i = $index) {
+            <li><span class="target-number">{{ i + 1 }}</span>{{ name }} <button type="button" (click)="removeTarget(i)" [attr.aria-label]="'Remove target ' + name">&#215;</button></li>
+          }
+        </ol>
+      } @else { <p class="selection-hint">Your targets will appear here in order.</p> }
+    </div>
+  </div>
+  <div class="plan-actions">
+    <label class="mode-control">
+      <input type="checkbox" [(ngModel)]="direct" (ngModelChange)="result = undefined">
+      <span><strong>Direct recipes only</strong><small>Use exact names instead of family types.</small></span>
+    </label>
+    <button class="button button--primary" type="button" (click)="calculate()">Create team plan <span aria-hidden="true">&rarr;</span></button>
+  </div>
+  @if (error) { <p class="alert" role="alert">{{ error }}</p> }
+</section>
+
+@if (result; as guide) {
+  <section class="guide-section" aria-labelledby="team-results-heading">
+    <div class="guide-heading"><div><p class="overline">YOUR BREEDING GUIDE</p><h3 id="team-results-heading">The plan, step by step</h3></div><span class="tag">{{ guide.mode === 'Direct' ? 'DIRECT' : 'FAMILY-AWARE' }}</span></div>
+    @for (warning of guide.warnings; track $index) { <p class="alert" role="alert">{{ warning }}</p> }
+    @for (plan of guide.targets; track $index; let targetIndex = $index) {
+      <article class="surface surface-pad plan-card">
+        <div class="plan-heading">
+          <div><p class="overline">TARGET 0{{ targetIndex + 1 }}</p><h4>{{ plan.targetMonster }}</h4></div>
+          <span class="status-badge" [class.status-badge--warning]="!plan.canBreed">{{ plan.canBreed ? 'READY TO BREED' : 'NEEDS ATTENTION' }}</span>
+        </div>
+        @if (plan.canBreed) {
+          <p class="muted">The selected plan can produce this target.</p>
+        } @else {
+          <p class="alert" role="alert">This plan cannot be completed with the available resources; its resources were not consumed.</p>
+        }
+        @if (plan.monstersUsed.length) { <p class="used-monsters"><strong>Using:</strong> {{ plan.monstersUsed.join(', ') }}</p> }
+        @if (plan.steps.length) {
+          <ol class="recipe-list">
+            @for (step of plan.steps; track $index; let i = $index) {
+              <li class="recipe-row">
+                <span class="recipe-number">{{ i + 1 }}</span>
+                @if (isMonster(step.baseMonster)) {
+                  <button class="monster-link" type="button" (click)="lookup.emit(step.baseMonster)">{{ step.baseMonster }}</button>
+                } @else { <span>{{ step.baseMonster }}</span> }
+                <span class="arrow">+</span>
+                @if (isMonster(step.mateMonster)) {
+                  <button class="monster-link" type="button" (click)="lookup.emit(step.mateMonster)">{{ step.mateMonster }}</button>
+                } @else { <span>{{ step.mateMonster }}</span> }
+                <span class="arrow">&rarr;</span>
+                <button class="monster-link" type="button" (click)="lookup.emit(step.offspringMonster)">{{ step.offspringMonster }}</button>
+                <span class="run-count">{{ plan.stepRuns[i] }} time(s)</span>
+              </li>
+            }
+          </ol>
+        }
+        @if (plan.missing.length) {
+          <div class="missing"><h5>Missing ingredients</h5>
+            <ul>@for (item of plan.missing; track $index) {
+              <li><strong>{{ item.monsterName }}</strong>: {{ item.reason }}
+                <ul>@for (suggestion of item.suggestions; track $index) { <li>{{ suggestion }}</li> }</ul>
+              </li>
+            }</ul>
+          </div>
+        }
+        @if (plan.hasResourceConflicts) { <p class="alert" role="alert">The planned steps have resource conflicts.</p> }
+        @for (conflict of plan.recipeConflicts; track $index) { <p class="alert" role="alert">{{ conflict }}</p> }
+        @if (plan.resourceSummary.length) {
+          <div class="table-scroll">
+            <table>
+              <caption>Resource usage</caption>
+              <thead><tr><th>Monster</th><th>Available</th><th>Produced</th><th>Consumed</th><th>Remaining</th><th>Shortage</th></tr></thead>
+              <tbody>@for (resource of plan.resourceSummary; track resource.monsterName) {
+                <tr><td>{{ resource.monsterName }}</td><td>{{ resource.startingAvailable }}</td><td>{{ resource.produced }}</td>
+                  <td>{{ resource.consumed }}</td><td>{{ resource.remaining }}</td><td>{{ resource.shortage }}</td></tr>
+              }</tbody>
+            </table>
+          </div>
+        }
+      </article>
+    }
+    <p class="guide-note">This guide uses a recipe-scoring heuristic. An incomplete plan may have other possible recipes.</p>
+  </section>
+}

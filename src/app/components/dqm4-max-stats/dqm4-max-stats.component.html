@@ -1,0 +1,108 @@
+<div class="stats-layout">
+  <section class="surface surface-pad" aria-labelledby="dqm4-stat-settings-heading">
+    <div class="surface-header">
+      <div><h3 id="dqm4-stat-settings-heading">Build your monster</h3><p>Estimate stat caps using its ancestry and plus value.</p></div>
+      <span class="step-mark">01</span>
+    </div>
+    <div class="field monster-field">
+      <label for="dqm4-stat-monster">MONSTER</label>
+      <select class="control" id="dqm4-stat-monster" [(ngModel)]="monsterId" (ngModelChange)="clearResult()">
+        @for (item of monsters; track item.id) { <option [ngValue]="item.id">{{ item.name }}</option> }
+      </select>
+    </div>
+
+    <div class="group-heading"><span>01</span><h4>Monster settings</h4></div>
+    <div class="grandparent-grid">
+      <div class="field"><label for="dqm4-size">Size</label>
+        <select class="control" id="dqm4-size" [(ngModel)]="options.size" (ngModelChange)="clearResult()">
+          <option value="small">Small (S)</option><option value="large">Large (L)</option>
+        </select>
+      </div>
+      <div class="field"><label for="dqm4-plus">Plus value @if (plusCap !== undefined) { (max +{{ plusCap }}) }</label>
+        <input class="control" id="dqm4-plus" type="number" min="0" [max]="plusCap ?? null" step="1" [(ngModel)]="options.plus" (ngModelChange)="clearResult()">
+      </div>
+      <div class="field"><label for="dqm4-personality">Personality</label>
+        <select class="control" id="dqm4-personality" [(ngModel)]="options.personality" (ngModelChange)="clearResult()">
+          @for (personality of personalities; track personality) { <option [value]="personality">{{ personality }}</option> }
+        </select>
+      </div>
+    </div>
+    <p class="hint">Action trait: {{ actionTrait }} (automatically selected from this monster's {{ options.size }}-size traits).</p>
+
+    <div class="group-heading"><span>02</span><h4>Parents</h4><small>FAMILY</small></div>
+    <div class="grandparent-grid">
+      @for (index of [0, 1]; track index) {
+        <div class="field"><label [for]="'dqm4-parent-' + index">Parent {{ index + 1 }}</label>
+          <select class="control" [id]="'dqm4-parent-' + index" [(ngModel)]="options.parents[index]" (ngModelChange)="clearResult()">
+            @for (family of families; track $index) { <option [ngValue]="$index">{{ family }}</option> }
+          </select>
+        </div>
+      }
+    </div>
+    <div class="group-heading"><span>03</span><h4>Grandparents</h4><small>FAMILY</small></div>
+    <div class="grandparent-grid">
+      @for (index of [0, 1, 2, 3]; track index) {
+        <div class="field"><label [for]="'dqm4-grandparent-' + index">Grandparent {{ index + 1 }}</label>
+          <select class="control" [id]="'dqm4-grandparent-' + index" [(ngModel)]="options.grandparents[index]" (ngModelChange)="clearResult()">
+            @for (family of families; track $index) { <option [ngValue]="$index">{{ family }}</option> }
+          </select>
+        </div>
+      }
+    </div>
+    <p class="hint">Unknown families add no bonus. Four different known grandparent families add a bonus to every stat.</p>
+
+    <div class="group-heading"><span>04</span><h4>Talents</h4><small>UP TO THREE</small></div>
+    <p class="hint">Selected talents start at their maximum points. Adjust points to include only unlocked stat bonuses.</p>
+    <div class="talent-list">
+      @for (slot of talentSlots; track $index; let index = $index) {
+        <div class="talent-row">
+          <div class="field"><label [for]="'dqm4-talent-' + index">Talent {{ index + 1 }}</label>
+            <select class="control" [id]="'dqm4-talent-' + index" [ngModel]="slot.talentId" (ngModelChange)="selectTalent(index, $event)">
+              <option [ngValue]="null">None</option>
+              @for (talent of sortedTalents; track talent.id) { <option [ngValue]="talent.id">{{ talent.name }}</option> }
+            </select>
+          </div>
+          <div class="field"><label [for]="'dqm4-talent-points-' + index">Points @if (talentMaxPoints(slot.talentId); as max) { / {{ max }} }</label>
+            <input class="control" [id]="'dqm4-talent-points-' + index" type="number" min="0" [max]="talentMaxPoints(slot.talentId) ?? null"
+              step="1" [disabled]="slot.talentId === null" [(ngModel)]="slot.points" (ngModelChange)="clearResult()">
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="group-heading"><span>05</span><h4>Equipment and other bonuses</h4><small>OPTIONAL</small></div>
+    <p class="hint">Enter flat bonuses not included in the selected talents or personality.</p>
+    <div class="bonus-grid">
+      @for (stat of statNames; track stat) {
+        <div class="field"><label [for]="'dqm4-bonus-' + stat">{{ stat }}</label>
+          <input class="control" [id]="'dqm4-bonus-' + stat" type="number" step="1" [(ngModel)]="options.extraBonuses[stat]" (ngModelChange)="clearResult()">
+        </div>
+      }
+    </div>
+    <button class="button button--primary calculate-button" type="button" (click)="calculate()">Calculate max stats <span aria-hidden="true">&rarr;</span></button>
+    @if (error) { <p class="alert" role="alert">{{ error }}</p> }
+  </section>
+
+  @if (monster; as selected) {
+    <section class="surface result-card" aria-labelledby="dqm4-stat-result-heading">
+      <div class="result-top">
+        <div class="result-topline"><span class="overline">{{ result ? 'CALCULATED POTENTIAL' : 'MONSTER PROFILE' }}</span><span class="profile-index">#{{ selected.id }}</span></div>
+        <div class="profile-name"><div><p class="overline">THE WITHERED WORLD</p><h3 id="dqm4-stat-result-heading">{{ selected.name }}</h3></div><span class="tag">RANK {{ selected.rank }}</span></div>
+      </div>
+      <div class="result-bottom">
+        <div class="surface-header"><div><h3>Maximum stats</h3><p>{{ result ? 'Estimated from your selections' : 'Base species caps before modifiers' }}</p></div><span class="stat-state">{{ result ? 'CALCULATED' : 'BASE' }}</span></div>
+        <dl class="stat-grid">
+          @for (stat of statNames; track stat) {
+            <div class="stat-tile"><dt>{{ stat }}</dt><dd>{{ (result ? result[stat] : selected.maxStat[stat]) ?? 'Unavailable' }}</dd></div>
+          }
+        </dl>
+        @if (talentBonuses; as bonuses) {
+          <p class="hint">Talent bonuses:
+            @for (stat of statNames; track stat; let last = $last) { {{ stat }} +{{ bonuses[stat] }}{{ last ? '' : ', ' }} }
+          </p>
+        }
+        <p class="result-note">Results are estimates based on currently documented mechanics. Unavailable base stats cannot be calculated.</p>
+      </div>
+    </section>
+  }
+</div>

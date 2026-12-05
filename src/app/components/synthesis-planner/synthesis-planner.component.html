@@ -1,0 +1,134 @@
+<section class="surface surface-pad" [attr.aria-labelledby]="game() + '-planner-heading'">
+  <div class="surface-header">
+    <div><h3 [id]="game() + '-planner-heading'">Build your team plan</h3><p>Add the monsters you have and up to three targets. Targets are planned in order.</p></div>
+    <span class="tag">UP TO 3 TARGETS</span>
+  </div>
+  <div class="team-grid">
+    <div class="selection-card">
+      <div class="selection-heading"><span class="selection-icon">01</span><div><h4>Your monsters</h4><p>Add duplicates separately.</p></div><span class="selection-count">{{ available().length }}</span></div>
+      <div class="add-row">
+        <app-monster-picker [monsters]="monsters()" [inputId]="game() + '-planner-available'" label="Monster you have"
+          [value]="pendingAvailable()" (valueChange)="pendingAvailable.set($event)" />
+        <button class="button button--secondary" type="button" (click)="addAvailable()" [disabled]="pendingAvailable() === null" aria-label="Add monster you have">+ Add</button>
+      </div>
+      @if (available().length) {
+        <ul class="chips">
+          @for (id of available(); track $index; let i = $index) {
+            <li>{{ name(id) }} <button type="button" (click)="removeAvailable(i)" [attr.aria-label]="'Remove ' + name(id)">&#215;</button></li>
+          }
+        </ul>
+      } @else { <p class="selection-hint">Monsters you add will appear here.</p> }
+    </div>
+
+    <div class="selection-card">
+      <div class="selection-heading"><span class="selection-icon">02</span><div><h4>Your targets</h4><p>The monsters you want on your team.</p></div><span class="selection-count">{{ targets().length }}/3</span></div>
+      <div class="add-row">
+        <app-monster-picker [monsters]="monsters()" [inputId]="game() + '-planner-target'" label="Target monster"
+          [disabled]="targets().length >= 3" [value]="pendingTarget()" (valueChange)="pendingTarget.set($event)" />
+        <button class="button button--secondary" type="button" (click)="addTarget()" aria-label="Add target monster"
+          [disabled]="pendingTarget() === null || targets().length >= 3 || targets().includes(pendingTarget()!)">+ Add</button>
+      </div>
+      @if (targets().length) {
+        <ol class="chips">
+          @for (id of targets(); track id; let i = $index) {
+            <li><span class="target-number">{{ i + 1 }}</span>{{ name(id) }} <button type="button" (click)="removeTarget(i)" [attr.aria-label]="'Remove target ' + name(id)">&#215;</button></li>
+          }
+        </ol>
+      } @else { <p class="selection-hint">Your targets will appear here in order.</p> }
+    </div>
+  </div>
+  <div class="plan-actions">
+    <label class="mode-control">
+      <input type="checkbox" [ngModel]="allowScouting()" (ngModelChange)="setScouting($event)">
+      <span><strong>Allow scouting</strong><small>Ingredients that can be scouted in the field are scouted instead of synthesized.</small></span>
+    </label>
+    <button class="button button--primary" type="button" (click)="calculate()">Create team plan <span aria-hidden="true">&rarr;</span></button>
+  </div>
+  @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
+</section>
+
+@if (result(); as plans) {
+  <section class="guide-section" [attr.aria-labelledby]="game() + '-plan-results-heading'">
+    <div class="guide-heading"><div><p class="overline">YOUR SYNTHESIS GUIDE</p><h3 [id]="game() + '-plan-results-heading'">The plan, step by step</h3></div>
+      <span class="tag">{{ allowScouting() ? 'SCOUTING ON' : 'SCOUTING OFF' }}</span></div>
+    @for (plan of plans; track $index; let targetIndex = $index) {
+      <article class="surface surface-pad plan-card">
+        <div class="plan-heading">
+          <div><p class="overline">TARGET {{ targetIndex + 1 }}</p>
+            <h4><button class="monster-link" type="button" (click)="lookup.emit(plan.target.id)">{{ plan.target.name }}</button></h4></div>
+          <span class="status-badge" [class.status-badge--warning]="plan.status === 'blocked'">
+            {{ plan.status === 'owned' ? 'ALREADY OWNED' : plan.status === 'ready' ? 'READY TO SYNTHESIZE' : 'NEEDS ATTENTION' }}</span>
+        </div>
+        @if (plan.status === 'owned') {
+          <p class="muted">You already have this monster, so one copy is reserved for your team.</p>
+        } @else if (plan.status === 'blocked') {
+          <p class="alert" role="alert">This plan can't be completed yet, so none of your monsters were reserved for it.</p>
+        }
+        @if (plan.fromInventory.length && plan.status !== 'owned') {
+          <p class="used-monsters"><strong>{{ plan.status === 'ready' ? 'Using' : 'Would use' }}:</strong> {{ plan.fromInventory.join(', ') }}</p>
+        }
+        @if (plan.steps.length) {
+          <p class="plan-summary">
+            <span><strong>{{ plan.steps.length }}</strong> steps</span>
+            <span><strong>{{ plan.steps.length - synthesisCount(plan) }}</strong> scouts</span>
+            <span><strong>{{ synthesisCount(plan) }}</strong> syntheses</span>
+          </p>
+          @if (scoutList(plan); as scouts) {
+            @if (scouts.length) { <p class="used-monsters"><strong>To scout:</strong> {{ scouts.join(', ') }}</p> }
+          }
+          <ol class="recipe-list">
+            @for (step of visibleSteps(plan, targetIndex); track $index; let i = $index) {
+              <li class="recipe-row">
+                <span class="recipe-number">{{ i + 1 }}</span>
+                @if (step.kind === 'scout') {
+                  <span class="step-kind step-kind--scout">Scout</span>
+                  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.result }" />
+                } @else {
+                  <span class="step-kind">Synthesize</span>
+                  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.parents[0] }" />
+                  <span class="arrow">+</span>
+                  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.parents[1] }" />
+                  <span class="arrow">&rarr;</span>
+                  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.result }" />
+                }
+                @for (note of step.notes; track $index) { <small class="step-note">{{ note }}</small> }
+              </li>
+            }
+          </ol>
+          @if (plan.steps.length > stepPreview) {
+            <button class="text-button show-steps" type="button" (click)="toggleSteps(targetIndex)" [attr.aria-expanded]="expanded().has(targetIndex)">
+              {{ expanded().has(targetIndex) ? 'Show fewer steps' : 'Show all ' + plan.steps.length + ' steps' }}</button>
+          }
+        }
+        @if (plan.missing.length) {
+          <div class="missing"><h5>Missing ingredients</h5>
+            <ul>@for (item of plan.missing; track item.label) {
+              <li><strong>{{ item.label }}</strong>: {{ item.reason }}
+                <ul>@for (suggestion of item.suggestions; track $index) { <li>{{ suggestion }}</li> }</ul>
+              </li>
+            }</ul>
+          </div>
+        }
+        @for (conflict of plan.conflicts; track $index) { <p class="alert" role="alert">{{ conflict }}</p> }
+        @if (plan.resources.length) {
+          <div class="table-scroll">
+            <table>
+              <caption>Monster usage</caption>
+              <thead><tr><th scope="col">Monster</th><th scope="col">You have</th><th scope="col">Scouted</th><th scope="col">Synthesized</th><th scope="col">Used</th><th scope="col">Left over</th></tr></thead>
+              <tbody>@for (row of plan.resources; track row.monsterId) {
+                <tr><td>{{ row.name }}</td><td>{{ row.available }}</td><td>{{ row.scouted }}</td><td>{{ row.produced }}</td><td>{{ row.consumed }}</td><td>{{ row.remaining }}</td></tr>
+              }</tbody>
+            </table>
+          </div>
+        }
+      </article>
+    }
+    <p class="guide-note">Plans follow recorded recipes and pick ingredients with a scoring heuristic. Family ingredients use the recorded rank exactly, and grandparent recipes need intermediate offspring. Check plus values, ranks, and in-game results; an incomplete plan does not prove the target is unobtainable.</p>
+  </section>
+}
+
+<ng-template #ingredient let-item>
+  @if (item.monsterId !== null) {
+    <button class="monster-link" type="button" (click)="lookup.emit(item.monsterId)">{{ item.label }}</button>
+  } @else { <span class="intermediate">{{ item.label }}</span> }
+</ng-template>

@@ -1,0 +1,24 @@
+<div class="synthesis-recipe">
+  <div class="ingredients">
+    @for (parent of [recipe.parent1, recipe.parent2]; track $index; let parentIndex = $index) {
+      @if (parentIndex) { <span aria-hidden="true">+</span> }
+      <span class="ingredient">
+        @if (parent.grandparents.length) {
+          <span class="ingredient-note">Offspring of</span>
+          <span>
+            @for (grandparent of parent.grandparents; track $index; let i = $index) {
+              @if (i) { <span> + </span> }
+              @if (grandparent.monsterId !== null && monsters.has(grandparent.monsterId)) {
+                <button class="monster-link" type="button" (click)="lookup.emit(grandparent.monsterId)">{{ ingredientName(grandparent) }}</button>
+              } @else { <span>{{ ingredientName(grandparent) }}</span> }
+            }
+          </span>
+        } @else if (parent.monsterId !== null && monsters.has(parent.monsterId)) {
+          <button class="monster-link" type="button" (click)="lookup.emit(parent.monsterId)">{{ ingredientName(parent) }}</button>
+        } @else { <span>{{ ingredientName(parent) }}</span> }
+      </span>
+    }
+  </div>
+  @if (rankNote) { <p>{{ rankNote }}</p> }
+  @if (recipe.minPlusTotal) { <p>Minimum combined plus value: {{ recipe.minPlusTotal }}.</p> }
+</div>

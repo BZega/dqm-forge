@@ -1,0 +1,11 @@
+.add-row { align-items: end; }
+.add-row app-monster-picker { flex: 1; }
+.step-kind { padding: 2px 8px; border-radius: 6px; background: var(--surface-3); color: var(--muted); font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.step-kind--scout { background: #1d3140; color: #8cc8ef; }
+.step-note { flex-basis: 100%; padding-left: 31px; color: var(--muted); font-size: .7rem; }
+.intermediate { color: var(--text); font-style: italic; }
+.plan-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.plan-summary span { padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: .74rem; }
+.plan-summary strong { color: var(--heading); }
+.show-steps { margin-top: 10px; }
+.table-scroll { max-height: 360px; overflow: auto; }

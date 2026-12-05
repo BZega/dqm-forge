@@ -1,0 +1,6 @@
+:host { display: block; }
+.synthesis-recipe { padding: 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); }
+.ingredients { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: var(--text); font-size: .79rem; }
+.ingredient { display: inline-flex; flex-direction: column; gap: 3px; }
+.ingredient-note { color: var(--subtle); font-size: .65rem; }
+p { margin: 8px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.45; }

@@ -1,0 +1,9139 @@
+[
+  {
+    "name": "Slime",
+    "type": 1,
+    "breeds": [],
+    "skills": [
+      "Firebal",
+      "MegaMagic",
+      "Radiant"
+    ]
+  },
+  {
+    "name": "Metaly",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "Metaly"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "IceBolt",
+      "Beat"
+    ]
+  },
+  {
+    "name": "Babble",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "Babble"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "GiantMoth",
+        "offspringMonster": "Babble"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "Poisongon",
+        "offspringMonster": "Babble"
+      }
+    ],
+    "skills": [
+      "Surround",
+      "PoisonHit",
+      "EerieLite"
+    ]
+  },
+  {
+    "name": "Metabble",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "Metaly",
+        "mateMonster": "Metaly",
+        "offspringMonster": "Metabble"
+      },
+      {
+        "baseMonster": "Metaly",
+        "mateMonster": "WonderEgg",
+        "offspringMonster": "Metabble"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "Bang",
+      "Sacrifice"
+    ]
+  },
+  {
+    "name": "Healer",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "Copycat",
+        "offspringMonster": "Healer"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "MadPlant",
+        "offspringMonster": "Healer"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "FunkyBird",
+        "offspringMonster": "Healer"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "PillowRat",
+        "offspringMonster": "Healer"
+      }
+    ],
+    "skills": [
+      "Heal",
+      "HealUs",
+      "Upper"
+    ]
+  },
+  {
+    "name": "Snaily",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "BUG",
+        "offspringMonster": "Snaily"
+      }
+    ],
+    "skills": [
+      "IceBolt",
+      "NumbOff",
+      "CallHelp"
+    ]
+  },
+  {
+    "name": "KingSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "Slime",
+        "mateMonster": "Slime",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "BOSS",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "BattleRex",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "BossTroll",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "Centasaur",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "Divinegon",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "Gigantes",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "Unicorn",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "KingSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "KingSlime"
+      }
+    ],
+    "skills": [
+      "MPass",
+      "Barrier",
+      "Vivify"
+    ]
+  },
+  {
+    "name": "MetalKing",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "MetalKing"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "MetalKing"
+      },
+      {
+        "baseMonster": "Metabble",
+        "mateMonster": "Metabble",
+        "offspringMonster": "MetalKing"
+      },
+      {
+        "baseMonster": "WonderEgg",
+        "mateMonster": "Metabble",
+        "offspringMonster": "MetalKing"
+      }
+    ],
+    "skills": [
+      "Bolt",
+      "Ironize",
+      "Hellblast"
+    ]
+  },
+  {
+    "name": "SlimeNite",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "SlimeNite"
+      }
+    ],
+    "skills": [
+      "Heal",
+      "Upper",
+      "BeastCut"
+    ]
+  },
+  {
+    "name": "SpotSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "BEAST",
+        "offspringMonster": "SpotSlime"
+      }
+    ],
+    "skills": [
+      "CallHelp",
+      "LushLicks",
+      "Imitate"
+    ]
+  },
+  {
+    "name": "SpotKing",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "BattleRex",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "BattleRex",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "BossTroll",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "BossTroll",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "Centasaur",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "Centasaur",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "Divinegon",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "Divinegon",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "Gigantes",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "Gigantes",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "Unicorn",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "Unicorn",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "SpotKing"
+      },
+      {
+        "baseMonster": "SpotSlime",
+        "mateMonster": "SpotSlime",
+        "offspringMonster": "SpotKing"
+      }
+    ],
+    "skills": [
+      "CleanCut",
+      "NapAttack",
+      "MouthShut"
+    ]
+  },
+  {
+    "name": "GoldSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "KingSlime",
+        "mateMonster": "GoldGolem",
+        "offspringMonster": "GoldSlime"
+      },
+      {
+        "baseMonster": "SpotKing",
+        "mateMonster": "GoldGolem",
+        "offspringMonster": "GoldSlime"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "GoldGolem",
+        "offspringMonster": "GoldSlime"
+      },
+      {
+        "baseMonster": "MetalKing",
+        "mateMonster": "MetalKing",
+        "offspringMonster": "GoldSlime"
+      },
+      {
+        "baseMonster": "WonderEgg",
+        "mateMonster": "MetalKing",
+        "offspringMonster": "GoldSlime"
+      }
+    ],
+    "skills": [
+      "Chance",
+      "BigBang",
+      "Surge"
+    ]
+  },
+  {
+    "name": "DrakSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "DrakSlime"
+      }
+    ],
+    "skills": [
+      "BeDragon",
+      "FireAir",
+      "SuckAir"
+    ]
+  },
+  {
+    "name": "RockSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "BombCrag",
+        "offspringMonster": "RockSlime"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "RockSlime"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "Golem",
+        "offspringMonster": "RockSlime"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "DeadNite",
+        "offspringMonster": "RockSlime"
+      }
+    ],
+    "skills": [
+      "HighJump",
+      "Ramming",
+      "StrongD"
+    ]
+  },
+  {
+    "name": "Slabbit",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "Skullroo",
+        "offspringMonster": "Slabbit"
+      }
+    ],
+    "skills": [
+      "SideStep",
+      "LegSweep",
+      "Whistle"
+    ]
+  },
+  {
+    "name": "TreeSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "PLANT",
+        "offspringMonster": "TreeSlime"
+      }
+    ],
+    "skills": [
+      "Sap",
+      "Paralyze",
+      "SleepAir"
+    ]
+  },
+  {
+    "name": "WingSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "BIRD",
+        "offspringMonster": "WingSlime"
+      }
+    ],
+    "skills": [
+      "WindBeast",
+      "SquallHit",
+      "TailWind"
+    ]
+  },
+  {
+    "name": "BoxSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "BoxSlime"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "Upper",
+      "Ramming"
+    ]
+  },
+  {
+    "name": "SlimeBorg",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "Roboster1",
+        "offspringMonster": "SlimeBorg"
+      },
+      {
+        "baseMonster": "DrakSlime",
+        "mateMonster": "Swordgon",
+        "offspringMonster": "SlimeBorg"
+      },
+      {
+        "baseMonster": "Metabble",
+        "mateMonster": "BattleRex",
+        "offspringMonster": "SlimeBorg"
+      },
+      {
+        "baseMonster": "Metabble",
+        "mateMonster": "SkyDragon",
+        "offspringMonster": "SlimeBorg"
+      },
+      {
+        "baseMonster": "RockSlime",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "SlimeBorg"
+      },
+      {
+        "baseMonster": "SlimeNite",
+        "mateMonster": "Spikerous",
+        "offspringMonster": "SlimeBorg"
+      }
+    ],
+    "skills": [
+      "Lightning",
+      "RainSlash",
+      "BladeD"
+    ]
+  },
+  {
+    "name": "FangSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "Almiraj",
+        "offspringMonster": "FangSlime"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "DarkHorn",
+        "offspringMonster": "FangSlime"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "FangSlime"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "FangSlime"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "MadCat",
+        "offspringMonster": "FangSlime"
+      },
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "FangSlime"
+      }
+    ],
+    "skills": [
+      "CallHelp",
+      "ChargeUp",
+      "WarCry"
+    ]
+  },
+  {
+    "name": "WonderEgg",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "Slime",
+        "mateMonster": "BigRoost",
+        "offspringMonster": "WonderEgg"
+      }
+    ],
+    "skills": [
+      "Sacrifice",
+      "Ironize",
+      "Chance"
+    ]
+  },
+  {
+    "name": "HaloSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "MimeSlime",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "HaloSlime"
+      },
+      {
+        "baseMonster": "MimeSlime",
+        "mateMonster": "Pixy",
+        "offspringMonster": "HaloSlime"
+      },
+      {
+        "baseMonster": "MimeSlime",
+        "mateMonster": "StubBird",
+        "offspringMonster": "HaloSlime"
+      },
+      {
+        "baseMonster": "Slime",
+        "mateMonster": "Copycat",
+        "offspringMonster": "HaloSlime"
+      },
+      {
+        "baseMonster": "WonderEgg",
+        "mateMonster": "BIRD",
+        "offspringMonster": "HaloSlime"
+      }
+    ],
+    "skills": [
+      "Sleep",
+      "SealPray",
+      "LifeSong"
+    ]
+  },
+  {
+    "name": "MimeSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "Healer",
+        "mateMonster": "1EyeClown",
+        "offspringMonster": "MimeSlime"
+      },
+      {
+        "baseMonster": "Healer",
+        "mateMonster": "TreeBoy",
+        "offspringMonster": "MimeSlime"
+      },
+      {
+        "baseMonster": "Healer",
+        "mateMonster": "EvilWand",
+        "offspringMonster": "MimeSlime"
+      },
+      {
+        "baseMonster": "WonderEgg",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "MimeSlime"
+      }
+    ],
+    "skills": [
+      "PanicAll",
+      "Ahhh",
+      "LoveRain"
+    ]
+  },
+  {
+    "name": "PearlGel",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "SLIME",
+        "mateMonster": "WATER",
+        "offspringMonster": "PearlGel"
+      }
+    ],
+    "skills": [
+      "Upper",
+      "ChargeUp",
+      "Radiant"
+    ]
+  },
+  {
+    "name": "TropicGel",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "Slime",
+        "mateMonster": "Mommonja",
+        "offspringMonster": "TropicGel"
+      },
+      {
+        "baseMonster": "Slime",
+        "mateMonster": "PillowRat",
+        "offspringMonster": "TropicGel"
+      },
+      {
+        "baseMonster": "TreeSlime",
+        "mateMonster": "BEAST",
+        "offspringMonster": "TropicGel"
+      },
+      {
+        "baseMonster": "WonderEgg",
+        "mateMonster": "PLANT",
+        "offspringMonster": "TropicGel"
+      }
+    ],
+    "skills": [
+      "MPass",
+      "SleepAir",
+      "LushLicks"
+    ]
+  },
+  {
+    "name": "GranSlime",
+    "type": 1,
+    "breeds": [
+      {
+        "baseMonster": "GoldSlime",
+        "mateMonster": "DarkMate",
+        "offspringMonster": "GranSlime"
+      },
+      {
+        "baseMonster": "GoldSlime",
+        "mateMonster": "GoldSlime",
+        "offspringMonster": "GranSlime"
+      },
+      {
+        "baseMonster": "GoldSlime",
+        "mateMonster": "DeathMore1",
+        "offspringMonster": "GranSlime"
+      },
+      {
+        "baseMonster": "WonderEgg",
+        "mateMonster": "GoldSlime",
+        "offspringMonster": "GranSlime"
+      }
+    ],
+    "skills": [
+      "Farewell",
+      "Focus",
+      "Informer"
+    ]
+  },
+  {
+    "name": "Coatol",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "WingSnake",
+        "mateMonster": "WingSnake",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "BattleRex",
+        "mateMonster": "Copycat",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "BattleRex",
+        "mateMonster": "DarkHorn",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "BattleRex",
+        "mateMonster": "MadKnight",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "Gasgon",
+        "mateMonster": "Copycat",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "Gasgon",
+        "mateMonster": "DarkHorn",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "Gasgon",
+        "mateMonster": "MadKnight",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "LizardMan",
+        "mateMonster": "Copycat",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "LizardMan",
+        "mateMonster": "DarkHorn",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "LizardMan",
+        "mateMonster": "MadKnight",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "Pteranod",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "Pteranod",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "Vampirus",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "Coatol"
+      },
+      {
+        "baseMonster": "Vampirus",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "Coatol"
+      }
+    ],
+    "skills": [
+      "Bang",
+      "BoltSlash",
+      "EvilSlash"
+    ]
+  },
+  {
+    "name": "Chamelgon",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Voodoll",
+        "offspringMonster": "Chamelgon"
+      }
+    ],
+    "skills": [
+      "PanicAll",
+      "Paralyze",
+      "PalsyAir"
+    ]
+  },
+  {
+    "name": "Orligon",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "Divinegon",
+        "mateMonster": "GigaDraco",
+        "offspringMonster": "Orligon"
+      },
+      {
+        "baseMonster": "Divinegon",
+        "mateMonster": "GoldGolem",
+        "offspringMonster": "Orligon"
+      }
+    ],
+    "skills": [
+      "TwinHits",
+      "Berserker",
+      "StrongD"
+    ]
+  },
+  {
+    "name": "Spikerous",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "ArmyCrab",
+        "offspringMonster": "Spikerous"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Digster",
+        "offspringMonster": "Spikerous"
+      }
+    ],
+    "skills": [
+      "RockThrow",
+      "Berserker",
+      "Kamikaze"
+    ]
+  },
+  {
+    "name": "DragonKid",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "SLIME",
+        "offspringMonster": "DragonKid"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "SleepAir",
+      "Dodge"
+    ]
+  },
+  {
+    "name": "BattleRex",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "BattleRex"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "MadKnight",
+        "offspringMonster": "BattleRex"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "EvilArmor",
+        "offspringMonster": "BattleRex"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Lionex",
+        "offspringMonster": "BattleRex"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Ogre",
+        "offspringMonster": "BattleRex"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "MetalCut",
+      "EvilSlash"
+    ]
+  },
+  {
+    "name": "Poisongon",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "Poisongon"
+      }
+    ],
+    "skills": [
+      "PoisonHit",
+      "PoisonGas",
+      "LushLicks"
+    ]
+  },
+  {
+    "name": "Pteranod",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "BIRD",
+        "offspringMonster": "Pteranod"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "WindBeast",
+      "TailWind"
+    ]
+  },
+  {
+    "name": "Rayburn",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "Rayburn"
+      },
+      {
+        "baseMonster": "LizardMan",
+        "mateMonster": "FaceTree",
+        "offspringMonster": "Rayburn"
+      },
+      {
+        "baseMonster": "LizardMan",
+        "mateMonster": "GateGuard",
+        "offspringMonster": "Rayburn"
+      },
+      {
+        "baseMonster": "LizardMan",
+        "mateMonster": "Gigantes",
+        "offspringMonster": "Rayburn"
+      },
+      {
+        "baseMonster": "LizardMan",
+        "mateMonster": "GoatHorn",
+        "offspringMonster": "Rayburn"
+      },
+      {
+        "baseMonster": "LizardMan",
+        "mateMonster": "Lionex",
+        "offspringMonster": "Rayburn"
+      },
+      {
+        "baseMonster": "LizardMan",
+        "mateMonster": "MadCat",
+        "offspringMonster": "Rayburn"
+      },
+      {
+        "baseMonster": "LizardMan",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "Rayburn"
+      },
+      {
+        "baseMonster": "LizardMan",
+        "mateMonster": "WingSlime",
+        "offspringMonster": "Rayburn"
+      }
+    ],
+    "skills": [
+      "VacuSlash",
+      "DevilCut",
+      "PoisonHit"
+    ]
+  },
+  {
+    "name": "Drygon",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "WATER",
+        "offspringMonster": "Drygon"
+      }
+    ],
+    "skills": [
+      "Sap",
+      "Ramming",
+      "WarCry"
+    ]
+  },
+  {
+    "name": "LizardFly",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "GoHopper",
+        "offspringMonster": "LizardFly"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "Sap",
+      "FireAir"
+    ]
+  },
+  {
+    "name": "GreatDrak",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "BattleRex",
+        "offspringMonster": "GreatDrak"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Gigantes",
+        "offspringMonster": "GreatDrak"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "MetalKing",
+        "offspringMonster": "GreatDrak"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Unicorn",
+        "offspringMonster": "GreatDrak"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "GreatDrak"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Centasaur",
+        "offspringMonster": "GreatDrak"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "KingSlime",
+        "offspringMonster": "GreatDrak"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "SpotKing",
+        "offspringMonster": "GreatDrak"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "GreatDrak"
+      },
+      {
+        "baseMonster": "Dragon",
+        "mateMonster": "Dragon",
+        "offspringMonster": "GreatDrak"
+      },
+      {
+        "baseMonster": "DragonKid",
+        "mateMonster": "DragonKid",
+        "offspringMonster": "GreatDrak"
+      }
+    ],
+    "skills": [
+      "FrigidAir",
+      "IceSlash",
+      "SuckAll"
+    ]
+  },
+  {
+    "name": "SkyDragon",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "SkyDragon"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "MultiCut",
+      "SuckAir"
+    ]
+  },
+  {
+    "name": "Gasgon",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "PLANT",
+        "offspringMonster": "Gasgon"
+      }
+    ],
+    "skills": [
+      "Sacrifice",
+      "Farewell",
+      "Berserker"
+    ]
+  },
+  {
+    "name": "Dragon",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DragonKid",
+        "mateMonster": "DragonKid",
+        "offspringMonster": "Dragon"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "FireSlash",
+      "SuckAll"
+    ]
+  },
+  {
+    "name": "Andreal",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Gulpple",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "BattleRex",
+        "mateMonster": "Akubar",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "BattleRex",
+        "mateMonster": "ArcDemon",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "BattleRex",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "Gasgon",
+        "mateMonster": "Akubar",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "Gasgon",
+        "mateMonster": "ArcDemon",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "Gasgon",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "MadDragon",
+        "mateMonster": "Akubar",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "MadDragon",
+        "mateMonster": "ArcDemon",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "MadDragon",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "FunkyBird",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "GoatHorn",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "Goategon",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "Golem",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "Lionex",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "Ogre",
+        "offspringMonster": "Andreal"
+      },
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "Andreal"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "Surround",
+      "PoisonGas"
+    ]
+  },
+  {
+    "name": "Crestpent",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "BigRoost",
+        "offspringMonster": "Crestpent"
+      }
+    ],
+    "skills": [
+      "StopSpell",
+      "BeDragon",
+      "PoisonHit"
+    ]
+  },
+  {
+    "name": "Serpentia",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "GreatDrak",
+        "mateMonster": "Lionex",
+        "offspringMonster": "Serpentia"
+      },
+      {
+        "baseMonster": "GreatDrak",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "Serpentia"
+      },
+      {
+        "baseMonster": "GreatDrak",
+        "mateMonster": "Octoraid",
+        "offspringMonster": "Serpentia"
+      }
+    ],
+    "skills": [
+      "SlimeBlow",
+      "DevilCut",
+      "RainSlash"
+    ]
+  },
+  {
+    "name": "FairyDrak",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "BUG",
+        "offspringMonster": "FairyDrak"
+      }
+    ],
+    "skills": [
+      "Surround",
+      "SleepAir",
+      "LushLicks"
+    ]
+  },
+  {
+    "name": "MiniDrak",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Picky",
+        "offspringMonster": "MiniDrak"
+      }
+    ],
+    "skills": [
+      "CallHelp",
+      "Ramming",
+      "SandStorm"
+    ]
+  },
+  {
+    "name": "KingCobra",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Babble",
+        "offspringMonster": "KingCobra"
+      }
+    ],
+    "skills": [
+      "PoisonHit",
+      "Curse",
+      "K.O.Dance"
+    ]
+  },
+  {
+    "name": "WingSnake",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "Crestpent",
+        "mateMonster": "Crestpent",
+        "offspringMonster": "WingSnake"
+      }
+    ],
+    "skills": [
+      "SquallHit",
+      "HighJump",
+      "PoisonGas"
+    ]
+  },
+  {
+    "name": "SnakeBat",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Catfly",
+        "offspringMonster": "SnakeBat"
+      },
+      {
+        "baseMonster": "KingCobra",
+        "mateMonster": "Dracky",
+        "offspringMonster": "SnakeBat"
+      }
+    ],
+    "skills": [
+      "RockThrow",
+      "LushLicks",
+      "Errand"
+    ]
+  },
+  {
+    "name": "Divinegon",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "Orochi",
+        "offspringMonster": "Divinegon"
+      },
+      {
+        "baseMonster": "SkyDragon",
+        "mateMonster": "Serpentia",
+        "offspringMonster": "Divinegon"
+      }
+    ],
+    "skills": [
+      "BigBang",
+      "FrigidAir",
+      "Meditate"
+    ]
+  },
+  {
+    "name": "Orochi",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "BOSS",
+        "offspringMonster": "Orochi"
+      },
+      {
+        "baseMonster": "Andreal",
+        "mateMonster": "MedusaEye",
+        "offspringMonster": "Orochi"
+      },
+      {
+        "baseMonster": "GreatDrak",
+        "mateMonster": "MedusaEye",
+        "offspringMonster": "Orochi"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "FireSlash",
+      "BiAttack"
+    ]
+  },
+  {
+    "name": "LizardMan",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "LizardMan"
+      }
+    ],
+    "skills": [
+      "AquaCut",
+      "GigaSlash",
+      "EvilSlash"
+    ]
+  },
+  {
+    "name": "GigaDraco",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "Andreal",
+        "mateMonster": "BossTroll",
+        "offspringMonster": "GigaDraco"
+      },
+      {
+        "baseMonster": "Andreal",
+        "mateMonster": "Gigantes",
+        "offspringMonster": "GigaDraco"
+      },
+      {
+        "baseMonster": "Andreal",
+        "mateMonster": "SkyDragon",
+        "offspringMonster": "GigaDraco"
+      },
+      {
+        "baseMonster": "BattleRex",
+        "mateMonster": "BossTroll",
+        "offspringMonster": "GigaDraco"
+      },
+      {
+        "baseMonster": "BattleRex",
+        "mateMonster": "Gigantes",
+        "offspringMonster": "GigaDraco"
+      },
+      {
+        "baseMonster": "BattleRex",
+        "mateMonster": "SkyDragon",
+        "offspringMonster": "GigaDraco"
+      },
+      {
+        "baseMonster": "GreatDrak",
+        "mateMonster": "BossTroll",
+        "offspringMonster": "GigaDraco"
+      },
+      {
+        "baseMonster": "GreatDrak",
+        "mateMonster": "Gigantes",
+        "offspringMonster": "GigaDraco"
+      },
+      {
+        "baseMonster": "GreatDrak",
+        "mateMonster": "SkyDragon",
+        "offspringMonster": "GigaDraco"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "RockThrow",
+      "Massacre"
+    ]
+  },
+  {
+    "name": "MadDragon",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "MadDragon"
+      },
+      {
+        "baseMonster": "Gasgon",
+        "mateMonster": "BEAST",
+        "offspringMonster": "MadDragon"
+      }
+    ],
+    "skills": [
+      "EvilSlash",
+      "Massacre",
+      "LureDance"
+    ]
+  },
+  {
+    "name": "Tortragon",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Tortragon"
+      }
+    ],
+    "skills": [
+      "Ironize",
+      "MagicBack",
+      "Lightning"
+    ]
+  },
+  {
+    "name": "Vampirus",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "MadGoose",
+        "offspringMonster": "Vampirus"
+      },
+      {
+        "baseMonster": "Pteranod",
+        "mateMonster": "Pteranod",
+        "offspringMonster": "Vampirus"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "CallHelp",
+      "BiAttack"
+    ]
+  },
+  {
+    "name": "Swordgon",
+    "type": 2,
+    "breeds": [
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "Swordgon"
+      }
+    ],
+    "skills": [
+      "CleanCut",
+      "RainSlash",
+      "BladeD"
+    ]
+  },
+  {
+    "name": "GulpBeast",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "Digster",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "WildApe",
+        "mateMonster": "Digster",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "WildApe",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "WildApe",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "Digster",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Yeti",
+        "mateMonster": "Digster",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Yeti",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Yeti",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Unicorn",
+        "mateMonster": "Digster",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Unicorn",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Unicorn",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Dumbira",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Dumbira",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Dumbira",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Dumbira",
+        "mateMonster": "Roboster1",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Dumbira",
+        "mateMonster": "LavaMan",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Dumbira",
+        "mateMonster": "IceMan",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Dumbira",
+        "mateMonster": "Golem",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "Roboster1",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "LavaMan",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "IceMan",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "Golem",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Dumbira",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Yeti",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "BigEye",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "GulpBeast"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "GulpBeast"
+      }
+    ],
+    "skills": [
+      "Massacre",
+      "Ramming",
+      "WarCry"
+    ]
+  },
+  {
+    "name": "IronTurt",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "Tortragon",
+        "offspringMonster": "IronTurt"
+      }
+    ],
+    "skills": [
+      "MagicWall",
+      "StrongD",
+      "Cover"
+    ]
+  },
+  {
+    "name": "NoctoKing",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "ArrowDog",
+        "mateMonster": "Dracky",
+        "offspringMonster": "NoctoKing"
+      },
+      {
+        "baseMonster": "ArrowDog",
+        "mateMonster": "Shadow",
+        "offspringMonster": "NoctoKing"
+      }
+    ],
+    "skills": [
+      "Surround",
+      "SleepAir",
+      "ThickFog"
+    ]
+  },
+  {
+    "name": "WildApe",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "Almiraj",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "WildApe"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "MadPecker",
+        "offspringMonster": "WildApe"
+      }
+    ],
+    "skills": [
+      "TwinSlash",
+      "SideStep",
+      "Errand"
+    ]
+  },
+  {
+    "name": "Tonguella",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Tonguella"
+      }
+    ],
+    "skills": [
+      "NapAttack",
+      "SleepAir",
+      "LushLicks"
+    ]
+  },
+  {
+    "name": "Skullroo",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "Skullroo"
+      }
+    ],
+    "skills": [
+      "ChargeUp",
+      "PaniDance",
+      "EagleEye"
+    ]
+  },
+  {
+    "name": "Dumbira",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "NoctoKing",
+        "mateMonster": "Gigantes",
+        "offspringMonster": "Dumbira"
+      },
+      {
+        "baseMonster": "SuperTen",
+        "mateMonster": "BeastNite",
+        "offspringMonster": "Dumbira"
+      },
+      {
+        "baseMonster": "SuperTen",
+        "mateMonster": "LizardMan",
+        "offspringMonster": "Dumbira"
+      },
+      {
+        "baseMonster": "SuperTen",
+        "mateMonster": "Orc",
+        "offspringMonster": "Dumbira"
+      },
+      {
+        "baseMonster": "SuperTen",
+        "mateMonster": "WalrusMan",
+        "offspringMonster": "Dumbira"
+      },
+      {
+        "baseMonster": "SuperTen",
+        "mateMonster": "Bubblemon",
+        "offspringMonster": "Dumbira"
+      },
+      {
+        "baseMonster": "SuperTen",
+        "mateMonster": "MerTiger",
+        "offspringMonster": "Dumbira"
+      },
+      {
+        "baseMonster": "SuperTen",
+        "mateMonster": "SabreMan",
+        "offspringMonster": "Dumbira"
+      }
+    ],
+    "skills": [
+      "MetalCut",
+      "RainSlash",
+      "TwinSlash"
+    ]
+  },
+  {
+    "name": "Mommonja",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "DuckKite",
+        "offspringMonster": "Mommonja"
+      }
+    ],
+    "skills": [
+      "LureDance",
+      "MouthShut",
+      "EagleEye"
+    ]
+  },
+  {
+    "name": "Catfly",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "BIRD",
+        "offspringMonster": "Catfly"
+      }
+    ],
+    "skills": [
+      "Slow",
+      "StopSpell",
+      "OddDance"
+    ]
+  },
+  {
+    "name": "BeastNite",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "EvilArmor",
+        "offspringMonster": "BeastNite"
+      },
+      {
+        "baseMonster": "CatMage",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "BeastNite"
+      },
+      {
+        "baseMonster": "MadGopher",
+        "mateMonster": "Dumbira",
+        "offspringMonster": "BeastNite"
+      }
+    ],
+    "skills": [
+      "Sleep",
+      "RainSlash",
+      "GigaSlash"
+    ]
+  },
+  {
+    "name": "Beavern",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "WATER",
+        "offspringMonster": "Beavern"
+      }
+    ],
+    "skills": [
+      "IceBolt",
+      "ChargeUp",
+      "Geyser"
+    ]
+  },
+  {
+    "name": "Trumpeter",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "LandOwl",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "LandOwl",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "LandOwl",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "Yeti",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "Balzak",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "LavaMan",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "IceMan",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "Golem",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "Roboster1",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "WildApe",
+        "mateMonster": "WildApe",
+        "offspringMonster": "Trumpeter"
+      },
+      {
+        "baseMonster": "SuperTen",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Trumpeter"
+      }
+    ],
+    "skills": [
+      "Berserker",
+      "SandStorm",
+      "WarCry"
+    ]
+  },
+  {
+    "name": "Grizzly",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "Grizzly"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "Grizzly"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "Roboster1",
+        "offspringMonster": "Grizzly"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "LavaMan",
+        "offspringMonster": "Grizzly"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "IceMan",
+        "offspringMonster": "Grizzly"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "Golem",
+        "offspringMonster": "Grizzly"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "Grizzly"
+      }
+    ],
+    "skills": [
+      "SquallHit",
+      "BiAttack",
+      "LegSweep"
+    ]
+  },
+  {
+    "name": "CatMage",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "Catfly",
+        "mateMonster": "MimeSlime",
+        "offspringMonster": "CatMage"
+      },
+      {
+        "baseMonster": "Catfly",
+        "mateMonster": "CatMage",
+        "offspringMonster": "CatMage"
+      },
+      {
+        "baseMonster": "Catfly",
+        "mateMonster": "TreeBoy",
+        "offspringMonster": "CatMage"
+      },
+      {
+        "baseMonster": "Catfly",
+        "mateMonster": "Sickler",
+        "offspringMonster": "CatMage"
+      },
+      {
+        "baseMonster": "Catfly",
+        "mateMonster": "1EyeClown",
+        "offspringMonster": "CatMage"
+      },
+      {
+        "baseMonster": "Catfly",
+        "mateMonster": "Reaper",
+        "offspringMonster": "CatMage"
+      },
+      {
+        "baseMonster": "Catfly",
+        "mateMonster": "EvilWand",
+        "offspringMonster": "CatMage"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "Surround",
+      "Transform"
+    ]
+  },
+  {
+    "name": "FairyRat",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "LizardFly",
+        "offspringMonster": "FairyRat"
+      }
+    ],
+    "skills": [
+      "Slow",
+      "Surround",
+      "SlimeBlow"
+    ]
+  },
+  {
+    "name": "Almiraj",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Almiraj"
+      }
+    ],
+    "skills": [
+      "Sleep",
+      "ChargeUp",
+      "Berserker"
+    ]
+  },
+  {
+    "name": "DarkHorn",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "BOSS",
+        "offspringMonster": "DarkHorn"
+      }
+    ],
+    "skills": [
+      "Sleep",
+      "StopSpell",
+      "PsycheUp"
+    ]
+  },
+  {
+    "name": "WindBeast",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "Catfly",
+        "mateMonster": "BIRD",
+        "offspringMonster": "WindBeast"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "WindBeast"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "IceBolt",
+      "VacuSlash"
+    ]
+  },
+  {
+    "name": "PillowRat",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "PLANT",
+        "offspringMonster": "PillowRat"
+      }
+    ],
+    "skills": [
+      "Slow",
+      "Ramming",
+      "SideStep"
+    ]
+  },
+  {
+    "name": "HammerMan",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "StubSuck",
+        "offspringMonster": "HammerMan"
+      }
+    ],
+    "skills": [
+      "ChargeUp",
+      "EvilSlash",
+      "Kamikaze"
+    ]
+  },
+  {
+    "name": "Antbear",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "Saccer",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Antbear"
+      }
+    ],
+    "skills": [
+      "MetalCut",
+      "SquallHit",
+      "LushLicks"
+    ]
+  },
+  {
+    "name": "MadGopher",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "SabreMan",
+        "offspringMonster": "MadGopher"
+      }
+    ],
+    "skills": [
+      "BirdBlow",
+      "ZombieCut",
+      "Informer"
+    ]
+  },
+  {
+    "name": "Yeti",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "IronTurt",
+        "mateMonster": "Pteranod",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "IronTurt",
+        "mateMonster": "Gasgon",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "IronTurt",
+        "mateMonster": "Swordgon",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "Goategon",
+        "mateMonster": "Pteranod",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "Goategon",
+        "mateMonster": "Gasgon",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "Goategon",
+        "mateMonster": "Swordgon",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "WildApe",
+        "mateMonster": "Pteranod",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "WildApe",
+        "mateMonster": "Gasgon",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "WildApe",
+        "mateMonster": "Swordgon",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "MadCat",
+        "mateMonster": "MadDragon",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "MadCat",
+        "mateMonster": "BattleRex",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "MadCat",
+        "mateMonster": "SkyDragon",
+        "offspringMonster": "Yeti"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "Orc",
+        "offspringMonster": "Yeti"
+      }
+    ],
+    "skills": [
+      "IceBolt",
+      "IceSlash",
+      "WarCry"
+    ]
+  },
+  {
+    "name": "KingLeo",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "KingLeo"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "KingLeo"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "Balzak",
+        "offspringMonster": "KingLeo"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "GoldGolem",
+        "offspringMonster": "KingLeo"
+      },
+      {
+        "baseMonster": "Trumpeter",
+        "mateMonster": "BossTroll",
+        "offspringMonster": "KingLeo"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "FrigidAir",
+      "BiAttack"
+    ]
+  },
+  {
+    "name": "Unicorn",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "Yeti",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "Goategon",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "WildApe",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "Yeti",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "Goategon",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "WildApe",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "Yeti",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "Goategon",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "WildApe",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "Grizzly",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "Unicorn"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "FangSlime",
+        "offspringMonster": "Unicorn"
+      }
+    ],
+    "skills": [
+      "Heal",
+      "Vivify",
+      "Errand"
+    ]
+  },
+  {
+    "name": "Gorago",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "DarkHorn",
+        "mateMonster": "BOSS",
+        "offspringMonster": "Gorago"
+      },
+      {
+        "baseMonster": "DarkHorn",
+        "mateMonster": "Orochi",
+        "offspringMonster": "Gorago"
+      }
+    ],
+    "skills": [
+      "Bang",
+      "Massacre",
+      "EerieLite"
+    ]
+  },
+  {
+    "name": "MadCat",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "Dragon",
+        "offspringMonster": "MadCat"
+      },
+      {
+        "baseMonster": "CatMage",
+        "mateMonster": "Goategon",
+        "offspringMonster": "MadCat"
+      },
+      {
+        "baseMonster": "CatMage",
+        "mateMonster": "Unicorn",
+        "offspringMonster": "MadCat"
+      }
+    ],
+    "skills": [
+      "VacuSlash",
+      "SquallHit",
+      "LegSweep"
+    ]
+  },
+  {
+    "name": "Saccer",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "BUG",
+        "offspringMonster": "Saccer"
+      }
+    ],
+    "skills": [
+      "Upper",
+      "PsycheUp",
+      "PalsyAir"
+    ]
+  },
+  {
+    "name": "SuperTen",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "TreeSlime",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "FangSlime",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "MadDragon",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "TreeSlime",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "FangSlime",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "MadDragon",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "FunkyBird",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "MadPlant",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "FaceTree",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "FunkyBird",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "MadPlant",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "FaceTree",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "Lipsy",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "Demonite",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "Gremlin",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "Copycat",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "Lipsy",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "Demonite",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "Gremlin",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "Copycat",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "JewelBag",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "JewelBag",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Tonguella",
+        "mateMonster": "Mimic",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "GulpBeast",
+        "mateMonster": "Mimic",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "Mudron",
+        "offspringMonster": "SuperTen"
+      },
+      {
+        "baseMonster": "Dumbira",
+        "mateMonster": "SLIME",
+        "offspringMonster": "SuperTen"
+      }
+    ],
+    "skills": [
+      "K.O.Dance",
+      "Hustle",
+      "Imitate"
+    ]
+  },
+  {
+    "name": "ArrowDog",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "Putrepup",
+        "offspringMonster": "ArrowDog"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "CallHelp",
+      "MouthShut"
+    ]
+  },
+  {
+    "name": "Goategon",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "DrakSlime",
+        "offspringMonster": "Goategon"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "LizardMan",
+        "offspringMonster": "Goategon"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "Slow",
+      "SleepAir"
+    ]
+  },
+  {
+    "name": "BigEye",
+    "type": 4,
+    "breeds": [
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "EyeBall",
+        "offspringMonster": "BigEye"
+      },
+      {
+        "baseMonster": "BEAST",
+        "mateMonster": "Drygon",
+        "offspringMonster": "BigEye"
+      }
+    ],
+    "skills": [
+      "IceBolt",
+      "FrigidAir",
+      "LoveRain"
+    ]
+  },
+  {
+    "name": "Azurile",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "RainHawk",
+        "mateMonster": "BOSS",
+        "offspringMonster": "Azurile"
+      },
+      {
+        "baseMonster": "RainHawk",
+        "mateMonster": "GoldGolem",
+        "offspringMonster": "Azurile"
+      },
+      {
+        "baseMonster": "Shantak",
+        "mateMonster": "BOSS",
+        "offspringMonster": "Azurile"
+      },
+      {
+        "baseMonster": "Shantak",
+        "mateMonster": "GoldGolem",
+        "offspringMonster": "Azurile"
+      }
+    ],
+    "skills": [
+      "Hellblast",
+      "Meditate",
+      "LifeSong"
+    ]
+  },
+  {
+    "name": "BullBird",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "BEAST",
+        "offspringMonster": "BullBird"
+      }
+    ],
+    "skills": [
+      "Shears",
+      "ChargeUp",
+      "Ramming"
+    ]
+  },
+  {
+    "name": "Wyvern",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Wyvern"
+      }
+    ],
+    "skills": [
+      "Heal",
+      "Sleep",
+      "FrigidAir"
+    ]
+  },
+  {
+    "name": "AquaHawk",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "WATER",
+        "offspringMonster": "AquaHawk"
+      }
+    ],
+    "skills": [
+      "CurseOff",
+      "SquallHit",
+      "AquaWall"
+    ]
+  },
+  {
+    "name": "MadGoose",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "Wyvern",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "MadGoose"
+      },
+      {
+        "baseMonster": "Wyvern",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "MadGoose"
+      },
+      {
+        "baseMonster": "LandOwl",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "MadGoose"
+      },
+      {
+        "baseMonster": "LandOwl",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "MadGoose"
+      },
+      {
+        "baseMonster": "MadCondor",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "MadGoose"
+      },
+      {
+        "baseMonster": "MadCondor",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "MadGoose"
+      },
+      {
+        "baseMonster": "Wyvern",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "MadGoose"
+      },
+      {
+        "baseMonster": "LandOwl",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "MadGoose"
+      },
+      {
+        "baseMonster": "MadCondor",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "MadGoose"
+      },
+      {
+        "baseMonster": "CragDevil",
+        "mateMonster": "DuckKite",
+        "offspringMonster": "MadGoose"
+      },
+      {
+        "baseMonster": "CragDevil",
+        "mateMonster": "MadRaven",
+        "offspringMonster": "MadGoose"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Droll",
+        "offspringMonster": "MadGoose"
+      }
+    ],
+    "skills": [
+      "Heal",
+      "WindBeast",
+      "LureDance"
+    ]
+  },
+  {
+    "name": "Garudian",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "Blizzardy",
+        "mateMonster": "Lionex",
+        "offspringMonster": "Garudian"
+      },
+      {
+        "baseMonster": "Phoenix",
+        "mateMonster": "Lionex",
+        "offspringMonster": "Garudian"
+      },
+      {
+        "baseMonster": "ZapBird",
+        "mateMonster": "Lionex",
+        "offspringMonster": "Garudian"
+      },
+      {
+        "baseMonster": "FunkyBird",
+        "mateMonster": "Jamirus",
+        "offspringMonster": "Garudian"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "WindBeast",
+      "AquaCut"
+    ]
+  },
+  {
+    "name": "CragDevil",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BigRoost",
+        "mateMonster": "BEAST",
+        "offspringMonster": "CragDevil"
+      },
+      {
+        "baseMonster": "Emyu",
+        "mateMonster": "BEAST",
+        "offspringMonster": "CragDevil"
+      },
+      {
+        "baseMonster": "MadGoose",
+        "mateMonster": "BEAST",
+        "offspringMonster": "CragDevil"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "PanicAll",
+      "EagleEye"
+    ]
+  },
+  {
+    "name": "FloraJay",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "PLANT",
+        "offspringMonster": "FloraJay"
+      }
+    ],
+    "skills": [
+      "Speed",
+      "BeastCut",
+      "LifeSong"
+    ]
+  },
+  {
+    "name": "Dracky",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "Picky",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Dracky"
+      }
+    ],
+    "skills": [
+      "Antidote",
+      "Sleep",
+      "RobMagic"
+    ]
+  },
+  {
+    "name": "MadCondor",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "LandOwl",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "MadCondor"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "CoilBird",
+        "offspringMonster": "MadCondor"
+      },
+      {
+        "baseMonster": "KiteHawk",
+        "mateMonster": "BigRoost",
+        "offspringMonster": "MadCondor"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "HealUs",
+      "MultiCut"
+    ]
+  },
+  {
+    "name": "WhipBird",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "LandOwl",
+        "mateMonster": "RockSlime",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "LandOwl",
+        "mateMonster": "SlimeBorg",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "LandOwl",
+        "mateMonster": "Digster",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "MadGoose",
+        "mateMonster": "RockSlime",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "MadGoose",
+        "mateMonster": "SlimeBorg",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "MadGoose",
+        "mateMonster": "Digster",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "MadCondor",
+        "mateMonster": "RockSlime",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "MadCondor",
+        "mateMonster": "SlimeBorg",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "MadCondor",
+        "mateMonster": "Digster",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "Blizzardy",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "Blizzardy",
+        "mateMonster": "Golem",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "Blizzardy",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "Blizzardy",
+        "mateMonster": "Merman",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "ZapBird",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "ZapBird",
+        "mateMonster": "Golem",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "ZapBird",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "ZapBird",
+        "mateMonster": "Merman",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Rayburn",
+        "offspringMonster": "WhipBird"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "SnakeBat",
+        "offspringMonster": "WhipBird"
+      }
+    ],
+    "skills": [
+      "Ironize",
+      "ThickFog",
+      "TatsuCall"
+    ]
+  },
+  {
+    "name": "DuckKite",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "BUG",
+        "offspringMonster": "DuckKite"
+      }
+    ],
+    "skills": [
+      "Sleep",
+      "PanicAll",
+      "Curse"
+    ]
+  },
+  {
+    "name": "KiteHawk",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Facer",
+        "offspringMonster": "KiteHawk"
+      },
+      {
+        "baseMonster": "DuckKite",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "KiteHawk"
+      }
+    ],
+    "skills": [
+      "MagicWall",
+      "Curse",
+      "TailWind"
+    ]
+  },
+  {
+    "name": "Emyu",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "KiteHawk",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Emyu"
+      },
+      {
+        "baseMonster": "MadCondor",
+        "mateMonster": "MadPecker",
+        "offspringMonster": "Emyu"
+      },
+      {
+        "baseMonster": "MadPecker",
+        "mateMonster": "BigEye",
+        "offspringMonster": "Emyu"
+      },
+      {
+        "baseMonster": "MadPecker",
+        "mateMonster": "DarkEye",
+        "offspringMonster": "Emyu"
+      }
+    ],
+    "skills": [
+      "WindBeast",
+      "Hustle",
+      "Errand"
+    ]
+  },
+  {
+    "name": "FunkyBird",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "DanceVegi",
+        "offspringMonster": "FunkyBird"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "TropicGel",
+        "offspringMonster": "FunkyBird"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Brushead",
+        "offspringMonster": "FunkyBird"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Pyuro",
+        "offspringMonster": "FunkyBird"
+      },
+      {
+        "baseMonster": "CragDevil",
+        "mateMonster": "CragDevil",
+        "offspringMonster": "FunkyBird"
+      }
+    ],
+    "skills": [
+      "PaniDance",
+      "LifeDance",
+      "Hustle"
+    ]
+  },
+  {
+    "name": "MadPecker",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "MadPecker"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "Sap",
+      "VacuSlash"
+    ]
+  },
+  {
+    "name": "BigRoost",
+    "type": 9,
+    "breeds": [],
+    "skills": [
+      "VacuSlash",
+      "SandStorm",
+      "Dodge"
+    ]
+  },
+  {
+    "name": "Blizzardy",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Metaly",
+        "offspringMonster": "Blizzardy"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Metabble",
+        "offspringMonster": "Blizzardy"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "SuperTen",
+        "offspringMonster": "Blizzardy"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Yeti",
+        "offspringMonster": "Blizzardy"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Goategon",
+        "offspringMonster": "Blizzardy"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "Blizzardy"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "Blizzardy"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "Blizzardy"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "Blizzardy"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "Blizzardy"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Servant",
+        "offspringMonster": "Blizzardy"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "IceMan",
+        "offspringMonster": "Blizzardy"
+      }
+    ],
+    "skills": [
+      "Beat",
+      "FrigidAir",
+      "IceSlash"
+    ]
+  },
+  {
+    "name": "RainHawk",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "Blizzardy",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "RainHawk"
+      },
+      {
+        "baseMonster": "Blizzardy",
+        "mateMonster": "Vampirus",
+        "offspringMonster": "RainHawk"
+      }
+    ],
+    "skills": [
+      "MegaMagic",
+      "Surge",
+      "StrongD"
+    ]
+  },
+  {
+    "name": "MistyWing",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "MistyWing"
+      }
+    ],
+    "skills": [
+      "Barrier",
+      "EerieLite",
+      "Informer"
+    ]
+  },
+  {
+    "name": "Picky",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Picky"
+      }
+    ],
+    "skills": [
+      "Sap",
+      "Surround",
+      "BugBlow"
+    ]
+  },
+  {
+    "name": "LandOwl",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BullBird",
+        "mateMonster": "BEAST",
+        "offspringMonster": "LandOwl"
+      },
+      {
+        "baseMonster": "Garudian",
+        "mateMonster": "SLIME",
+        "offspringMonster": "LandOwl"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "BoltSlash",
+      "SideStep"
+    ]
+  },
+  {
+    "name": "MadRaven",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "MadRaven"
+      }
+    ],
+    "skills": [
+      "HighJump",
+      "TailWind",
+      "EagleEye"
+    ]
+  },
+  {
+    "name": "ZapBird",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "MadCondor",
+        "mateMonster": "Gismo",
+        "offspringMonster": "ZapBird"
+      },
+      {
+        "baseMonster": "Phoenix",
+        "mateMonster": "Gismo",
+        "offspringMonster": "ZapBird"
+      },
+      {
+        "baseMonster": "WhipBird",
+        "mateMonster": "Gismo",
+        "offspringMonster": "ZapBird"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "BOSS",
+        "offspringMonster": "ZapBird"
+      }
+    ],
+    "skills": [
+      "Hellblast",
+      "Lightning",
+      "BoltSlash"
+    ]
+  },
+  {
+    "name": "StubBird",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "RockSlime",
+        "offspringMonster": "StubBird"
+      }
+    ],
+    "skills": [
+      "TwinHits",
+      "BugBlow",
+      "RainSlash"
+    ]
+  },
+  {
+    "name": "Shantak",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "WhipBird",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "Shantak"
+      },
+      {
+        "baseMonster": "WhipBird",
+        "mateMonster": "Jamirus",
+        "offspringMonster": "Shantak"
+      }
+    ],
+    "skills": [
+      "HealUs",
+      "FireAir",
+      "SuckAll"
+    ]
+  },
+  {
+    "name": "Phoenix",
+    "type": 9,
+    "breeds": [
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "DrakSlime",
+        "offspringMonster": "Phoenix"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "Phoenix"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "IronTurt",
+        "offspringMonster": "Phoenix"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Grizzly",
+        "offspringMonster": "Phoenix"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "ArcDemon",
+        "offspringMonster": "Phoenix"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Copycat",
+        "offspringMonster": "Phoenix"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "Gismo",
+        "offspringMonster": "Phoenix"
+      },
+      {
+        "baseMonster": "BIRD",
+        "mateMonster": "LavaMan",
+        "offspringMonster": "Phoenix"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "SquallHit",
+      "TailWind"
+    ]
+  },
+  {
+    "name": "WingTree",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "BIRD",
+        "offspringMonster": "WingTree"
+      }
+    ],
+    "skills": [
+      "Farewell",
+      "ZombieCut",
+      "StepGuard"
+    ]
+  },
+  {
+    "name": "StubSuck",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "AmberWeed",
+        "mateMonster": "BEAST",
+        "offspringMonster": "StubSuck"
+      },
+      {
+        "baseMonster": "GhosTree",
+        "mateMonster": "GhosTree",
+        "offspringMonster": "StubSuck"
+      }
+    ],
+    "skills": [
+      "Sleep",
+      "ZombieCut",
+      "StepGuard"
+    ]
+  },
+  {
+    "name": "HerbMan",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "DanceVegi",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "HerbMan"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "FunkyBird",
+        "offspringMonster": "HerbMan"
+      }
+    ],
+    "skills": [
+      "Curse",
+      "Focus",
+      "DanceShut"
+    ]
+  },
+  {
+    "name": "Rosevine",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "BOSS",
+        "offspringMonster": "Rosevine"
+      }
+    ],
+    "skills": [
+      "BiAttack",
+      "UltraDown",
+      "BladeD"
+    ]
+  },
+  {
+    "name": "DanceVegi",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "MadPlant",
+        "mateMonster": "BEAST",
+        "offspringMonster": "DanceVegi"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "Facer",
+        "offspringMonster": "DanceVegi"
+      }
+    ],
+    "skills": [
+      "K.O.Dance",
+      "LureDance",
+      "SideStep"
+    ]
+  },
+  {
+    "name": "CactiBall",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "BUG",
+        "offspringMonster": "CactiBall"
+      }
+    ],
+    "skills": [
+      "Paralyze",
+      "HighJump",
+      "OddDance"
+    ]
+  },
+  {
+    "name": "EvilSeed",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "RockSlime",
+        "offspringMonster": "EvilSeed"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "BigEye",
+        "offspringMonster": "EvilSeed"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "DuckKite",
+        "offspringMonster": "EvilSeed"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "Butterfly",
+        "offspringMonster": "EvilSeed"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "Eyeder",
+        "offspringMonster": "EvilSeed"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "DarkEye",
+        "offspringMonster": "EvilSeed"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "EyeBall",
+        "offspringMonster": "EvilSeed"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "MadMirror",
+        "offspringMonster": "EvilSeed"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "Gamanian",
+        "offspringMonster": "EvilSeed"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "KiteHawk",
+        "offspringMonster": "EvilSeed"
+      },
+      {
+        "baseMonster": "Eggplaton",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "EvilSeed"
+      }
+    ],
+    "skills": [
+      "CleanCut",
+      "Paralyze",
+      "Radiant"
+    ]
+  },
+  {
+    "name": "Oniono",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "Gophecada",
+        "offspringMonster": "Oniono"
+      }
+    ],
+    "skills": [
+      "RobMagic",
+      "ChargeUp",
+      "SleepAir"
+    ]
+  },
+  {
+    "name": "Warubou",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "Warubou",
+        "mateMonster": "Watabou",
+        "offspringMonster": "Warubou"
+      }
+    ],
+    "skills": [
+      "MPass",
+      "DeMagic",
+      "Pheromone"
+    ]
+  },
+  {
+    "name": "BeanMan",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "PillowRat",
+        "offspringMonster": "BeanMan"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "FishRider",
+        "offspringMonster": "BeanMan"
+      },
+      {
+        "baseMonster": "Eggplaton",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "BeanMan"
+      }
+    ],
+    "skills": [
+      "TwinHits",
+      "RobMagic",
+      "MapMagic"
+    ]
+  },
+  {
+    "name": "MadPlant",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "SLIME",
+        "offspringMonster": "MadPlant"
+      }
+    ],
+    "skills": [
+      "NumbOff",
+      "Sap",
+      "Slow"
+    ]
+  },
+  {
+    "name": "Egdracil",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "Rosevine",
+        "mateMonster": "Gigantes",
+        "offspringMonster": "Egdracil"
+      }
+    ],
+    "skills": [
+      "Vivify",
+      "SleepAir",
+      "SuckAll"
+    ]
+  },
+  {
+    "name": "Toadstool",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "Toadstool"
+      }
+    ],
+    "skills": [
+      "NapAttack",
+      "SleepAir",
+      "MouthShut"
+    ]
+  },
+  {
+    "name": "Gulpple",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "Gulpple"
+      }
+    ],
+    "skills": [
+      "NapAttack",
+      "HighJump",
+      "SleepAir"
+    ]
+  },
+  {
+    "name": "TreeBoy",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "Pixy",
+        "offspringMonster": "TreeBoy"
+      },
+      {
+        "baseMonster": "FooHero",
+        "mateMonster": "EvilWand",
+        "offspringMonster": "TreeBoy"
+      }
+    ],
+    "skills": [
+      "MPass",
+      "CurseOff",
+      "Hustle"
+    ]
+  },
+  {
+    "name": "ManEater",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "EvilSeed",
+        "mateMonster": "EvilSeed",
+        "offspringMonster": "ManEater"
+      },
+      {
+        "baseMonster": "EvilSeed",
+        "mateMonster": "Slurperon",
+        "offspringMonster": "ManEater"
+      }
+    ],
+    "skills": [
+      "DrakSlash",
+      "PsycheUp",
+      "SleepAir"
+    ]
+  },
+  {
+    "name": "Watabou",
+    "type": 10,
+    "breeds": [],
+    "skills": []
+  },
+  {
+    "name": "FireWeed",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "FireWeed"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "DeChaos",
+      "PalsyAir"
+    ]
+  },
+  {
+    "name": "AmberWeed",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "AmberWeed"
+      }
+    ],
+    "skills": [
+      "TwinHits",
+      "Barrier",
+      "MagicWall"
+    ]
+  },
+  {
+    "name": "Devipine",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "Gulpple",
+        "offspringMonster": "Devipine"
+      }
+    ],
+    "skills": [
+      "Beat",
+      "SleepAir",
+      "PoisonGas"
+    ]
+  },
+  {
+    "name": "Snapper",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "ManEater",
+        "mateMonster": "ManEater",
+        "offspringMonster": "Snapper"
+      }
+    ],
+    "skills": [
+      "StopSpell",
+      "CallHelp",
+      "RainSlash"
+    ]
+  },
+  {
+    "name": "Eggplaton",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "Aquarella",
+        "offspringMonster": "Eggplaton"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "Lipsy",
+        "offspringMonster": "Eggplaton"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "Droll",
+        "offspringMonster": "Eggplaton"
+      }
+    ],
+    "skills": [
+      "MPass",
+      "OddDance",
+      "LureDance"
+    ]
+  },
+  {
+    "name": "FloraMan",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "BEAST",
+        "offspringMonster": "FloraMan"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "Antidote",
+      "CurseOff"
+    ]
+  },
+  {
+    "name": "Slurperon",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "WATER",
+        "offspringMonster": "Slurperon"
+      }
+    ],
+    "skills": [
+      "Sleep",
+      "OddDance",
+      "LushLicks"
+    ]
+  },
+  {
+    "name": "FaceTree",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "HerbMan",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "FaceTree"
+      },
+      {
+        "baseMonster": "PLANT",
+        "mateMonster": "NiteWhip",
+        "offspringMonster": "FaceTree"
+      },
+      {
+        "baseMonster": "GhosTree",
+        "mateMonster": "Snapper",
+        "offspringMonster": "FaceTree"
+      }
+    ],
+    "skills": [
+      "StopSpell",
+      "Curse",
+      "OddDance"
+    ]
+  },
+  {
+    "name": "GhosTree",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "StubSuck",
+        "mateMonster": "Puppetor",
+        "offspringMonster": "GhosTree"
+      },
+      {
+        "baseMonster": "StubSuck",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "GhosTree"
+      }
+    ],
+    "skills": [
+      "RobMagic",
+      "LureDance",
+      "EerieLite"
+    ]
+  },
+  {
+    "name": "FooHero",
+    "type": 10,
+    "breeds": [
+      {
+        "baseMonster": "TreeBoy",
+        "mateMonster": "BeastNite",
+        "offspringMonster": "FooHero"
+      },
+      {
+        "baseMonster": "TreeBoy",
+        "mateMonster": "SlimeNite",
+        "offspringMonster": "FooHero"
+      },
+      {
+        "baseMonster": "TreeBoy",
+        "mateMonster": "HammerMan",
+        "offspringMonster": "FooHero"
+      }
+    ],
+    "skills": [
+      "Bolt",
+      "Heal",
+      "GigaSlash"
+    ]
+  },
+  {
+    "name": "Catapila",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Catapila"
+      }
+    ],
+    "skills": [
+      "Upper",
+      "PoisonHit",
+      "ThickFog"
+    ]
+  },
+  {
+    "name": "StagBug",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "StagBug"
+      }
+    ],
+    "skills": [
+      "Sleep",
+      "FireAir",
+      "LegSweep"
+    ]
+  },
+  {
+    "name": "Eyeder",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "Catapila",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Eyeder"
+      },
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "AmberWeed",
+        "offspringMonster": "Eyeder"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "Heal",
+      "MapMagic"
+    ]
+  },
+  {
+    "name": "WarMantis",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "Sickler",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "WarMantis"
+      }
+    ],
+    "skills": [
+      "VacuSlash",
+      "Shears",
+      "GigaSlash"
+    ]
+  },
+  {
+    "name": "MultiEyes",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "Catapila",
+        "mateMonster": "Catapila",
+        "offspringMonster": "MultiEyes"
+      },
+      {
+        "baseMonster": "TailEater",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "MultiEyes"
+      }
+    ],
+    "skills": [
+      "Sap",
+      "TwinHits",
+      "PalsyAir"
+    ]
+  },
+  {
+    "name": "Gophecada",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Gophecada"
+      }
+    ],
+    "skills": [
+      "Beat",
+      "MagicBack",
+      "CallHelp"
+    ]
+  },
+  {
+    "name": "Pyuro",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "WATER",
+        "offspringMonster": "Pyuro"
+      }
+    ],
+    "skills": [
+      "Speed",
+      "WindBeast",
+      "MouthShut"
+    ]
+  },
+  {
+    "name": "GiantMoth",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "Butterfly",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "GiantMoth"
+      },
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "Saccer",
+        "offspringMonster": "GiantMoth"
+      },
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "RayGigas",
+        "offspringMonster": "GiantMoth"
+      }
+    ],
+    "skills": [
+      "WindBeast",
+      "Paralyze",
+      "Radiant"
+    ]
+  },
+  {
+    "name": "HornBeet",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "StagBug",
+        "mateMonster": "StagBug",
+        "offspringMonster": "HornBeet"
+      },
+      {
+        "baseMonster": "ArmorPede",
+        "mateMonster": "WarMantis",
+        "offspringMonster": "HornBeet"
+      },
+      {
+        "baseMonster": "ArmorPede",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "HornBeet"
+      },
+      {
+        "baseMonster": "WarMantis",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "HornBeet"
+      }
+    ],
+    "skills": [
+      "RockThrow",
+      "BoltSlash",
+      "DevilCut"
+    ]
+  },
+  {
+    "name": "Butterfly",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "BIRD",
+        "offspringMonster": "Butterfly"
+      }
+    ],
+    "skills": [
+      "Surround",
+      "CallHelp",
+      "Curse"
+    ]
+  },
+  {
+    "name": "ArmyAnt",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "GiantSlug",
+        "mateMonster": "SLIME",
+        "offspringMonster": "ArmyAnt"
+      }
+    ],
+    "skills": [
+      "CallHelp",
+      "NapAttack",
+      "Kamikaze"
+    ]
+  },
+  {
+    "name": "ArmyCrab",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "DarkCrab",
+        "offspringMonster": "ArmyCrab"
+      },
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "CancerMan",
+        "offspringMonster": "ArmyCrab"
+      }
+    ],
+    "skills": [
+      "Upper",
+      "CallHelp",
+      "MetalCut"
+    ]
+  },
+  {
+    "name": "Droll",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "Eyeder",
+        "mateMonster": "Eyeder",
+        "offspringMonster": "Droll"
+      },
+      {
+        "baseMonster": "TailEater",
+        "mateMonster": "TailEater",
+        "offspringMonster": "Droll"
+      },
+      {
+        "baseMonster": "Butterfly",
+        "mateMonster": "Butterfly",
+        "offspringMonster": "Droll"
+      },
+      {
+        "baseMonster": "Lipsy",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Droll"
+      },
+      {
+        "baseMonster": "Lipsy",
+        "mateMonster": "Aquarella",
+        "offspringMonster": "Droll"
+      },
+      {
+        "baseMonster": "Lipsy",
+        "mateMonster": "Octokid",
+        "offspringMonster": "Droll"
+      },
+      {
+        "baseMonster": "Lipsy",
+        "mateMonster": "Angleron",
+        "offspringMonster": "Droll"
+      },
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "Spooky",
+        "offspringMonster": "Droll"
+      }
+    ],
+    "skills": [
+      "Slow",
+      "Shears",
+      "StepGuard"
+    ]
+  },
+  {
+    "name": "Armorpion",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "HornBeet",
+        "mateMonster": "HornBeet",
+        "offspringMonster": "Armorpion"
+      },
+      {
+        "baseMonster": "WarMantis",
+        "mateMonster": "CancerMan",
+        "offspringMonster": "Armorpion"
+      },
+      {
+        "baseMonster": "WarMantis",
+        "mateMonster": "RogueNite",
+        "offspringMonster": "Armorpion"
+      },
+      {
+        "baseMonster": "WarMantis",
+        "mateMonster": "Octoraid",
+        "offspringMonster": "Armorpion"
+      }
+    ],
+    "skills": [
+      "ZombieCut",
+      "RainSlash",
+      "EvilSlash"
+    ]
+  },
+  {
+    "name": "Sickler",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "1EyeClown",
+        "offspringMonster": "Sickler"
+      },
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "Reaper",
+        "offspringMonster": "Sickler"
+      },
+      {
+        "baseMonster": "WarMantis",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Sickler"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "DevilCut",
+      "SquallHit"
+    ]
+  },
+  {
+    "name": "GiantWorm",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "GiantWorm"
+      }
+    ],
+    "skills": [
+      "BeastCut",
+      "OddDance",
+      "StepGuard"
+    ]
+  },
+  {
+    "name": "WeedBug",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "PLANT",
+        "offspringMonster": "WeedBug"
+      }
+    ],
+    "skills": [
+      "RobMagic",
+      "Barrier",
+      "MagicWall"
+    ]
+  },
+  {
+    "name": "TailEater",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "WeedBug",
+        "mateMonster": "PLANT",
+        "offspringMonster": "TailEater"
+      },
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "FloraMan",
+        "offspringMonster": "TailEater"
+      }
+    ],
+    "skills": [
+      "IceSlash",
+      "PoisonGas",
+      "Radiant"
+    ]
+  },
+  {
+    "name": "GoHopper",
+    "type": 11,
+    "breeds": [],
+    "skills": [
+      "RobMagic",
+      "CallHelp",
+      "ChargeUp"
+    ]
+  },
+  {
+    "name": "MadHornet",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "Eyeder",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "MadHornet"
+      },
+      {
+        "baseMonster": "Droll",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "MadHornet"
+      },
+      {
+        "baseMonster": "Pyuro",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "MadHornet"
+      },
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "FairyRat",
+        "offspringMonster": "MadHornet"
+      },
+      {
+        "baseMonster": "Butterfly",
+        "mateMonster": "Pyuro",
+        "offspringMonster": "MadHornet"
+      }
+    ],
+    "skills": [
+      "PoisonHit",
+      "Paralyze",
+      "TailWind"
+    ]
+  },
+  {
+    "name": "Digster",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "BOSS",
+        "offspringMonster": "Digster"
+      },
+      {
+        "baseMonster": "ArmyCrab",
+        "mateMonster": "Clawster",
+        "offspringMonster": "Digster"
+      }
+    ],
+    "skills": [
+      "Farewell",
+      "StrongD",
+      "SuckAll"
+    ]
+  },
+  {
+    "name": "GiantSlug",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "SLIME",
+        "offspringMonster": "GiantSlug"
+      }
+    ],
+    "skills": [
+      "LushLicks",
+      "Dodge",
+      "Whistle"
+    ]
+  },
+  {
+    "name": "Lipsy",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "Lipsy"
+      }
+    ],
+    "skills": [
+      "LushLicks",
+      "Ahhh",
+      "Pheromone"
+    ]
+  },
+  {
+    "name": "ArmorPede",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "GiantWorm",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "ArmorPede"
+      },
+      {
+        "baseMonster": "Droll",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "ArmorPede"
+      },
+      {
+        "baseMonster": "BUG",
+        "mateMonster": "IronTurt",
+        "offspringMonster": "ArmorPede"
+      },
+      {
+        "baseMonster": "MultiEyes",
+        "mateMonster": "RockSlime",
+        "offspringMonster": "ArmorPede"
+      },
+      {
+        "baseMonster": "MultiEyes",
+        "mateMonster": "Tortragon",
+        "offspringMonster": "ArmorPede"
+      }
+    ],
+    "skills": [
+      "Upper",
+      "TwinHits",
+      "TwinSlash"
+    ]
+  },
+  {
+    "name": "Belzebub",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "MadHornet",
+        "mateMonster": "GoHopper",
+        "offspringMonster": "Belzebub"
+      },
+      {
+        "baseMonster": "MultiEyes",
+        "mateMonster": "Butterfly",
+        "offspringMonster": "Belzebub"
+      },
+      {
+        "baseMonster": "MultiEyes",
+        "mateMonster": "Pyuro",
+        "offspringMonster": "Belzebub"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "Farewell",
+      "Ramming"
+    ]
+  },
+  {
+    "name": "Skularach",
+    "type": 11,
+    "breeds": [
+      {
+        "baseMonster": "Armorpion",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "Skularach"
+      }
+    ],
+    "skills": [
+      "Lightning",
+      "BiAttack",
+      "PoisonGas"
+    ]
+  },
+  {
+    "name": "EvilBeast",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "EvilBeast"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "Ironize",
+      "FrigidAir"
+    ]
+  },
+  {
+    "name": "Demonite",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "BIRD",
+        "offspringMonster": "Demonite"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "FireAir",
+      "FrigidAir"
+    ]
+  },
+  {
+    "name": "GoatHorn",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "ArcDemon",
+        "mateMonster": "BEAST",
+        "offspringMonster": "GoatHorn"
+      },
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "DarkHorn",
+        "offspringMonster": "GoatHorn"
+      }
+    ],
+    "skills": [
+      "Bang",
+      "Infernos",
+      "IceBolt"
+    ]
+  },
+  {
+    "name": "1EyeClown",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "Pixy",
+        "mateMonster": "SLIME",
+        "offspringMonster": "1EyeClown"
+      },
+      {
+        "baseMonster": "Demonite",
+        "mateMonster": "SLIME",
+        "offspringMonster": "1EyeClown"
+      },
+      {
+        "baseMonster": "EyeBall",
+        "mateMonster": "SLIME",
+        "offspringMonster": "1EyeClown"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "Firebal",
+      "IceBolt"
+    ]
+  },
+  {
+    "name": "Grendal",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "SkulRider",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Grendal"
+      },
+      {
+        "baseMonster": "EvilBeast",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Grendal"
+      },
+      {
+        "baseMonster": "Gremlin",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Grendal"
+      },
+      {
+        "baseMonster": "SkulRider",
+        "mateMonster": "MedusaEye",
+        "offspringMonster": "Grendal"
+      },
+      {
+        "baseMonster": "EvilBeast",
+        "mateMonster": "MedusaEye",
+        "offspringMonster": "Grendal"
+      },
+      {
+        "baseMonster": "Gremlin",
+        "mateMonster": "MedusaEye",
+        "offspringMonster": "Grendal"
+      },
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "MadDragon",
+        "offspringMonster": "Grendal"
+      },
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "BeastNite",
+        "offspringMonster": "Grendal"
+      }
+    ],
+    "skills": [
+      "FireSlash",
+      "DrakSlash",
+      "Cover"
+    ]
+  },
+  {
+    "name": "Ogre",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "Unicorn",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "Digster",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Unicorn",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Digster",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "Unicorn",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "Digster",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "Roboster1",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "WalrusMan",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "MerTiger",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Roboster1",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "WalrusMan",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "MerTiger",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "Roboster1",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "WalrusMan",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "MerTiger",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "GateGuard",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Ogre"
+      },
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "HammerMan",
+        "offspringMonster": "Ogre"
+      }
+    ],
+    "skills": [
+      "MetalCut",
+      "PsycheUp",
+      "Massacre"
+    ]
+  },
+  {
+    "name": "MadKnight",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "RogueNite",
+        "offspringMonster": "MadKnight"
+      }
+    ],
+    "skills": [
+      "BeastCut",
+      "GigaSlash",
+      "Massacre"
+    ]
+  },
+  {
+    "name": "Durran",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "Centasaur",
+        "mateMonster": "GoldGolem",
+        "offspringMonster": "Durran"
+      },
+      {
+        "baseMonster": "GoldGolem",
+        "mateMonster": "Centasaur",
+        "offspringMonster": "Durran"
+      },
+      {
+        "baseMonster": "Jamirus",
+        "mateMonster": "Serpentia",
+        "offspringMonster": "Durran"
+      }
+    ],
+    "skills": [
+      "WindBeast",
+      "DrakSlash",
+      "BirdBlow"
+    ]
+  },
+  {
+    "name": "DarkEye",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "PLANT",
+        "offspringMonster": "DarkEye"
+      }
+    ],
+    "skills": [
+      "CleanCut",
+      "PalsyAir",
+      "Radiant"
+    ]
+  },
+  {
+    "name": "Gremlin",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Gremlin"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "Heal",
+      "StopSpell"
+    ]
+  },
+  {
+    "name": "GateGuard",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "AxeShark",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "Coatol",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "AxeShark",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "Coatol",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "AxeShark",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Coatol",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "GiantMoth",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "MistyWing",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "GiantMoth",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "MistyWing",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "GiantMoth",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "MistyWing",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "Rosevine",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "SlimeBorg",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "Rosevine",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "SlimeBorg",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Rosevine",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "SlimeBorg",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "Swordgon",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "Swordgon",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Swordgon",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Demonite",
+        "mateMonster": "Demonite",
+        "offspringMonster": "GateGuard"
+      },
+      {
+        "baseMonster": "Ogre",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "GateGuard"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "CleanCut",
+      "ThickFog"
+    ]
+  },
+  {
+    "name": "EvilWell",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "BossTroll",
+        "mateMonster": "IceMan",
+        "offspringMonster": "EvilWell"
+      },
+      {
+        "baseMonster": "Ogre",
+        "mateMonster": "LavaMan",
+        "offspringMonster": "EvilWell"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "ChargeUp",
+      "WarCry"
+    ]
+  },
+  {
+    "name": "Titanis",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "Durran",
+        "mateMonster": "DarkHorn",
+        "offspringMonster": "Titanis"
+      }
+    ],
+    "skills": [
+      "Bang",
+      "Berserker",
+      "UltraDown"
+    ]
+  },
+  {
+    "name": "EyeBall",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "BUG",
+        "offspringMonster": "EyeBall"
+      }
+    ],
+    "skills": [
+      "MagicBack",
+      "WarCry",
+      "Outside"
+    ]
+  },
+  {
+    "name": "ArcDemon",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "Andreal",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "Garudian",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Andreal",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Garudian",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "Andreal",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "Garudian",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "KingSlime",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "KingSlime",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "KingSlime",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "MetalKing",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "Orochi",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "SpotKing",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "MetalKing",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Orochi",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "SpotKing",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "MetalKing",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "Orochi",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "SpotKing",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "AgDevil",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Gigantes",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "GateGuard",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "Ogre",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "ArcDemon"
+      },
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "BOSS",
+        "offspringMonster": "ArcDemon"
+      }
+    ],
+    "skills": [
+      "Bang",
+      "VacuSlash",
+      "BoltSlash"
+    ]
+  },
+  {
+    "name": "ChopClown",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "1EyeClown",
+        "mateMonster": "1EyeClown",
+        "offspringMonster": "ChopClown"
+      },
+      {
+        "baseMonster": "Lionex",
+        "mateMonster": "MimeSlime",
+        "offspringMonster": "ChopClown"
+      }
+    ],
+    "skills": [
+      "TwinHits",
+      "VacuSlash",
+      "SquallHit"
+    ]
+  },
+  {
+    "name": "Gigantes",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "SkulRider",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "Gigantes"
+      },
+      {
+        "baseMonster": "EvilBeast",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "Gigantes"
+      },
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "BigEye",
+        "offspringMonster": "Gigantes"
+      }
+    ],
+    "skills": [
+      "SlimeBlow",
+      "ChargeUp",
+      "EvilSlash"
+    ]
+  },
+  {
+    "name": "LampGenie",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "Centasaur",
+        "mateMonster": "BOSS",
+        "offspringMonster": "LampGenie"
+      }
+    ],
+    "skills": [
+      "Heal",
+      "Sleep",
+      "TailWind"
+    ]
+  },
+  {
+    "name": "Pixy",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Pixy"
+      }
+    ],
+    "skills": [
+      "Antidote",
+      "TwinHits",
+      "SealPray"
+    ]
+  },
+  {
+    "name": "EvilArmor",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "ArcDemon",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "EvilArmor"
+      },
+      {
+        "baseMonster": "Ogre",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "EvilArmor"
+      },
+      {
+        "baseMonster": "GateGuard",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "EvilArmor"
+      },
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "ArmorPede",
+        "offspringMonster": "EvilArmor"
+      }
+    ],
+    "skills": [
+      "FireSlash",
+      "BoltSlash",
+      "AquaCut"
+    ]
+  },
+  {
+    "name": "SkulRider",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "SkulRider"
+      }
+    ],
+    "skills": [
+      "FireSlash",
+      "RainSlash",
+      "LegSweep"
+    ]
+  },
+  {
+    "name": "AgDevil",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "SkulRider",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "AgDevil"
+      },
+      {
+        "baseMonster": "EvilBeast",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "AgDevil"
+      },
+      {
+        "baseMonster": "Gremlin",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "AgDevil"
+      },
+      {
+        "baseMonster": "SkulRider",
+        "mateMonster": "MedusaEye",
+        "offspringMonster": "AgDevil"
+      },
+      {
+        "baseMonster": "EvilBeast",
+        "mateMonster": "MedusaEye",
+        "offspringMonster": "AgDevil"
+      },
+      {
+        "baseMonster": "Gremlin",
+        "mateMonster": "MedusaEye",
+        "offspringMonster": "AgDevil"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "Sacrifice",
+      "SleepAir"
+    ]
+  },
+  {
+    "name": "Lionex",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "ArcDemon",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "Lionex"
+      },
+      {
+        "baseMonster": "ArcDemon",
+        "mateMonster": "Garudian",
+        "offspringMonster": "Lionex"
+      },
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "LizardMan",
+        "offspringMonster": "Lionex"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "HealUs",
+      "VacuSlash"
+    ]
+  },
+  {
+    "name": "Bubblemon",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "WATER",
+        "offspringMonster": "Bubblemon"
+      }
+    ],
+    "skills": [
+      "Watershot",
+      "IceSlash",
+      "BladeD"
+    ]
+  },
+  {
+    "name": "BossTroll",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "Ogre",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "BossTroll"
+      },
+      {
+        "baseMonster": "Ogre",
+        "mateMonster": "Balzak",
+        "offspringMonster": "BossTroll"
+      },
+      {
+        "baseMonster": "Ogre",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "BossTroll"
+      },
+      {
+        "baseMonster": "Centasaur",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "BossTroll"
+      },
+      {
+        "baseMonster": "Centasaur",
+        "mateMonster": "Balzak",
+        "offspringMonster": "BossTroll"
+      },
+      {
+        "baseMonster": "Centasaur",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "BossTroll"
+      },
+      {
+        "baseMonster": "Ogre",
+        "mateMonster": "WalrusMan",
+        "offspringMonster": "BossTroll"
+      },
+      {
+        "baseMonster": "Centasaur",
+        "mateMonster": "WalrusMan",
+        "offspringMonster": "BossTroll"
+      },
+      {
+        "baseMonster": "GoatHorn",
+        "mateMonster": "BEAST",
+        "offspringMonster": "BossTroll"
+      }
+    ],
+    "skills": [
+      "Massacre",
+      "Ramming",
+      "Cover"
+    ]
+  },
+  {
+    "name": "Orc",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "BeanMan",
+        "offspringMonster": "Orc"
+      }
+    ],
+    "skills": [
+      "Vivify",
+      "Sap",
+      "BirdBlow"
+    ]
+  },
+  {
+    "name": "Centasaur",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "ArcDemon",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Centasaur"
+      },
+      {
+        "baseMonster": "Ogre",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Centasaur"
+      },
+      {
+        "baseMonster": "GateGuard",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Centasaur"
+      },
+      {
+        "baseMonster": "BossTroll",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Centasaur"
+      }
+    ],
+    "skills": [
+      "StopSpell",
+      "FireSlash",
+      "RainSlash"
+    ]
+  },
+  {
+    "name": "Akubar",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "ArcDemon",
+        "mateMonster": "GateGuard",
+        "offspringMonster": "Akubar"
+      },
+      {
+        "baseMonster": "Grendal",
+        "mateMonster": "Grendal",
+        "offspringMonster": "Akubar"
+      }
+    ],
+    "skills": [
+      "Bang",
+      "FrigidAir",
+      "Focus"
+    ]
+  },
+  {
+    "name": "MedusaEye",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "MedusaEye",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "MedusaEye"
+      },
+      {
+        "baseMonster": "1EyeClown",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "MedusaEye"
+      },
+      {
+        "baseMonster": "Gremlin",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "MedusaEye"
+      },
+      {
+        "baseMonster": "DEVIL",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "MedusaEye"
+      }
+    ],
+    "skills": [
+      "Sap",
+      "Surround",
+      "Shears"
+    ]
+  },
+  {
+    "name": "Jamirus",
+    "type": 12,
+    "breeds": [
+      {
+        "baseMonster": "Akubar",
+        "mateMonster": "RainHawk",
+        "offspringMonster": "Jamirus"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "BiAttack",
+      "TailWind"
+    ]
+  },
+  {
+    "name": "Copycat",
+    "type": 13,
+    "breeds": [],
+    "skills": [
+      "Transform",
+      "OddDance",
+      "Imitate"
+    ]
+  },
+  {
+    "name": "Spooky",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Spooky"
+      }
+    ],
+    "skills": [
+      "Radiant",
+      "MouthShut",
+      "Outside"
+    ]
+  },
+  {
+    "name": "DeadNite",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "DeadNite"
+      }
+    ],
+    "skills": [
+      "Heal",
+      "DeChaos",
+      "CurseOff"
+    ]
+  },
+  {
+    "name": "WindMerge",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "RotRaven",
+        "mateMonster": "BIRD",
+        "offspringMonster": "WindMerge"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "WindBeast",
+        "offspringMonster": "WindMerge"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "CurseOff",
+      "BirdBlow"
+    ]
+  },
+  {
+    "name": "WhiteKing",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "Andreal",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Niterich",
+        "mateMonster": "Andreal",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Niterich",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Niterich",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "Blizzardy",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Niterich",
+        "mateMonster": "Blizzardy",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Niterich",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Niterich",
+        "mateMonster": "WhipBird",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "GoldGolem",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "WhaleMage",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Niterich",
+        "mateMonster": "GoldGolem",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Niterich",
+        "mateMonster": "WhaleMage",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "Grakos",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Niterich",
+        "mateMonster": "Grakos",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "KingSlime",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "BoneSlave",
+        "mateMonster": "MetalKing",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "DeadNoble",
+        "mateMonster": "SpotKing",
+        "offspringMonster": "WhiteKing"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "BOSS",
+        "offspringMonster": "WhiteKing"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "Bolt",
+      "Chance"
+    ]
+  },
+  {
+    "name": "PomPomBom",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "Copycat",
+        "mateMonster": "Droll",
+        "offspringMonster": "PomPomBom"
+      },
+      {
+        "baseMonster": "Copycat",
+        "mateMonster": "Gasgon",
+        "offspringMonster": "PomPomBom"
+      },
+      {
+        "baseMonster": "FoxFire",
+        "mateMonster": "BEAST",
+        "offspringMonster": "PomPomBom"
+      }
+    ],
+    "skills": [
+      "Beat",
+      "ThickFog",
+      "LifeDance"
+    ]
+  },
+  {
+    "name": "MadSpirit",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "BIRD",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "BIRD",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "BIRD",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "BoneSlave",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "BoneSlave",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "BoneSlave",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "PomPomBom",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "PomPomBom",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "PomPomBom",
+        "offspringMonster": "MadSpirit"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "MadSpirit"
+      }
+    ],
+    "skills": [
+      "SleepAir",
+      "Radiant",
+      "ThickFog"
+    ]
+  },
+  {
+    "name": "Putrepup",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Putrepup"
+      }
+    ],
+    "skills": [
+      "Sap",
+      "Slow",
+      "MagicBack"
+    ]
+  },
+  {
+    "name": "Skullgon",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "DeadNoble",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "WhiteKing",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "BoneSlave",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "DeadNoble",
+        "mateMonster": "BoneSlave",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "DeadNoble",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "DeadNoble",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "WhiteKing",
+        "mateMonster": "BoneSlave",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "WhiteKing",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "WhiteKing",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "Swordgon",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "Rayburn",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "Andreal",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "Orochi",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "BattleRex",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "Divinegon",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "Skullgon"
+      },
+      {
+        "baseMonster": "DRAGON",
+        "mateMonster": "Servant",
+        "offspringMonster": "Skullgon"
+      }
+    ],
+    "skills": [
+      "FrigidAir",
+      "IceSlash",
+      "TwinSlash"
+    ]
+  },
+  {
+    "name": "Skulpent",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "WATER",
+        "offspringMonster": "Skulpent"
+      }
+    ],
+    "skills": [
+      "Beat",
+      "PoisonHit",
+      "Dodge"
+    ]
+  },
+  {
+    "name": "Shadow",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "Shadow"
+      }
+    ],
+    "skills": [
+      "FrigidAir",
+      "K.O.Dance",
+      "ThickFog"
+    ]
+  },
+  {
+    "name": "Inverzon",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "Hork",
+        "mateMonster": "Hork",
+        "offspringMonster": "Inverzon"
+      }
+    ],
+    "skills": [
+      "Surround",
+      "PoisonGas",
+      "SideStep"
+    ]
+  },
+  {
+    "name": "Reaper",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "Spooky",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "Reaper"
+      },
+      {
+        "baseMonster": "Hork",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "Reaper"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "WeedBug",
+        "offspringMonster": "Reaper"
+      }
+    ],
+    "skills": [
+      "DevilCut",
+      "Curse",
+      "EerieLite"
+    ]
+  },
+  {
+    "name": "Skeletor",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "Mummy",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "Mummy",
+        "mateMonster": "Grizzly",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "Mummy",
+        "mateMonster": "MadCat",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "Grizzly",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "MadCat",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "Hork",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "Hork",
+        "mateMonster": "Grizzly",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "Hork",
+        "mateMonster": "MadCat",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "Grizzly",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "MadCat",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "CaptDead",
+        "mateMonster": "MadRaven",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "CaptDead",
+        "mateMonster": "MadCondor",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "CaptDead",
+        "mateMonster": "EvilBeast",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "CaptDead",
+        "mateMonster": "Ogre",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "CaptDead",
+        "mateMonster": "Golem",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "CaptDead",
+        "mateMonster": "StoneMan",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "BoneSlave",
+        "mateMonster": "BoneSlave",
+        "offspringMonster": "Skeletor"
+      },
+      {
+        "baseMonster": "MadSpirit",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Skeletor"
+      }
+    ],
+    "skills": [
+      "Sap",
+      "BirdBlow",
+      "BiAttack"
+    ]
+  },
+  {
+    "name": "BoneSlave",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "Mummy",
+        "mateMonster": "RockSlime",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "Mummy",
+        "mateMonster": "SlimeBorg",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "Mummy",
+        "mateMonster": "LandOwl",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "RockSlime",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "SlimeBorg",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "LandOwl",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "Mummy",
+        "mateMonster": "MadGoose",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "Mummy",
+        "mateMonster": "FloraMan",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "Mummy",
+        "mateMonster": "HornBeet",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "MadGoose",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "FloraMan",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "HornBeet",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "Mummy",
+        "mateMonster": "Gremlin",
+        "offspringMonster": "BoneSlave"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "Gremlin",
+        "offspringMonster": "BoneSlave"
+      }
+    ],
+    "skills": [
+      "Bang",
+      "BoltSlash",
+      "BiAttack"
+    ]
+  },
+  {
+    "name": "Niterich",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "DeadNoble",
+        "mateMonster": "Octoraid",
+        "offspringMonster": "Niterich"
+      },
+      {
+        "baseMonster": "DeadNoble",
+        "mateMonster": "Roboster2",
+        "offspringMonster": "Niterich"
+      },
+      {
+        "baseMonster": "DeadNoble",
+        "mateMonster": "Serpentia",
+        "offspringMonster": "Niterich"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "Octoraid",
+        "offspringMonster": "Niterich"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "Roboster2",
+        "offspringMonster": "Niterich"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "Serpentia",
+        "offspringMonster": "Niterich"
+      }
+    ],
+    "skills": [
+      "Beat",
+      "ThickFog",
+      "BladeD"
+    ]
+  },
+  {
+    "name": "RotRaven",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "BIRD",
+        "offspringMonster": "RotRaven"
+      }
+    ],
+    "skills": [
+      "Lightning",
+      "BoltSlash",
+      "Kamikaze"
+    ]
+  },
+  {
+    "name": "Hork",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "Spooky",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Hork"
+      }
+    ],
+    "skills": [
+      "PoisonGas",
+      "EerieLite",
+      "LushLicks"
+    ]
+  },
+  {
+    "name": "FoxFire",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "NiteWhip",
+        "mateMonster": "BEAST",
+        "offspringMonster": "FoxFire"
+      },
+      {
+        "baseMonster": "Putrepup",
+        "mateMonster": "MistyWing",
+        "offspringMonster": "FoxFire"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "Firebal",
+      "Outside"
+    ]
+  },
+  {
+    "name": "Servant",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "Servant"
+      },
+      {
+        "baseMonster": "WhiteKing",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "Servant"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "IceBolt",
+      "Focus"
+    ]
+  },
+  {
+    "name": "Mummy",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "PLANT",
+        "offspringMonster": "Mummy"
+      }
+    ],
+    "skills": [
+      "CallHelp",
+      "Paralyze",
+      "EvilSlash"
+    ]
+  },
+  {
+    "name": "Mudron",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "BoxSlime",
+        "offspringMonster": "Mudron"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "DanceVegi",
+        "offspringMonster": "Mudron"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "Droll",
+        "offspringMonster": "Mudron"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "FangSlime",
+        "offspringMonster": "Mudron"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "FunkyBird",
+        "offspringMonster": "Mudron"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "GiantSlug",
+        "offspringMonster": "Mudron"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "Lipsy",
+        "offspringMonster": "Mudron"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "MadPlant",
+        "offspringMonster": "Mudron"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "Tonguella",
+        "offspringMonster": "Mudron"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "Yeti",
+        "offspringMonster": "Mudron"
+      }
+    ],
+    "skills": [
+      "Beat",
+      "MPass",
+      "Vivify"
+    ]
+  },
+  {
+    "name": "CaptDead",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "BoneSlave",
+        "mateMonster": "WATER",
+        "offspringMonster": "CaptDead"
+      },
+      {
+        "baseMonster": "NiteWhip",
+        "mateMonster": "Moray",
+        "offspringMonster": "CaptDead"
+      }
+    ],
+    "skills": [
+      "CallHelp",
+      "AquaCut",
+      "SquallHit"
+    ]
+  },
+  {
+    "name": "Lazamanus",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "WhiteKing",
+        "mateMonster": "DracoLord1",
+        "offspringMonster": "Lazamanus"
+      }
+    ],
+    "skills": [
+      "TakeMagic",
+      "K.O.Dance",
+      "LifeDance"
+    ]
+  },
+  {
+    "name": "DarkCrab",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "BUG",
+        "offspringMonster": "DarkCrab"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "CancerMan",
+        "offspringMonster": "DarkCrab"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "Clawster",
+        "offspringMonster": "DarkCrab"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "Gamanian",
+        "offspringMonster": "DarkCrab"
+      }
+    ],
+    "skills": [
+      "Ironize",
+      "MagicWall",
+      "StepGuard"
+    ]
+  },
+  {
+    "name": "NiteWhip",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "DarkCrab",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "NiteWhip"
+      },
+      {
+        "baseMonster": "MadSpirit",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "NiteWhip"
+      },
+      {
+        "baseMonster": "ZOMBIE",
+        "mateMonster": "MistyWing",
+        "offspringMonster": "NiteWhip"
+      }
+    ],
+    "skills": [
+      "WindBeast",
+      "Lightning",
+      "Informer"
+    ]
+  },
+  {
+    "name": "DeadNoble",
+    "type": 13,
+    "breeds": [
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "ArcDemon",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "Lionex",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "GateGuard",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "MadSpirit",
+        "mateMonster": "ArcDemon",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "MadSpirit",
+        "mateMonster": "Lionex",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "MadSpirit",
+        "mateMonster": "GateGuard",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "BoneSlave",
+        "mateMonster": "ArcDemon",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "BoneSlave",
+        "mateMonster": "Lionex",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "BoneSlave",
+        "mateMonster": "GateGuard",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Skeletor",
+        "mateMonster": "Roboster1",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "CaptDead",
+        "mateMonster": "MetalDrak",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "CaptDead",
+        "mateMonster": "Roboster1",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "Copycat",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "Copycat",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "Copycat",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "BoneSlave",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "BoneSlave",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "BoneSlave",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Skullgon",
+        "mateMonster": "CaptDead",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "CaptDead",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "Mudron",
+        "mateMonster": "CaptDead",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "MadSpirit",
+        "mateMonster": "Roboster2",
+        "offspringMonster": "DeadNoble"
+      },
+      {
+        "baseMonster": "DeadNite",
+        "mateMonster": "DeadNite",
+        "offspringMonster": "DeadNoble"
+      }
+    ],
+    "skills": [
+      "HealUs",
+      "AquaCut",
+      "TatsuCall"
+    ]
+  },
+  {
+    "name": "Golem",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MudDoll",
+        "mateMonster": "MudDoll",
+        "offspringMonster": "Golem"
+      }
+    ],
+    "skills": [
+      "ChargeUp",
+      "PsycheUp",
+      "Meditate"
+    ]
+  },
+  {
+    "name": "MetalDrak",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "Mimic",
+        "mateMonster": "Andreal",
+        "offspringMonster": "MetalDrak"
+      },
+      {
+        "baseMonster": "Mimic",
+        "mateMonster": "Spikerous",
+        "offspringMonster": "MetalDrak"
+      },
+      {
+        "baseMonster": "Mimic",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "MetalDrak"
+      },
+      {
+        "baseMonster": "MetalDrak",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "MetalDrak"
+      },
+      {
+        "baseMonster": "Roboster1",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "MetalDrak"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "Andreal",
+        "offspringMonster": "MetalDrak"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "Massacre",
+      "SandStorm"
+    ]
+  },
+  {
+    "name": "StoneMan",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "Golem",
+        "mateMonster": "Golem",
+        "offspringMonster": "StoneMan"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "HornBeet",
+        "offspringMonster": "StoneMan"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "Digster",
+        "offspringMonster": "StoneMan"
+      }
+    ],
+    "skills": [
+      "StrongD",
+      "Cover",
+      "SuckAll"
+    ]
+  },
+  {
+    "name": "EvilPot",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "Gismo",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "EvilPot"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "Snaily",
+        "offspringMonster": "EvilPot"
+      },
+      {
+        "baseMonster": "Mimic",
+        "mateMonster": "Scallopa",
+        "offspringMonster": "EvilPot"
+      }
+    ],
+    "skills": [
+      "Beat",
+      "Massacre",
+      "Outside"
+    ]
+  },
+  {
+    "name": "Gismo",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MadCandle",
+        "mateMonster": "DrakSlime",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "MadCandle",
+        "mateMonster": "Wyvern",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "MadCandle",
+        "mateMonster": "MistyWing",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "MadMirror",
+        "mateMonster": "DrakSlime",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "MadMirror",
+        "mateMonster": "Wyvern",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "MadMirror",
+        "mateMonster": "MistyWing",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "Goopi",
+        "mateMonster": "DrakSlime",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "Goopi",
+        "mateMonster": "Wyvern",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "Goopi",
+        "mateMonster": "MistyWing",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "MadCandle",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "MadCandle",
+        "mateMonster": "FireWeed",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "MadCandle",
+        "mateMonster": "EvilSeed",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "MadMirror",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "MadMirror",
+        "mateMonster": "FireWeed",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "MadMirror",
+        "mateMonster": "EvilSeed",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "Goopi",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "Goopi",
+        "mateMonster": "FireWeed",
+        "offspringMonster": "Gismo"
+      },
+      {
+        "baseMonster": "Goopi",
+        "mateMonster": "EvilSeed",
+        "offspringMonster": "Gismo"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "FrigidAir",
+      "SuckAir"
+    ]
+  },
+  {
+    "name": "Brushead",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "WATER",
+        "offspringMonster": "Brushead"
+      },
+      {
+        "baseMonster": "Puppetor",
+        "mateMonster": "Demonite",
+        "offspringMonster": "Brushead"
+      },
+      {
+        "baseMonster": "Puppetor",
+        "mateMonster": "Pixy",
+        "offspringMonster": "Brushead"
+      }
+    ],
+    "skills": [
+      "OddDance",
+      "SandStorm",
+      "LoveRain"
+    ]
+  },
+  {
+    "name": "IceMan",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MetalDrak",
+        "mateMonster": "Skullgon",
+        "offspringMonster": "IceMan"
+      },
+      {
+        "baseMonster": "MetalDrak",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "IceMan"
+      },
+      {
+        "baseMonster": "Roboster1",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "IceMan"
+      },
+      {
+        "baseMonster": "Roboster2",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "IceMan"
+      }
+    ],
+    "skills": [
+      "IceBolt",
+      "FrigidAir",
+      "StrongD"
+    ]
+  },
+  {
+    "name": "BombCrag",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "SpikyBoy",
+        "mateMonster": "SpikyBoy",
+        "offspringMonster": "BombCrag"
+      },
+      {
+        "baseMonster": "Roboster1",
+        "mateMonster": "BUG",
+        "offspringMonster": "BombCrag"
+      },
+      {
+        "baseMonster": "DarkMate",
+        "mateMonster": "BUG",
+        "offspringMonster": "BombCrag"
+      }
+    ],
+    "skills": [
+      "Sacrifice",
+      "Farewell",
+      "RockThrow"
+    ]
+  },
+  {
+    "name": "Facer",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "PLANT",
+        "offspringMonster": "Facer"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "Sacrifice",
+      "LifeSong"
+    ]
+  },
+  {
+    "name": "Voodoll",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "Golem",
+        "mateMonster": "DrakSlime",
+        "offspringMonster": "Voodoll"
+      },
+      {
+        "baseMonster": "Golem",
+        "mateMonster": "Snaily",
+        "offspringMonster": "Voodoll"
+      },
+      {
+        "baseMonster": "Golem",
+        "mateMonster": "SlimeNite",
+        "offspringMonster": "Voodoll"
+      },
+      {
+        "baseMonster": "StoneMan",
+        "mateMonster": "DrakSlime",
+        "offspringMonster": "Voodoll"
+      },
+      {
+        "baseMonster": "StoneMan",
+        "mateMonster": "Snaily",
+        "offspringMonster": "Voodoll"
+      },
+      {
+        "baseMonster": "StoneMan",
+        "mateMonster": "SlimeNite",
+        "offspringMonster": "Voodoll"
+      },
+      {
+        "baseMonster": "Golem",
+        "mateMonster": "RockSlime",
+        "offspringMonster": "Voodoll"
+      },
+      {
+        "baseMonster": "StoneMan",
+        "mateMonster": "RockSlime",
+        "offspringMonster": "Voodoll"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "Lipsy",
+        "offspringMonster": "Voodoll"
+      }
+    ],
+    "skills": [
+      "Sap",
+      "Surround",
+      "PanicAll"
+    ]
+  },
+  {
+    "name": "Roboster1",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "SabreMan",
+        "mateMonster": "SlimeBorg",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "SabreMan",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "SabreMan",
+        "mateMonster": "Unicorn",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "SabreMan",
+        "mateMonster": "Ogre",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "SabreMan",
+        "mateMonster": "Grendal",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "SabreMan",
+        "mateMonster": "EvilArmor",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "SabreMan",
+        "mateMonster": "DeadNoble",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "SabreMan",
+        "mateMonster": "Skeletor",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "Grizzly",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "Trumpeter",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "Roboster1"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "SkulRider",
+        "offspringMonster": "Roboster1"
+      }
+    ],
+    "skills": [
+      "SquallHit",
+      "BiAttack",
+      "RainSlash"
+    ]
+  },
+  {
+    "name": "DarkMate",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "GoldGolem",
+        "mateMonster": "MetalKing",
+        "offspringMonster": "DarkMate"
+      }
+    ],
+    "skills": [
+      "Beat",
+      "Hellblast",
+      "EerieLite"
+    ]
+  },
+  {
+    "name": "Mimic",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "Roboster1",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "Mimic"
+      },
+      {
+        "baseMonster": "Roboster1",
+        "mateMonster": "RushFish",
+        "offspringMonster": "Mimic"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "BoxSlime",
+        "offspringMonster": "Mimic"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "Beat",
+      "EagleEye"
+    ]
+  },
+  {
+    "name": "GoldGolem",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "IceMan",
+        "mateMonster": "LavaMan",
+        "offspringMonster": "GoldGolem"
+      },
+      {
+        "baseMonster": "LavaMan",
+        "mateMonster": "BossTroll",
+        "offspringMonster": "GoldGolem"
+      }
+    ],
+    "skills": [
+      "BigBang",
+      "Surge",
+      "TatsuCall"
+    ]
+  },
+  {
+    "name": "SpikyBoy",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "BUG",
+        "offspringMonster": "SpikyBoy"
+      }
+    ],
+    "skills": [
+      "Sacrifice",
+      "SlimeBlow",
+      "HighJump"
+    ]
+  },
+  {
+    "name": "SabreMan",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "EvilWand",
+        "mateMonster": "LandOwl",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "EvilWand",
+        "mateMonster": "MadGoose",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "EvilWand",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "Voodoll",
+        "mateMonster": "LandOwl",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "Voodoll",
+        "mateMonster": "MadGoose",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "Voodoll",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "Golem",
+        "mateMonster": "LandOwl",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "Golem",
+        "mateMonster": "MadGoose",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "Golem",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "StoneMan",
+        "mateMonster": "LandOwl",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "StoneMan",
+        "mateMonster": "MadGoose",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "StoneMan",
+        "mateMonster": "Phoenix",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "EvilWand",
+        "mateMonster": "FunkyBird",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "Voodoll",
+        "mateMonster": "FunkyBird",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "Golem",
+        "mateMonster": "FunkyBird",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "StoneMan",
+        "mateMonster": "FunkyBird",
+        "offspringMonster": "SabreMan"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "GiantWorm",
+        "offspringMonster": "SabreMan"
+      }
+    ],
+    "skills": [
+      "RobMagic",
+      "DevilCut",
+      "Paralyze"
+    ]
+  },
+  {
+    "name": "Roboster2",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "Roboster1",
+        "mateMonster": "Roboster1",
+        "offspringMonster": "Roboster2"
+      },
+      {
+        "baseMonster": "Roboster1",
+        "mateMonster": "Roboster2",
+        "offspringMonster": "Roboster2"
+      }
+    ],
+    "skills": [
+      "BoltSlash",
+      "MetalCut",
+      "GigaSlash"
+    ]
+  },
+  {
+    "name": "Exaucers",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "Dracky",
+        "offspringMonster": "Exaucers"
+      }
+    ],
+    "skills": [
+      "TakeMagic",
+      "WindBeast",
+      "PaniDance"
+    ]
+  },
+  {
+    "name": "JewelBag",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "SLIME",
+        "offspringMonster": "JewelBag"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "StopSpell",
+      "PanicAll"
+    ]
+  },
+  {
+    "name": "CloudKing",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "Gismo",
+        "mateMonster": "KingSlime",
+        "offspringMonster": "CloudKing"
+      },
+      {
+        "baseMonster": "Gismo",
+        "mateMonster": "SpotKing",
+        "offspringMonster": "CloudKing"
+      },
+      {
+        "baseMonster": "Gismo",
+        "mateMonster": "SkyDragon",
+        "offspringMonster": "CloudKing"
+      },
+      {
+        "baseMonster": "Gismo",
+        "mateMonster": "LampGenie",
+        "offspringMonster": "CloudKing"
+      },
+      {
+        "baseMonster": "Gismo",
+        "mateMonster": "WhiteKing",
+        "offspringMonster": "CloudKing"
+      },
+      {
+        "baseMonster": "Gismo",
+        "mateMonster": "KingSquid",
+        "offspringMonster": "CloudKing"
+      },
+      {
+        "baseMonster": "Gismo",
+        "mateMonster": "WhaleMage",
+        "offspringMonster": "CloudKing"
+      },
+      {
+        "baseMonster": "Gismo",
+        "mateMonster": "DracoLord1",
+        "offspringMonster": "CloudKing"
+      }
+    ],
+    "skills": [
+      "Infernos",
+      "Barrier",
+      "Surge"
+    ]
+  },
+  {
+    "name": "MadMirror",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "MadMirror"
+      }
+    ],
+    "skills": [
+      "MagicBack",
+      "Transform",
+      "Outside"
+    ]
+  },
+  {
+    "name": "MadCandle",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "BEAST",
+        "offspringMonster": "MadCandle"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "PsycheUp",
+      "Whistle"
+    ]
+  },
+  {
+    "name": "Balzak",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "LavaMan",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "Balzak"
+      },
+      {
+        "baseMonster": "IceMan",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "Balzak"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "BOSS",
+        "offspringMonster": "Balzak"
+      }
+    ],
+    "skills": [
+      "Bang",
+      "Bolt",
+      "MultiCut"
+    ]
+  },
+  {
+    "name": "Puppetor",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "Gremlin",
+        "offspringMonster": "Puppetor"
+      }
+    ],
+    "skills": [
+      "OddDance",
+      "LureDance",
+      "Pheromone"
+    ]
+  },
+  {
+    "name": "CurseLamp",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "Roboster1",
+        "mateMonster": "BIRD",
+        "offspringMonster": "CurseLamp"
+      },
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "WingTree",
+        "offspringMonster": "CurseLamp"
+      }
+    ],
+    "skills": [
+      "Upper",
+      "Speed",
+      "TwinHits"
+    ]
+  },
+  {
+    "name": "MudDoll",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "Goopi",
+        "mateMonster": "Goopi",
+        "offspringMonster": "MudDoll"
+      },
+      {
+        "baseMonster": "Goopi",
+        "mateMonster": "CancerMan",
+        "offspringMonster": "MudDoll"
+      }
+    ],
+    "skills": [
+      "OddDance",
+      "Hustle",
+      "SideStep"
+    ]
+  },
+  {
+    "name": "LavaMan",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MetalDrak",
+        "mateMonster": "Orochi",
+        "offspringMonster": "LavaMan"
+      },
+      {
+        "baseMonster": "MetalDrak",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "LavaMan"
+      },
+      {
+        "baseMonster": "MetalDrak",
+        "mateMonster": "ZapBird",
+        "offspringMonster": "LavaMan"
+      },
+      {
+        "baseMonster": "MetalDrak",
+        "mateMonster": "ArcDemon",
+        "offspringMonster": "LavaMan"
+      },
+      {
+        "baseMonster": "MetalDrak",
+        "mateMonster": "Centasaur",
+        "offspringMonster": "LavaMan"
+      },
+      {
+        "baseMonster": "MetalDrak",
+        "mateMonster": "BossTroll",
+        "offspringMonster": "LavaMan"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "FireAir",
+      "Cover"
+    ]
+  },
+  {
+    "name": "ProtoMech",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "EvilArmor",
+        "offspringMonster": "ProtoMech"
+      },
+      {
+        "baseMonster": "Roboster1",
+        "mateMonster": "SLIME",
+        "offspringMonster": "ProtoMech"
+      },
+      {
+        "baseMonster": "RogueNite",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "ProtoMech"
+      }
+    ],
+    "skills": [
+      "SlimeBlow",
+      "ChargeUp",
+      "Ramming"
+    ]
+  },
+  {
+    "name": "EvilWand",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "EvilWand"
+      }
+    ],
+    "skills": [
+      "DeChaos",
+      "FrigidAir",
+      "MapMagic"
+    ]
+  },
+  {
+    "name": "CoilBird",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "BIRD",
+        "offspringMonster": "CoilBird"
+      }
+    ],
+    "skills": [
+      "DeChaos",
+      "NumbOff",
+      "SuckAll"
+    ]
+  },
+  {
+    "name": "RogueNite",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "MATERIAL",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "RogueNite"
+      }
+    ],
+    "skills": [
+      "Heal",
+      "MetalCut",
+      "EvilSlash"
+    ]
+  },
+  {
+    "name": "Goopi",
+    "type": 5,
+    "breeds": [
+      {
+        "baseMonster": "JewelBag",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Goopi"
+      }
+    ],
+    "skills": [
+      "CallHelp",
+      "LegSweep",
+      "Dodge"
+    ]
+  },
+  {
+    "name": "Grakos",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "BOSS",
+        "offspringMonster": "Grakos"
+      }
+    ],
+    "skills": [
+      "TwinHits",
+      "HighJump",
+      "SandStorm"
+    ]
+  },
+  {
+    "name": "Aquarella",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "BUG",
+        "offspringMonster": "Aquarella"
+      }
+    ],
+    "skills": [
+      "Barrier",
+      "SquallHit",
+      "Geyser"
+    ]
+  },
+  {
+    "name": "Moray",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "Moray"
+      }
+    ],
+    "skills": [
+      "Sleep",
+      "PsycheUp",
+      "PoisonGas"
+    ]
+  },
+  {
+    "name": "FishRider",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Angleron",
+        "mateMonster": "Pixy",
+        "offspringMonster": "FishRider"
+      },
+      {
+        "baseMonster": "Angleron",
+        "mateMonster": "Demonite",
+        "offspringMonster": "FishRider"
+      },
+      {
+        "baseMonster": "Angleron",
+        "mateMonster": "SkulRider",
+        "offspringMonster": "FishRider"
+      },
+      {
+        "baseMonster": "Angleron",
+        "mateMonster": "Gremlin",
+        "offspringMonster": "FishRider"
+      }
+    ],
+    "skills": [
+      "BoltSlash",
+      "RainSlash",
+      "Dodge"
+    ]
+  },
+  {
+    "name": "Octokid",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "Octokid"
+      }
+    ],
+    "skills": [
+      "Heal",
+      "MPass",
+      "LureDance"
+    ]
+  },
+  {
+    "name": "Scallopa",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "RogueWave",
+        "mateMonster": "Mimic",
+        "offspringMonster": "Scallopa"
+      },
+      {
+        "baseMonster": "RogueWave",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "Scallopa"
+      }
+    ],
+    "skills": [
+      "Upper",
+      "MagicWall",
+      "Radiant"
+    ]
+  },
+  {
+    "name": "Gamanian",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Aquarella",
+        "mateMonster": "DarkEye",
+        "offspringMonster": "Gamanian"
+      },
+      {
+        "baseMonster": "Aquarella",
+        "mateMonster": "MedusaEye",
+        "offspringMonster": "Gamanian"
+      },
+      {
+        "baseMonster": "Aquarella",
+        "mateMonster": "BUG",
+        "offspringMonster": "Gamanian"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "NapAttack",
+      "LushLicks"
+    ]
+  },
+  {
+    "name": "KingSquid",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Octogon",
+        "mateMonster": "Octogon",
+        "offspringMonster": "KingSquid"
+      },
+      {
+        "baseMonster": "Octogon",
+        "mateMonster": "Mudou",
+        "offspringMonster": "KingSquid"
+      }
+    ],
+    "skills": [
+      "Vivify",
+      "RainSlash",
+      "PsycheUp"
+    ]
+  },
+  {
+    "name": "HoodSquid",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "CancerMan",
+        "mateMonster": "WhaleMage",
+        "offspringMonster": "HoodSquid"
+      },
+      {
+        "baseMonster": "CancerMan",
+        "mateMonster": "EvilWand",
+        "offspringMonster": "HoodSquid"
+      }
+    ],
+    "skills": [
+      "CallHelp",
+      "BiAttack",
+      "LureDance"
+    ]
+  },
+  {
+    "name": "Poseidon",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Grakos",
+        "mateMonster": "Mudou",
+        "offspringMonster": "Poseidon"
+      }
+    ],
+    "skills": [
+      "Bolt",
+      "Focus",
+      "Dodge"
+    ]
+  },
+  {
+    "name": "WhaleMage",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "HoodSquid",
+        "mateMonster": "1EyeClown",
+        "offspringMonster": "WhaleMage"
+      },
+      {
+        "baseMonster": "HoodSquid",
+        "mateMonster": "Reaper",
+        "offspringMonster": "WhaleMage"
+      },
+      {
+        "baseMonster": "HoodSquid",
+        "mateMonster": "RushFish",
+        "offspringMonster": "WhaleMage"
+      }
+    ],
+    "skills": [
+      "Antidote",
+      "Watershot",
+      "Geyser"
+    ]
+  },
+  {
+    "name": "Petiteel",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Petiteel"
+      }
+    ],
+    "skills": [
+      "Speed",
+      "TwinHits",
+      "Ramming"
+    ]
+  },
+  {
+    "name": "Starfish",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "HoodSquid",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Starfish"
+      },
+      {
+        "baseMonster": "Octoreach",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Starfish"
+      },
+      {
+        "baseMonster": "Octogon",
+        "mateMonster": "SLIME",
+        "offspringMonster": "Starfish"
+      },
+      {
+        "baseMonster": "HoodSquid",
+        "mateMonster": "KingSquid",
+        "offspringMonster": "Starfish"
+      },
+      {
+        "baseMonster": "Octoreach",
+        "mateMonster": "KingSquid",
+        "offspringMonster": "Starfish"
+      },
+      {
+        "baseMonster": "Octogon",
+        "mateMonster": "KingSquid",
+        "offspringMonster": "Starfish"
+      }
+    ],
+    "skills": [
+      "Upper",
+      "PoisonHit",
+      "OddDance"
+    ]
+  },
+  {
+    "name": "Merman",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "Merman"
+      }
+    ],
+    "skills": [
+      "Vivify",
+      "Sap",
+      "SleepAir"
+    ]
+  },
+  {
+    "name": "WalrusMan",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "BEAST",
+        "offspringMonster": "WalrusMan"
+      }
+    ],
+    "skills": [
+      "BugBlow",
+      "EvilSlash",
+      "Massacre"
+    ]
+  },
+  {
+    "name": "RushFish",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Angleron",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "RushFish"
+      },
+      {
+        "baseMonster": "Angleron",
+        "mateMonster": "Droll",
+        "offspringMonster": "RushFish"
+      },
+      {
+        "baseMonster": "Angleron",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "RushFish"
+      }
+    ],
+    "skills": [
+      "Upper",
+      "Kamikaze",
+      "SandStorm"
+    ]
+  },
+  {
+    "name": "PutreFish",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "ZOMBIE",
+        "offspringMonster": "PutreFish"
+      }
+    ],
+    "skills": [
+      "PanicAll",
+      "Watershot",
+      "Ramming"
+    ]
+  },
+  {
+    "name": "SeaHorse",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Petiteel",
+        "mateMonster": "DRAGON",
+        "offspringMonster": "SeaHorse"
+      },
+      {
+        "baseMonster": "Petiteel",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "SeaHorse"
+      }
+    ],
+    "skills": [
+      "FrigidAir",
+      "Geyser",
+      "BladeD"
+    ]
+  },
+  {
+    "name": "Clawster",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Gamanian",
+        "mateMonster": "ArmyCrab",
+        "offspringMonster": "Clawster"
+      },
+      {
+        "baseMonster": "Gamanian",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "Clawster"
+      }
+    ],
+    "skills": [
+      "DrakSlash",
+      "MetalCut",
+      "BiAttack"
+    ]
+  },
+  {
+    "name": "Digong",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "RushFish",
+        "mateMonster": "Spikerous",
+        "offspringMonster": "Digong"
+      },
+      {
+        "baseMonster": "RushFish",
+        "mateMonster": "RogueWave",
+        "offspringMonster": "Digong"
+      },
+      {
+        "baseMonster": "RushFish",
+        "mateMonster": "MadGoose",
+        "offspringMonster": "Digong"
+      },
+      {
+        "baseMonster": "RushFish",
+        "mateMonster": "Gigantes",
+        "offspringMonster": "Digong"
+      },
+      {
+        "baseMonster": "RushFish",
+        "mateMonster": "Golem",
+        "offspringMonster": "Digong"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "Ramming",
+      "PoisonGas"
+    ]
+  },
+  {
+    "name": "MerTiger",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Merman",
+        "mateMonster": "GulpBeast",
+        "offspringMonster": "MerTiger"
+      },
+      {
+        "baseMonster": "Merman",
+        "mateMonster": "MadCat",
+        "offspringMonster": "MerTiger"
+      }
+    ],
+    "skills": [
+      "IceBolt",
+      "Sleep",
+      "WarCry"
+    ]
+  },
+  {
+    "name": "Pumpoise",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "Mommonja",
+        "offspringMonster": "Pumpoise"
+      },
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "DuckKite",
+        "offspringMonster": "Pumpoise"
+      },
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "MadPecker",
+        "offspringMonster": "Pumpoise"
+      },
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "MadGoose",
+        "offspringMonster": "Pumpoise"
+      },
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "CragDevil",
+        "offspringMonster": "Pumpoise"
+      },
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "SpikyBoy",
+        "offspringMonster": "Pumpoise"
+      },
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "BombCrag",
+        "offspringMonster": "Pumpoise"
+      }
+    ],
+    "skills": [
+      "CallHelp",
+      "SuckAir",
+      "Dodge"
+    ]
+  },
+  {
+    "name": "Aquadon",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Digong",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "Aquadon"
+      },
+      {
+        "baseMonster": "Digong",
+        "mateMonster": "Coatol",
+        "offspringMonster": "Aquadon"
+      },
+      {
+        "baseMonster": "Digong",
+        "mateMonster": "Orligon",
+        "offspringMonster": "Aquadon"
+      }
+    ],
+    "skills": [
+      "RobMagic",
+      "WindBeast",
+      "Berserker"
+    ]
+  },
+  {
+    "name": "RayGigas",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "BIRD",
+        "offspringMonster": "RayGigas"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "MouthShut",
+      "AquaWall"
+    ]
+  },
+  {
+    "name": "Octoreach",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Petiteel",
+        "mateMonster": "BEAST",
+        "offspringMonster": "Octoreach"
+      }
+    ],
+    "skills": [
+      "OddDance",
+      "PaniDance",
+      "Geyser"
+    ]
+  },
+  {
+    "name": "CancerMan",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Clawster",
+        "mateMonster": "Clawster",
+        "offspringMonster": "CancerMan"
+      },
+      {
+        "baseMonster": "Clawster",
+        "mateMonster": "DEVIL",
+        "offspringMonster": "CancerMan"
+      }
+    ],
+    "skills": [
+      "BoltSlash",
+      "BeastCut",
+      "RainSlash"
+    ]
+  },
+  {
+    "name": "AxeShark",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "CancerMan",
+        "mateMonster": "BattleRex",
+        "offspringMonster": "AxeShark"
+      },
+      {
+        "baseMonster": "CancerMan",
+        "mateMonster": "ArcDemon",
+        "offspringMonster": "AxeShark"
+      }
+    ],
+    "skills": [
+      "Sap",
+      "RainSlash",
+      "Cover"
+    ]
+  },
+  {
+    "name": "Octoraid",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Octogon",
+        "mateMonster": "ChopClown",
+        "offspringMonster": "Octoraid"
+      },
+      {
+        "baseMonster": "Octogon",
+        "mateMonster": "EvilArmor",
+        "offspringMonster": "Octoraid"
+      },
+      {
+        "baseMonster": "Octogon",
+        "mateMonster": "GateGuard",
+        "offspringMonster": "Octoraid"
+      },
+      {
+        "baseMonster": "Octogon",
+        "mateMonster": "Lionex",
+        "offspringMonster": "Octoraid"
+      }
+    ],
+    "skills": [
+      "DrakSlash",
+      "SquallHit",
+      "GigaSlash"
+    ]
+  },
+  {
+    "name": "Anemon",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "PLANT",
+        "offspringMonster": "Anemon"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "Paralyze",
+      "PoisonGas"
+    ]
+  },
+  {
+    "name": "Angleron",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Petiteel",
+        "mateMonster": "MATERIAL",
+        "offspringMonster": "Angleron"
+      }
+    ],
+    "skills": [
+      "Bolt",
+      "Surround",
+      "SleepAir"
+    ]
+  },
+  {
+    "name": "RogueWave",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "WATER",
+        "mateMonster": "JewelBag",
+        "offspringMonster": "RogueWave"
+      }
+    ],
+    "skills": [
+      "Watershot",
+      "PoisonGas",
+      "AquaWall"
+    ]
+  },
+  {
+    "name": "Octogon",
+    "type": 14,
+    "breeds": [
+      {
+        "baseMonster": "Octoreach",
+        "mateMonster": "Octoreach",
+        "offspringMonster": "Octogon"
+      }
+    ],
+    "skills": [
+      "MPass",
+      "BiAttack",
+      "Hustle"
+    ]
+  },
+  {
+    "name": "LordDraco",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "DracoLord1",
+        "mateMonster": "Orligon",
+        "offspringMonster": "LordDraco"
+      }
+    ],
+    "skills": [
+      "Bolt",
+      "Hellblast",
+      "Focus"
+    ]
+  },
+  {
+    "name": "AsuraZoma",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Zoma",
+        "mateMonster": "PsychoPiz",
+        "offspringMonster": "AsuraZoma"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "GigaSlash",
+      "Focus"
+    ]
+  },
+  {
+    "name": "Mudou",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Baramos",
+        "mateMonster": "Gorago",
+        "offspringMonster": "Mudou"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "FrigidAir",
+      "PoisonGas"
+    ]
+  },
+  {
+    "name": "Orgodemir2",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Orgodemir1",
+        "mateMonster": "LordDraco",
+        "offspringMonster": "Orgodemir2"
+      },
+      {
+        "baseMonster": "Orgodemir1",
+        "mateMonster": "GigaDraco",
+        "offspringMonster": "Orgodemir2"
+      }
+    ],
+    "skills": [
+      "MegaMagic",
+      "DeMagic",
+      "LifeSong"
+    ]
+  },
+  {
+    "name": "Hargon",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "WhiteKing",
+        "mateMonster": "MetalKing",
+        "offspringMonster": "Hargon"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "Bang",
+      "TatsuCall"
+    ]
+  },
+  {
+    "name": "Pizzaro",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Durran",
+        "mateMonster": "Divinegon",
+        "offspringMonster": "Pizzaro"
+      }
+    ],
+    "skills": [
+      "Hellblast",
+      "FireAir",
+      "BiAttack"
+    ]
+  },
+  {
+    "name": "DeathMore1",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Mirudraas1",
+        "mateMonster": "Azurile",
+        "offspringMonster": "DeathMore1"
+      },
+      {
+        "baseMonster": "Mirudraas2",
+        "mateMonster": "Zoma",
+        "offspringMonster": "DeathMore1"
+      },
+      {
+        "baseMonster": "Zoma",
+        "mateMonster": "Azurile",
+        "offspringMonster": "DeathMore1"
+      },
+      {
+        "baseMonster": "Zoma",
+        "mateMonster": "Mirudraas1",
+        "offspringMonster": "DeathMore1"
+      },
+      {
+        "baseMonster": "Zoma",
+        "mateMonster": "Mirudraas2",
+        "offspringMonster": "DeathMore1"
+      }
+    ],
+    "skills": [
+      "BigBang",
+      "Hellblast",
+      "TatsuCall"
+    ]
+  },
+  {
+    "name": "Darck",
+    "type": 8,
+    "breeds": [],
+    "skills": [
+      "Firebal",
+      "Bang",
+      "ChargeUp"
+    ]
+  },
+  {
+    "name": "Sidoh",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Jamirus",
+        "mateMonster": "Rosevine",
+        "offspringMonster": "Sidoh"
+      }
+    ],
+    "skills": [
+      "Hellblast",
+      "FireAir",
+      "FrigidAir"
+    ]
+  },
+  {
+    "name": "PsychoPiz",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Pizzaro",
+        "mateMonster": "Esterk",
+        "offspringMonster": "PsychoPiz"
+      }
+    ],
+    "skills": [
+      "BigBang",
+      "FrigidAir",
+      "DeMagic"
+    ]
+  },
+  {
+    "name": "DeathMore2",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "DeathMore1",
+        "mateMonster": "Armorpion",
+        "offspringMonster": "DeathMore2"
+      },
+      {
+        "baseMonster": "DeathMore1",
+        "mateMonster": "Titanis",
+        "offspringMonster": "DeathMore2"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "Ramming",
+      "UltraDown"
+    ]
+  },
+  {
+    "name": "Genosidoh",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Sidoh",
+        "mateMonster": "Titanis",
+        "offspringMonster": "Genosidoh"
+      }
+    ],
+    "skills": [
+      "Barrier",
+      "WindBeast",
+      "MultiCut"
+    ]
+  },
+  {
+    "name": "Esterk",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Pizzaro",
+        "mateMonster": "Gorago",
+        "offspringMonster": "Esterk"
+      },
+      {
+        "baseMonster": "Pizzaro",
+        "mateMonster": "KingLeo",
+        "offspringMonster": "Esterk"
+      }
+    ],
+    "skills": [
+      "BiAttack",
+      "RainSlash",
+      "GigaSlash"
+    ]
+  },
+  {
+    "name": "DeathMore3",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "DeathMore2",
+        "mateMonster": "DarkMate",
+        "offspringMonster": "DeathMore3"
+      },
+      {
+        "baseMonster": "DeathMore2",
+        "mateMonster": "Mudou",
+        "offspringMonster": "DeathMore3"
+      },
+      {
+        "baseMonster": "DeathMore2",
+        "mateMonster": "Poseidon",
+        "offspringMonster": "DeathMore3"
+      }
+    ],
+    "skills": [
+      "BigBang",
+      "DeMagic",
+      "Focus"
+    ]
+  },
+  {
+    "name": "DracoLord1",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Servant",
+        "mateMonster": "Andreal",
+        "offspringMonster": "DracoLord1"
+      },
+      {
+        "baseMonster": "Servant",
+        "mateMonster": "GreatDrak",
+        "offspringMonster": "DracoLord1"
+      }
+    ],
+    "skills": [
+      "Firebal",
+      "BeDragon",
+      "Meditate"
+    ]
+  },
+  {
+    "name": "Baramos",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Hargon",
+        "mateMonster": "Orochi",
+        "offspringMonster": "Baramos"
+      }
+    ],
+    "skills": [
+      "Bang",
+      "Hellblast",
+      "RockThrow"
+    ]
+  },
+  {
+    "name": "Mirudraas1",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Esterk",
+        "mateMonster": "GoldSlime",
+        "offspringMonster": "Mirudraas1"
+      }
+    ],
+    "skills": [
+      "Blaze",
+      "Bang",
+      "Bolt"
+    ]
+  },
+  {
+    "name": "DarkDrium",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "DeathMore3",
+        "mateMonster": "Watabou",
+        "offspringMonster": "DarkDrium"
+      },
+      {
+        "baseMonster": "DeathMore3",
+        "mateMonster": "GranSlime",
+        "offspringMonster": "DarkDrium"
+      },
+      {
+        "baseMonster": "DeathMore3",
+        "mateMonster": "AsuraZoma",
+        "offspringMonster": "DarkDrium"
+      }
+    ],
+    "skills": [
+      "Bolt",
+      "FireAir",
+      "FrigidAir"
+    ]
+  },
+  {
+    "name": "DracoLord2",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "DracoLord1",
+        "mateMonster": "Divinegon",
+        "offspringMonster": "DracoLord2"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "Massacre",
+      "Surge"
+    ]
+  },
+  {
+    "name": "Zoma",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "DracoLord1",
+        "mateMonster": "Sidoh",
+        "offspringMonster": "Zoma"
+      },
+      {
+        "baseMonster": "DracoLord2",
+        "mateMonster": "Sidoh",
+        "offspringMonster": "Zoma"
+      }
+    ],
+    "skills": [
+      "BigBang",
+      "FrigidAir",
+      "DeMagic"
+    ]
+  },
+  {
+    "name": "Mirudraas2",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "Mirudraas1",
+        "mateMonster": "Orligon",
+        "offspringMonster": "Mirudraas2"
+      }
+    ],
+    "skills": [
+      "FireAir",
+      "DeMagic",
+      "SuckAir"
+    ]
+  },
+  {
+    "name": "Orgodemir1",
+    "type": 8,
+    "breeds": [
+      {
+        "baseMonster": "PsychoPiz",
+        "mateMonster": "Niterich",
+        "offspringMonster": "Orgodemir1"
+      }
+    ],
+    "skills": [
+      "Bang",
+      "EvilSlash",
+      "Focus"
+    ]
+  }
+]

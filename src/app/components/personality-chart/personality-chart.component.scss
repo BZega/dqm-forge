@@ -1,0 +1,10 @@
+.personality-table caption { padding: 16px 16px 6px; }
+.personality-table th[scope="row"] { color: var(--heading); font-size: .8rem; font-weight: 750; text-transform: none; letter-spacing: 0; }
+.personality-table td { min-width: 70px; text-align: center; font-size: 1rem; font-weight: 800; letter-spacing: .08em; }
+.personality-table th[scope="col"] > .sort-button { justify-content: center; }
+.personality-table th[scope="col"]:first-child > .sort-button { justify-content: flex-start; }
+.personality-table tbody tr { cursor: default; }
+.up { color: var(--success); background: var(--success-soft); }
+.down { color: var(--danger); background: var(--danger-soft); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; color: var(--muted); font-size: .76rem; }
+.legend span { padding: 1px 7px; border-radius: 6px; font-weight: 800; }

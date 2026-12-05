@@ -1,0 +1,106 @@
+<a class="skip-link" href="#workspace">Skip to content</a>
+<header class="site-header">
+  <div class="header-bar">
+    <a class="brand" href="#dark-prince-library" (click)="activate('dark-prince-library')" aria-label="DQM Forge home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 5c1.6 4.7 8.8 6.7 8.8 13A8.8 8.8 0 0 1 16 26.8 8.8 8.8 0 0 1 7.2 18c0-6.3 7.2-8.3 8.8-13Z" fill="currentColor"/>
+          <circle cx="13" cy="18" r="1.1" fill="#163e36"/><circle cx="19" cy="18" r="1.1" fill="#163e36"/>
+          <path d="M13.5 21c1.5 1.2 3.5 1.2 5 0" stroke="#163e36" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-copy"><strong>DQM FORGE</strong><small>MONSTER COMPANION</small></span>
+    </a>
+    <div class="game-selector">
+      <label for="game-select">Game</label>
+      <select id="game-select" [ngModel]="game" (ngModelChange)="selectGame($event)">
+        @for (option of games; track option.id) {
+          <option [value]="option.id">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  <nav class="site-nav" aria-label="Pages">
+    <div class="nav-inner">
+      @for (group of groups; track group) {
+        @if (viewsIn(group).length) {
+          <div class="nav-group" role="group" [attr.aria-labelledby]="'nav-group-' + group">
+            <span class="nav-group-label" [id]="'nav-group-' + group">{{ group }}</span>
+            @for (view of viewsIn(group); track view.id) {
+              <a [href]="'#' + view.id" (click)="activate(view.id)" [class.active]="activeView === view.id"
+                [attr.aria-current]="activeView === view.id ? 'page' : null">{{ view.label }}</a>
+            }
+          </div>
+        }
+      }
+    </div>
+  </nav>
+</header>
+
+<main id="workspace" tabindex="-1">
+  <div class="page-shell">
+    <div class="page-heading">
+      <p class="overline">{{ kicker }} <span aria-hidden="true">·</span> {{ currentView.group.toUpperCase() }}</p>
+      <h1>{{ currentView.label }}</h1>
+      <p>{{ currentView.description }}</p>
+    </div>
+
+    @if (showsDqm3Data && dqm3Loading) { <p class="data-note" role="status">Loading DQM3 library data...</p> }
+    @if (showsDqm3Data && dqm3Error) { <p class="alert" role="alert">{{ dqm3Error }} <button class="text-button" type="button" (click)="loadGame('dqm3')">Try again</button></p> }
+    <app-modern-lookup id="dark-prince-library" [hidden]="activeView !== 'dark-prince-library' || !dqm3Loaded"
+      [monsters]="monsters" [talents]="talents" [traits]="traits" game="dqm3" (navigate)="openResource('dqm3', $event)" />
+    <app-skill-library id="dqm3-skills" [hidden]="activeView !== 'dqm3-skills' || !dqm3Loaded"
+      [skills]="skills" [talents]="talents" game="dqm3" (navigate)="openResource('dqm3', $event)" />
+    <app-trait-library id="dqm3-traits" [hidden]="activeView !== 'dqm3-traits' || !dqm3Loaded"
+      [traits]="traits" [talents]="talents" [monsters]="monsters" game="dqm3" (navigate)="openResource('dqm3', $event)" />
+    <app-talent-library id="dqm3-talents" [hidden]="activeView !== 'dqm3-talents' || !dqm3Loaded"
+      [talents]="talents" [skills]="skills" [traits]="traits" [monsters]="monsters" game="dqm3" (navigate)="openResource('dqm3', $event)" />
+    <app-max-stats id="monster-finder" [hidden]="activeView !== 'monster-finder'" />
+    <app-synthesis-path id="dark-prince-path" [hidden]="activeView !== 'dark-prince-path'" [monsters]="monsters" game="dqm3"
+      (lookup)="openResource('dqm3', { kind: 'monster', id: $event })" />
+
+    <app-monster-lookup id="dwm2-lookup" [hidden]="activeView !== 'dwm2-lookup'" (navigate)="openResource('dwm2', $event)" />
+    <app-classic-skill-library id="dwm2-skills" [hidden]="activeView !== 'dwm2-skills'" [monsters]="dwm2Monsters" idPrefix="dwm2"
+      (navigate)="openResource('dwm2', $event)" />
+    <app-breeding id="breeding-plan" [hidden]="activeView !== 'breeding-plan'" (lookup)="openResource('dwm2', { kind: 'monster', id: $event })" />
+    <app-team-planner id="team-plan" [hidden]="activeView !== 'team-plan'" (lookup)="openResource('dwm2', { kind: 'monster', id: $event })" />
+
+    <div [hidden]="game !== 'dwm1'">
+      @if (dwmLoading) { <p class="data-note" role="status">Loading DWM data...</p> }
+      @if (dwmError) { <p class="alert" role="alert">{{ dwmError }} <button class="text-button" type="button" (click)="loadGame('dwm1')">Try again</button></p> }
+      @if (dwmMonsters; as data) {
+        <div id="dwm-lookup" [hidden]="activeView !== 'dwm-lookup'">
+          <p class="data-note">This library uses recorded DWM recipes. Some source ingredient names are unresolved, and 30 recipes with unresolved results are not shown.</p>
+          <app-monster-lookup [monsters]="data" idPrefix="dwm1" (navigate)="openResource('dwm1', $event)" />
+        </div>
+        <app-classic-skill-library id="dwm-skills" [hidden]="activeView !== 'dwm-skills'" [monsters]="data" idPrefix="dwm1"
+          (navigate)="openResource('dwm1', $event)" />
+      }
+    </div>
+
+    <div [hidden]="game !== 'dqm4'">
+      @if (dqm4Loading && activeView !== 'dqm4-personalities') { <p class="data-note" role="status">Loading DQM4 data...</p> }
+      @if (dqm4Error && activeView !== 'dqm4-personalities') { <p class="alert" role="alert">{{ dqm4Error }} <button class="text-button" type="button" (click)="loadGame('dqm4')">Try again</button></p> }
+      @if (dqm4Data; as data) {
+        <app-modern-lookup id="dqm4-lookup" [hidden]="activeView !== 'dqm4-lookup'" [monsters]="data.monsters"
+          [talents]="data.talents" [traits]="data.traits" game="dqm4" (navigate)="openResource('dqm4', $event)" />
+        <app-skill-library id="dqm4-skills" [hidden]="activeView !== 'dqm4-skills'" [skills]="data.skills"
+          [talents]="data.talents" game="dqm4" (navigate)="openResource('dqm4', $event)" />
+        <app-trait-library id="dqm4-traits" [hidden]="activeView !== 'dqm4-traits'" [traits]="data.traits"
+          [talents]="data.talents" [monsters]="data.monsters" game="dqm4" (navigate)="openResource('dqm4', $event)" />
+        <app-talent-library id="dqm4-talents" [hidden]="activeView !== 'dqm4-talents'" [talents]="data.talents"
+          [skills]="data.skills" [traits]="data.traits" [monsters]="data.monsters" game="dqm4" (navigate)="openResource('dqm4', $event)" />
+        <app-dqm4-max-stats id="dqm4-max-stats" [hidden]="activeView !== 'dqm4-max-stats'" [monsters]="data.monsters"
+          [talents]="data.talents" [traits]="data.traits" [talentProgressions]="data.talentProgressions" />
+        <app-synthesis-path id="dqm4-paths" [hidden]="activeView !== 'dqm4-paths'" [monsters]="data.monsters" game="dqm4"
+          (lookup)="openResource('dqm4', { kind: 'monster', id: $event })" />
+        <app-synthesis-planner id="dqm4-team" [hidden]="activeView !== 'dqm4-team'" [monsters]="data.monsters" game="dqm4"
+          (lookup)="openResource('dqm4', { kind: 'monster', id: $event })" />
+      }
+      <app-personality-chart id="dqm4-personalities" [hidden]="activeView !== 'dqm4-personalities'" />
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="page-shell"><span>MADE FOR MONSTER KEEPERS</span><span>All data is bundled locally — no API required.</span></div>
+</footer>

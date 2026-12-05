@@ -1,0 +1,95 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, input, output, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ModernMonster } from '../../data/dark-prince';
+import { MonsterPickerComponent } from '../monster-picker/monster-picker.component';
+import { planSynthesis, TargetPlan } from './synthesis-planner';
+
+@Component({
+  selector: 'app-synthesis-planner',
+  imports: [FormsModule, NgTemplateOutlet, MonsterPickerComponent],
+  templateUrl: './synthesis-planner.component.html',
+  styleUrls: ['../team-planner/team-planner.component.scss', './synthesis-planner.component.scss'],
+})
+export class SynthesisPlannerComponent {
+  readonly monsters = input.required<ModernMonster[]>();
+  readonly game = input<'dqm3' | 'dqm4'>('dqm4');
+  readonly lookup = output<number>();
+
+  readonly pendingAvailable = signal<number | null>(null);
+  readonly pendingTarget = signal<number | null>(null);
+  readonly available = signal<number[]>([]);
+  readonly targets = signal<number[]>([]);
+  readonly allowScouting = signal(true);
+  readonly result = signal<TargetPlan[] | undefined>(undefined);
+  readonly error = signal('');
+  readonly monstersById = computed(() => new Map(this.monsters().map(monster => [monster.id, monster])));
+  readonly expanded = signal<ReadonlySet<number>>(new Set());
+  readonly stepPreview = 30;
+
+  scoutList(plan: TargetPlan): string[] {
+    return plan.resources.filter(row => row.scouted).map(row => row.scouted > 1 ? `${row.name} ×${row.scouted}` : row.name);
+  }
+
+  synthesisCount(plan: TargetPlan): number {
+    return plan.steps.filter(step => step.kind === 'synthesize').length;
+  }
+
+  visibleSteps(plan: TargetPlan, index: number) {
+    return this.expanded().has(index) ? plan.steps : plan.steps.slice(0, this.stepPreview);
+  }
+
+  toggleSteps(index: number): void {
+    this.expanded.update(values => {
+      const next = new Set(values);
+      if (!next.delete(index)) next.add(index);
+      return next;
+    });
+  }
+
+  name(id: number): string {
+    return this.monstersById().get(id)?.name ?? `Monster #${id}`;
+  }
+
+  addAvailable(): void {
+    const id = this.pendingAvailable();
+    if (id === null) return;
+    this.available.update(values => [...values, id]);
+    this.pendingAvailable.set(null);
+    this.result.set(undefined);
+  }
+
+  addTarget(): void {
+    const id = this.pendingTarget();
+    if (id === null || this.targets().length >= 3 || this.targets().includes(id)) return;
+    this.targets.update(values => [...values, id]);
+    this.pendingTarget.set(null);
+    this.result.set(undefined);
+  }
+
+  removeAvailable(index: number): void {
+    this.available.update(values => values.filter((_, i) => i !== index));
+    this.result.set(undefined);
+  }
+
+  removeTarget(index: number): void {
+    this.targets.update(values => values.filter((_, i) => i !== index));
+    this.result.set(undefined);
+  }
+
+  setScouting(value: boolean): void {
+    this.allowScouting.set(value);
+    this.result.set(undefined);
+  }
+
+  calculate(): void {
+    if (!this.targets().length) {
+      this.error.set('Add at least one target monster.');
+      this.result.set(undefined);
+      return;
+    }
+    this.error.set('');
+    this.expanded.set(new Set());
+    this.result.set(planSynthesis(this.monsters(), this.available(), this.targets(), { allowScouting: this.allowScouting() }));
+  }
+}

@@ -1,0 +1,77 @@
+<section class="surface resource-controls" aria-label="Search, filter, and sort skills">
+  <div class="controls-row">
+    <div class="field resource-search">
+      <label [for]="idPrefix() + '-skill-search'">Search</label>
+      <input class="control" [id]="idPrefix() + '-skill-search'" type="search" placeholder="Skill name..."
+        [ngModel]="search()" (ngModelChange)="search.set($event)">
+    </div>
+    <div class="field">
+      <label [for]="idPrefix() + '-skill-sort'">Sort by</label>
+      <select class="control" [id]="idPrefix() + '-skill-sort'" [ngModel]="sort.key()" (ngModelChange)="sort.select($event)">
+        @for (option of sortOptions; track option.key) { <option [ngValue]="option.key">{{ option.label }}</option> }
+      </select>
+    </div>
+    <button class="button button--secondary direction-button" type="button" (click)="sort.flip()">
+      <span aria-hidden="true">{{ sort.direction() === 'asc' ? '▲' : '▼' }}</span> {{ sort.direction() === 'asc' ? 'Ascending' : 'Descending' }}
+    </button>
+  </div>
+  <div class="filter-groups">
+    <fieldset class="filter-group">
+      <legend>Learned by family</legend>
+      <div class="chips">
+        @for (type of families(); track type) {
+          <button class="chip" type="button" [attr.aria-pressed]="selectedFamilies().includes(type)" (click)="toggleFamily(type)">{{ familyLabel(type) }}</button>
+        }
+      </div>
+    </fieldset>
+  </div>
+  <div class="controls-footer">
+    <span role="status">Showing <strong>{{ rows().length }}</strong> of {{ skills().length }} skills</span>
+    @if (hasFilters()) { <button class="text-button" type="button" (click)="clearFilters()">Clear filters</button> }
+  </div>
+</section>
+<p class="muted">Skill names come from monster skill lists; descriptions are not available for this game.</p>
+
+<div class="surface resource-table">
+  <table class="data-table">
+    <caption class="visually-hidden">Skills. Select a row to see which monsters learn it.</caption>
+    <thead>
+      <tr>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('name')">
+          <button class="sort-button" type="button" (click)="sort.toggle('name')">Skill <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('name') }}</span></button>
+        </th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('learners')">
+          <button class="sort-button" type="button" (click)="sort.toggle('learners')">Monsters <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('learners') }}</span></button>
+        </th>
+        <th scope="col"><span>Learned by</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (skill of rows(); track skill.name) {
+        <tr [class.selected]="selectedName() === skill.name" (click)="open(skill.name)">
+          <td><button class="row-button" type="button">{{ skill.name }}</button></td>
+          <td class="numeric">{{ skill.learners.length }}</td>
+          <td class="wrap-cell">{{ learnerPreview(skill) }}</td>
+        </tr>
+      } @empty {
+        <tr class="empty-row"><td colspan="3">No skills match these filters.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (selected(); as skill) {
+  <app-detail-drawer [heading]="skill.name" [headingId]="idPrefix() + '-skill-heading'" overline="SKILL" (closed)="close()">
+    <section class="drawer-section">
+      <h4>Learned by <span class="count">{{ skill.learners.length }}</span></h4>
+      <ul class="link-list">
+        @for (monster of skill.learners; track monster.name) {
+          <li>
+            <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'monster', id: monster.name })">{{ monster.name }}</button>
+            <span [class]="'family-pill family-' + monster.type"> {{ familyLabel(monster.type) }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  </app-detail-drawer>
+}

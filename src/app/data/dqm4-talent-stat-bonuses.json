@@ -1,0 +1,4035 @@
+[
+  {
+    "talentId": 1,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 131
+      },
+      {
+        "points": 85,
+        "traitId": 132
+      }
+    ]
+  },
+  {
+    "talentId": 2,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 110,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 3,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 131
+      },
+      {
+        "points": 85,
+        "traitId": 132
+      }
+    ]
+  },
+  {
+    "talentId": 4,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 110,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 5,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 131
+      },
+      {
+        "points": 85,
+        "traitId": 132
+      }
+    ]
+  },
+  {
+    "talentId": 6,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 110,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 7,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 131
+      },
+      {
+        "points": 85,
+        "traitId": 132
+      }
+    ]
+  },
+  {
+    "talentId": 8,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 110,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 9,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 131
+      },
+      {
+        "points": 85,
+        "traitId": 132
+      }
+    ]
+  },
+  {
+    "talentId": 10,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 110,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 11,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 131
+      },
+      {
+        "points": 85,
+        "traitId": 132
+      }
+    ]
+  },
+  {
+    "talentId": 12,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 132
+      },
+      {
+        "points": 110,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 13,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 131
+      },
+      {
+        "points": 85,
+        "traitId": 132
+      }
+    ]
+  },
+  {
+    "talentId": 14,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 110,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 15,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 131
+      },
+      {
+        "points": 85,
+        "traitId": 132
+      }
+    ]
+  },
+  {
+    "talentId": 16,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 110,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 17,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 131
+      },
+      {
+        "points": 85,
+        "traitId": 132
+      }
+    ]
+  },
+  {
+    "talentId": 18,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 110,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 19,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 150
+      },
+      {
+        "points": 70,
+        "traitId": 141
+      }
+    ]
+  },
+  {
+    "talentId": 20,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 140
+      },
+      {
+        "points": 70,
+        "traitId": 141
+      }
+    ]
+  },
+  {
+    "talentId": 21,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 22,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 158
+      },
+      {
+        "points": 85,
+        "traitId": 132
+      }
+    ]
+  },
+  {
+    "talentId": 23,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 24,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 25,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 26,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 27,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 28,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 29,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 30,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 31,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 32,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 33,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 140
+      },
+      {
+        "points": 100,
+        "traitId": 141
+      }
+    ]
+  },
+  {
+    "talentId": 34,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 159
+      },
+      {
+        "points": 100,
+        "traitId": 161
+      }
+    ]
+  },
+  {
+    "talentId": 35,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 150
+      },
+      {
+        "points": 100,
+        "traitId": 152
+      }
+    ]
+  },
+  {
+    "talentId": 36,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 100,
+        "traitId": 171
+      }
+    ]
+  },
+  {
+    "talentId": 37,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 100,
+        "traitId": 171
+      }
+    ]
+  },
+  {
+    "talentId": 38,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 85,
+        "traitId": 142
+      }
+    ]
+  },
+  {
+    "talentId": 39,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 140
+      }
+    ]
+  },
+  {
+    "talentId": 40,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 41,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 42,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 43,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 44,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 46,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 85,
+        "traitId": 158
+      }
+    ]
+  },
+  {
+    "talentId": 47,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 48,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 49,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 50,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 51,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 52,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 53,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 150,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 54,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 55,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 56,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 122
+      },
+      {
+        "points": 10,
+        "traitId": 122
+      },
+      {
+        "points": 20,
+        "traitId": 122
+      },
+      {
+        "points": 30,
+        "traitId": 122
+      },
+      {
+        "points": 50,
+        "traitId": 123
+      },
+      {
+        "points": 70,
+        "traitId": 123
+      },
+      {
+        "points": 85,
+        "traitId": 123
+      },
+      {
+        "points": 100,
+        "traitId": 124
+      }
+    ]
+  },
+  {
+    "talentId": 57,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 122
+      },
+      {
+        "points": 15,
+        "traitId": 122
+      },
+      {
+        "points": 30,
+        "traitId": 122
+      },
+      {
+        "points": 50,
+        "traitId": 123
+      },
+      {
+        "points": 75,
+        "traitId": 123
+      },
+      {
+        "points": 100,
+        "traitId": 123
+      },
+      {
+        "points": 130,
+        "traitId": 124
+      },
+      {
+        "points": 160,
+        "traitId": 124
+      },
+      {
+        "points": 200,
+        "traitId": 125
+      }
+    ]
+  },
+  {
+    "talentId": 58,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 131
+      },
+      {
+        "points": 10,
+        "traitId": 131
+      },
+      {
+        "points": 20,
+        "traitId": 132
+      },
+      {
+        "points": 30,
+        "traitId": 132
+      },
+      {
+        "points": 50,
+        "traitId": 132
+      },
+      {
+        "points": 70,
+        "traitId": 132
+      },
+      {
+        "points": 85,
+        "traitId": 134
+      },
+      {
+        "points": 100,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 59,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 131
+      },
+      {
+        "points": 15,
+        "traitId": 131
+      },
+      {
+        "points": 30,
+        "traitId": 132
+      },
+      {
+        "points": 50,
+        "traitId": 132
+      },
+      {
+        "points": 75,
+        "traitId": 134
+      },
+      {
+        "points": 100,
+        "traitId": 134
+      },
+      {
+        "points": 130,
+        "traitId": 134
+      },
+      {
+        "points": 160,
+        "traitId": 135
+      },
+      {
+        "points": 200,
+        "traitId": 136
+      }
+    ]
+  },
+  {
+    "talentId": 60,
+    "maxPoints": 85,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 140
+      },
+      {
+        "points": 10,
+        "traitId": 122
+      },
+      {
+        "points": 20,
+        "traitId": 141
+      },
+      {
+        "points": 30,
+        "traitId": 122
+      },
+      {
+        "points": 50,
+        "traitId": 141
+      },
+      {
+        "points": 70,
+        "traitId": 122
+      },
+      {
+        "points": 85,
+        "traitId": 142
+      }
+    ]
+  },
+  {
+    "talentId": 61,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 140
+      },
+      {
+        "points": 15,
+        "traitId": 122
+      },
+      {
+        "points": 30,
+        "traitId": 141
+      },
+      {
+        "points": 50,
+        "traitId": 122
+      },
+      {
+        "points": 75,
+        "traitId": 141
+      },
+      {
+        "points": 100,
+        "traitId": 122
+      },
+      {
+        "points": 130,
+        "traitId": 142
+      },
+      {
+        "points": 160,
+        "traitId": 122
+      },
+      {
+        "points": 200,
+        "traitId": 143
+      }
+    ]
+  },
+  {
+    "talentId": 62,
+    "maxPoints": 85,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 149
+      },
+      {
+        "points": 10,
+        "traitId": 122
+      },
+      {
+        "points": 20,
+        "traitId": 150
+      },
+      {
+        "points": 30,
+        "traitId": 122
+      },
+      {
+        "points": 50,
+        "traitId": 152
+      },
+      {
+        "points": 70,
+        "traitId": 122
+      },
+      {
+        "points": 85,
+        "traitId": 153
+      }
+    ]
+  },
+  {
+    "talentId": 63,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 150
+      },
+      {
+        "points": 15,
+        "traitId": 122
+      },
+      {
+        "points": 30,
+        "traitId": 152
+      },
+      {
+        "points": 50,
+        "traitId": 122
+      },
+      {
+        "points": 75,
+        "traitId": 152
+      },
+      {
+        "points": 100,
+        "traitId": 122
+      },
+      {
+        "points": 130,
+        "traitId": 153
+      },
+      {
+        "points": 160,
+        "traitId": 122
+      },
+      {
+        "points": 200,
+        "traitId": 154
+      }
+    ]
+  },
+  {
+    "talentId": 64,
+    "maxPoints": 85,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 158
+      },
+      {
+        "points": 10,
+        "traitId": 122
+      },
+      {
+        "points": 20,
+        "traitId": 159
+      },
+      {
+        "points": 30,
+        "traitId": 122
+      },
+      {
+        "points": 50,
+        "traitId": 159
+      },
+      {
+        "points": 70,
+        "traitId": 122
+      },
+      {
+        "points": 85,
+        "traitId": 160
+      }
+    ]
+  },
+  {
+    "talentId": 65,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 158
+      },
+      {
+        "points": 15,
+        "traitId": 122
+      },
+      {
+        "points": 30,
+        "traitId": 159
+      },
+      {
+        "points": 50,
+        "traitId": 122
+      },
+      {
+        "points": 75,
+        "traitId": 159
+      },
+      {
+        "points": 100,
+        "traitId": 122
+      },
+      {
+        "points": 130,
+        "traitId": 160
+      },
+      {
+        "points": 160,
+        "traitId": 122
+      },
+      {
+        "points": 200,
+        "traitId": 161
+      }
+    ]
+  },
+  {
+    "talentId": 66,
+    "maxPoints": 85,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 167
+      },
+      {
+        "points": 10,
+        "traitId": 131
+      },
+      {
+        "points": 20,
+        "traitId": 168
+      },
+      {
+        "points": 30,
+        "traitId": 131
+      },
+      {
+        "points": 50,
+        "traitId": 170
+      },
+      {
+        "points": 70,
+        "traitId": 132
+      },
+      {
+        "points": 85,
+        "traitId": 171
+      }
+    ]
+  },
+  {
+    "talentId": 67,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 168
+      },
+      {
+        "points": 15,
+        "traitId": 132
+      },
+      {
+        "points": 30,
+        "traitId": 170
+      },
+      {
+        "points": 50,
+        "traitId": 132
+      },
+      {
+        "points": 75,
+        "traitId": 170
+      },
+      {
+        "points": 100,
+        "traitId": 132
+      },
+      {
+        "points": 130,
+        "traitId": 171
+      },
+      {
+        "points": 160,
+        "traitId": 132
+      },
+      {
+        "points": 200,
+        "traitId": 172
+      }
+    ]
+  },
+  {
+    "talentId": 68,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 170
+      },
+      {
+        "points": 10,
+        "traitId": 123
+      },
+      {
+        "points": 40,
+        "traitId": 134
+      },
+      {
+        "points": 120,
+        "traitId": 123
+      },
+      {
+        "points": 90,
+        "traitId": 170
+      },
+      {
+        "points": 20,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 69,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 170
+      },
+      {
+        "points": 10,
+        "traitId": 123
+      },
+      {
+        "points": 20,
+        "traitId": 170
+      },
+      {
+        "points": 40,
+        "traitId": 134
+      },
+      {
+        "points": 90,
+        "traitId": 170
+      },
+      {
+        "points": 120,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 70,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 170
+      },
+      {
+        "points": 10,
+        "traitId": 159
+      },
+      {
+        "points": 20,
+        "traitId": 170
+      },
+      {
+        "points": 40,
+        "traitId": 134
+      },
+      {
+        "points": 90,
+        "traitId": 170
+      },
+      {
+        "points": 120,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 71,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 123
+      },
+      {
+        "points": 10,
+        "traitId": 152
+      },
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 40,
+        "traitId": 141
+      },
+      {
+        "points": 90,
+        "traitId": 152
+      },
+      {
+        "points": 120,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 72,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 170
+      },
+      {
+        "points": 10,
+        "traitId": 141
+      },
+      {
+        "points": 20,
+        "traitId": 170
+      },
+      {
+        "points": 40,
+        "traitId": 134
+      },
+      {
+        "points": 90,
+        "traitId": 170
+      },
+      {
+        "points": 120,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 73,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 170
+      },
+      {
+        "points": 10,
+        "traitId": 152
+      },
+      {
+        "points": 20,
+        "traitId": 170
+      },
+      {
+        "points": 40,
+        "traitId": 134
+      },
+      {
+        "points": 90,
+        "traitId": 170
+      },
+      {
+        "points": 120,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 74,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 170
+      },
+      {
+        "points": 10,
+        "traitId": 134
+      },
+      {
+        "points": 20,
+        "traitId": 170
+      },
+      {
+        "points": 90,
+        "traitId": 170
+      },
+      {
+        "points": 120,
+        "traitId": 134
+      },
+      {
+        "points": 40,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 75,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 170
+      },
+      {
+        "points": 10,
+        "traitId": 159
+      },
+      {
+        "points": 20,
+        "traitId": 123
+      },
+      {
+        "points": 40,
+        "traitId": 134
+      },
+      {
+        "points": 90,
+        "traitId": 170
+      },
+      {
+        "points": 120,
+        "traitId": 123
+      }
+    ]
+  },
+  {
+    "talentId": 76,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 170
+      },
+      {
+        "points": 10,
+        "traitId": 134
+      },
+      {
+        "points": 20,
+        "traitId": 170
+      },
+      {
+        "points": 40,
+        "traitId": 134
+      },
+      {
+        "points": 90,
+        "traitId": 170
+      },
+      {
+        "points": 120,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 77,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 123
+      },
+      {
+        "points": 10,
+        "traitId": 141
+      },
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 40,
+        "traitId": 152
+      },
+      {
+        "points": 90,
+        "traitId": 123
+      },
+      {
+        "points": 120,
+        "traitId": 141
+      }
+    ]
+  },
+  {
+    "talentId": 78,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 134
+      },
+      {
+        "points": 10,
+        "traitId": 170
+      },
+      {
+        "points": 20,
+        "traitId": 152
+      },
+      {
+        "points": 40,
+        "traitId": 123
+      },
+      {
+        "points": 90,
+        "traitId": 134
+      },
+      {
+        "points": 120,
+        "traitId": 141
+      }
+    ]
+  },
+  {
+    "talentId": 79,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 134
+      },
+      {
+        "points": 10,
+        "traitId": 170
+      },
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 40,
+        "traitId": 170
+      },
+      {
+        "points": 90,
+        "traitId": 134
+      },
+      {
+        "points": 120,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 80,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 134
+      },
+      {
+        "points": 10,
+        "traitId": 159
+      },
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 40,
+        "traitId": 159
+      },
+      {
+        "points": 90,
+        "traitId": 134
+      },
+      {
+        "points": 120,
+        "traitId": 159
+      }
+    ]
+  },
+  {
+    "talentId": 81,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 123
+      },
+      {
+        "points": 10,
+        "traitId": 134
+      },
+      {
+        "points": 20,
+        "traitId": 123
+      },
+      {
+        "points": 40,
+        "traitId": 134
+      },
+      {
+        "points": 90,
+        "traitId": 123
+      },
+      {
+        "points": 120,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 82,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 123
+      },
+      {
+        "points": 10,
+        "traitId": 152
+      },
+      {
+        "points": 20,
+        "traitId": 159
+      },
+      {
+        "points": 40,
+        "traitId": 123
+      },
+      {
+        "points": 90,
+        "traitId": 152
+      },
+      {
+        "points": 120,
+        "traitId": 159
+      }
+    ]
+  },
+  {
+    "talentId": 83,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 123
+      },
+      {
+        "points": 10,
+        "traitId": 159
+      },
+      {
+        "points": 20,
+        "traitId": 123
+      },
+      {
+        "points": 40,
+        "traitId": 159
+      },
+      {
+        "points": 90,
+        "traitId": 159
+      },
+      {
+        "points": 120,
+        "traitId": 123
+      }
+    ]
+  },
+  {
+    "talentId": 84,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 123
+      },
+      {
+        "points": 10,
+        "traitId": 152
+      },
+      {
+        "points": 20,
+        "traitId": 123
+      },
+      {
+        "points": 40,
+        "traitId": 152
+      },
+      {
+        "points": 90,
+        "traitId": 123
+      },
+      {
+        "points": 120,
+        "traitId": 152
+      }
+    ]
+  },
+  {
+    "talentId": 85,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 123
+      },
+      {
+        "points": 10,
+        "traitId": 152
+      },
+      {
+        "points": 20,
+        "traitId": 159
+      },
+      {
+        "points": 40,
+        "traitId": 123
+      },
+      {
+        "points": 90,
+        "traitId": 152
+      },
+      {
+        "points": 120,
+        "traitId": 123
+      }
+    ]
+  },
+  {
+    "talentId": 86,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 5,
+        "traitId": 123
+      },
+      {
+        "points": 10,
+        "traitId": 134
+      },
+      {
+        "points": 20,
+        "traitId": 123
+      },
+      {
+        "points": 40,
+        "traitId": 134
+      },
+      {
+        "points": 90,
+        "traitId": 123
+      },
+      {
+        "points": 120,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 87,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 168
+      },
+      {
+        "points": 100,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 88,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 89,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 149
+      }
+    ]
+  },
+  {
+    "talentId": 90,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 91,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 92,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 93,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 94,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 95,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 158
+      }
+    ]
+  },
+  {
+    "talentId": 96,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 85,
+        "traitId": 123
+      }
+    ]
+  },
+  {
+    "talentId": 97,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 98,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 123
+      }
+    ]
+  },
+  {
+    "talentId": 99,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 123
+      },
+      {
+        "points": 30,
+        "traitId": 150
+      }
+    ]
+  },
+  {
+    "talentId": 100,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 103,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 104,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 105,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 40,
+        "traitId": 152
+      },
+      {
+        "points": 160,
+        "traitId": 143
+      }
+    ]
+  },
+  {
+    "talentId": 106,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 107,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 108,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 123
+      }
+    ]
+  },
+  {
+    "talentId": 109,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 110,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 159
+      },
+      {
+        "points": 70,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 111,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 122
+      }
+    ]
+  },
+  {
+    "talentId": 112,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 113,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 114,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 122
+      },
+      {
+        "points": 20,
+        "traitId": 122
+      },
+      {
+        "points": 30,
+        "traitId": 122
+      },
+      {
+        "points": 50,
+        "traitId": 123
+      },
+      {
+        "points": 70,
+        "traitId": 123
+      },
+      {
+        "points": 85,
+        "traitId": 124
+      },
+      {
+        "points": 100,
+        "traitId": 125
+      },
+      {
+        "points": 120,
+        "traitId": 209
+      },
+      {
+        "points": 150,
+        "traitId": 126
+      }
+    ]
+  },
+  {
+    "talentId": 115,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 220
+      },
+      {
+        "points": 20,
+        "traitId": 122
+      },
+      {
+        "points": 30,
+        "traitId": 123
+      },
+      {
+        "points": 50,
+        "traitId": 124
+      },
+      {
+        "points": 70,
+        "traitId": 125
+      },
+      {
+        "points": 85,
+        "traitId": 209
+      },
+      {
+        "points": 100,
+        "traitId": 126
+      },
+      {
+        "points": 120,
+        "traitId": 221
+      },
+      {
+        "points": 150,
+        "traitId": 210
+      },
+      {
+        "points": 200,
+        "traitId": 129
+      }
+    ]
+  },
+  {
+    "talentId": 116,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 131
+      },
+      {
+        "points": 20,
+        "traitId": 131
+      },
+      {
+        "points": 30,
+        "traitId": 132
+      },
+      {
+        "points": 50,
+        "traitId": 134
+      },
+      {
+        "points": 70,
+        "traitId": 134
+      },
+      {
+        "points": 85,
+        "traitId": 135
+      },
+      {
+        "points": 100,
+        "traitId": 136
+      },
+      {
+        "points": 120,
+        "traitId": 137
+      },
+      {
+        "points": 150,
+        "traitId": 138
+      }
+    ]
+  },
+  {
+    "talentId": 117,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 131
+      },
+      {
+        "points": 20,
+        "traitId": 132
+      },
+      {
+        "points": 30,
+        "traitId": 134
+      },
+      {
+        "points": 50,
+        "traitId": 135
+      },
+      {
+        "points": 70,
+        "traitId": 136
+      },
+      {
+        "points": 85,
+        "traitId": 137
+      },
+      {
+        "points": 100,
+        "traitId": 138
+      },
+      {
+        "points": 120,
+        "traitId": 218
+      },
+      {
+        "points": 150,
+        "traitId": 208
+      },
+      {
+        "points": 200,
+        "traitId": 219
+      }
+    ]
+  },
+  {
+    "talentId": 118,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 141
+      },
+      {
+        "points": 20,
+        "traitId": 123
+      },
+      {
+        "points": 30,
+        "traitId": 142
+      },
+      {
+        "points": 50,
+        "traitId": 123
+      },
+      {
+        "points": 70,
+        "traitId": 143
+      },
+      {
+        "points": 85,
+        "traitId": 123
+      },
+      {
+        "points": 100,
+        "traitId": 222
+      },
+      {
+        "points": 120,
+        "traitId": 123
+      },
+      {
+        "points": 150,
+        "traitId": 144
+      }
+    ]
+  },
+  {
+    "talentId": 119,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 226
+      },
+      {
+        "points": 20,
+        "traitId": 140
+      },
+      {
+        "points": 30,
+        "traitId": 141
+      },
+      {
+        "points": 50,
+        "traitId": 142
+      },
+      {
+        "points": 70,
+        "traitId": 143
+      },
+      {
+        "points": 85,
+        "traitId": 222
+      },
+      {
+        "points": 100,
+        "traitId": 144
+      },
+      {
+        "points": 120,
+        "traitId": 228
+      },
+      {
+        "points": 150,
+        "traitId": 229
+      },
+      {
+        "points": 200,
+        "traitId": 147
+      }
+    ]
+  },
+  {
+    "talentId": 120,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 152
+      },
+      {
+        "points": 20,
+        "traitId": 123
+      },
+      {
+        "points": 30,
+        "traitId": 153
+      },
+      {
+        "points": 50,
+        "traitId": 123
+      },
+      {
+        "points": 70,
+        "traitId": 154
+      },
+      {
+        "points": 85,
+        "traitId": 123
+      },
+      {
+        "points": 100,
+        "traitId": 155
+      },
+      {
+        "points": 120,
+        "traitId": 123
+      },
+      {
+        "points": 150,
+        "traitId": 156
+      }
+    ]
+  },
+  {
+    "talentId": 121,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 149
+      },
+      {
+        "points": 20,
+        "traitId": 150
+      },
+      {
+        "points": 30,
+        "traitId": 152
+      },
+      {
+        "points": 50,
+        "traitId": 153
+      },
+      {
+        "points": 70,
+        "traitId": 154
+      },
+      {
+        "points": 85,
+        "traitId": 155
+      },
+      {
+        "points": 100,
+        "traitId": 156
+      },
+      {
+        "points": 120,
+        "traitId": 215
+      },
+      {
+        "points": 150,
+        "traitId": 216
+      },
+      {
+        "points": 200,
+        "traitId": 217
+      }
+    ]
+  },
+  {
+    "talentId": 122,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 159
+      },
+      {
+        "points": 20,
+        "traitId": 123
+      },
+      {
+        "points": 30,
+        "traitId": 160
+      },
+      {
+        "points": 50,
+        "traitId": 123
+      },
+      {
+        "points": 70,
+        "traitId": 161
+      },
+      {
+        "points": 85,
+        "traitId": 123
+      },
+      {
+        "points": 100,
+        "traitId": 206
+      },
+      {
+        "points": 120,
+        "traitId": 123
+      },
+      {
+        "points": 150,
+        "traitId": 162
+      }
+    ]
+  },
+  {
+    "talentId": 123,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 211
+      },
+      {
+        "points": 20,
+        "traitId": 158
+      },
+      {
+        "points": 30,
+        "traitId": 159
+      },
+      {
+        "points": 50,
+        "traitId": 160
+      },
+      {
+        "points": 70,
+        "traitId": 161
+      },
+      {
+        "points": 85,
+        "traitId": 206
+      },
+      {
+        "points": 100,
+        "traitId": 162
+      },
+      {
+        "points": 120,
+        "traitId": 213
+      },
+      {
+        "points": 150,
+        "traitId": 214
+      },
+      {
+        "points": 200,
+        "traitId": 165
+      }
+    ]
+  },
+  {
+    "talentId": 124,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 170
+      },
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 30,
+        "traitId": 171
+      },
+      {
+        "points": 50,
+        "traitId": 134
+      },
+      {
+        "points": 70,
+        "traitId": 172
+      },
+      {
+        "points": 85,
+        "traitId": 134
+      },
+      {
+        "points": 100,
+        "traitId": 173
+      },
+      {
+        "points": 120,
+        "traitId": 134
+      },
+      {
+        "points": 150,
+        "traitId": 174
+      }
+    ]
+  },
+  {
+    "talentId": 125,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 167
+      },
+      {
+        "points": 20,
+        "traitId": 168
+      },
+      {
+        "points": 30,
+        "traitId": 170
+      },
+      {
+        "points": 50,
+        "traitId": 171
+      },
+      {
+        "points": 70,
+        "traitId": 172
+      },
+      {
+        "points": 85,
+        "traitId": 173
+      },
+      {
+        "points": 100,
+        "traitId": 174
+      },
+      {
+        "points": 120,
+        "traitId": 223
+      },
+      {
+        "points": 150,
+        "traitId": 224
+      },
+      {
+        "points": 200,
+        "traitId": 225
+      }
+    ]
+  },
+  {
+    "talentId": 126,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 40,
+        "traitId": 161
+      },
+      {
+        "points": 160,
+        "traitId": 172
+      }
+    ]
+  },
+  {
+    "talentId": 127,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 129,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 130,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 131,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 123
+      },
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 30,
+        "traitId": 209
+      },
+      {
+        "points": 50,
+        "traitId": 137
+      },
+      {
+        "points": 70,
+        "traitId": 210
+      },
+      {
+        "points": 85,
+        "traitId": 208
+      }
+    ]
+  },
+  {
+    "talentId": 132,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 123
+      },
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 30,
+        "traitId": 209
+      },
+      {
+        "points": 50,
+        "traitId": 137
+      },
+      {
+        "points": 70,
+        "traitId": 210
+      },
+      {
+        "points": 85,
+        "traitId": 208
+      }
+    ]
+  },
+  {
+    "talentId": 133,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 123
+      },
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 30,
+        "traitId": 209
+      },
+      {
+        "points": 50,
+        "traitId": 137
+      },
+      {
+        "points": 70,
+        "traitId": 210
+      },
+      {
+        "points": 85,
+        "traitId": 208
+      }
+    ]
+  },
+  {
+    "talentId": 134,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 123
+      },
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 30,
+        "traitId": 209
+      },
+      {
+        "points": 50,
+        "traitId": 137
+      },
+      {
+        "points": 70,
+        "traitId": 210
+      },
+      {
+        "points": 85,
+        "traitId": 208
+      }
+    ]
+  },
+  {
+    "talentId": 135,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 123
+      },
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 30,
+        "traitId": 209
+      },
+      {
+        "points": 50,
+        "traitId": 137
+      },
+      {
+        "points": 70,
+        "traitId": 210
+      },
+      {
+        "points": 85,
+        "traitId": 208
+      }
+    ]
+  },
+  {
+    "talentId": 136,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 123
+      },
+      {
+        "points": 20,
+        "traitId": 134
+      },
+      {
+        "points": 30,
+        "traitId": 209
+      },
+      {
+        "points": 50,
+        "traitId": 137
+      },
+      {
+        "points": 70,
+        "traitId": 210
+      },
+      {
+        "points": 85,
+        "traitId": 208
+      }
+    ]
+  },
+  {
+    "talentId": 137,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 138,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 139,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 143
+      }
+    ]
+  },
+  {
+    "talentId": 140,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 141,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 206
+      },
+      {
+        "points": 120,
+        "traitId": 147
+      }
+    ]
+  },
+  {
+    "talentId": 142,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 143,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 85,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 144,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 122
+      }
+    ]
+  },
+  {
+    "talentId": 145,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 146,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 147,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 124
+      },
+      {
+        "points": 120,
+        "traitId": 136
+      }
+    ]
+  },
+  {
+    "talentId": 148,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 143
+      }
+    ]
+  },
+  {
+    "talentId": 149,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 150,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 143
+      },
+      {
+        "points": 120,
+        "traitId": 229
+      }
+    ]
+  },
+  {
+    "talentId": 151,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 142
+      },
+      {
+        "points": 120,
+        "traitId": 222
+      }
+    ]
+  },
+  {
+    "talentId": 152,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 153,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 160
+      }
+    ]
+  },
+  {
+    "talentId": 154,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 100,
+        "traitId": 136
+      }
+    ]
+  },
+  {
+    "talentId": 155,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 85,
+        "traitId": 171
+      },
+      {
+        "points": 70,
+        "traitId": 171
+      }
+    ]
+  },
+  {
+    "talentId": 156,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 85,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 157,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 123
+      },
+      {
+        "points": 50,
+        "traitId": 124
+      }
+    ]
+  },
+  {
+    "talentId": 158,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 170
+      },
+      {
+        "points": 100,
+        "traitId": 218
+      }
+    ]
+  },
+  {
+    "talentId": 159,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 123
+      },
+      {
+        "points": 85,
+        "traitId": 213
+      }
+    ]
+  },
+  {
+    "talentId": 160,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 16,
+        "traitId": 124
+      },
+      {
+        "points": 75,
+        "traitId": 206
+      }
+    ]
+  },
+  {
+    "talentId": 161,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 123
+      },
+      {
+        "points": 85,
+        "traitId": 136
+      }
+    ]
+  },
+  {
+    "talentId": 162,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 163,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 158
+      }
+    ]
+  },
+  {
+    "talentId": 164,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 206
+      },
+      {
+        "points": 120,
+        "traitId": 229
+      }
+    ]
+  },
+  {
+    "talentId": 165,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 166,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 167,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 143
+      },
+      {
+        "points": 120,
+        "traitId": 229
+      }
+    ]
+  },
+  {
+    "talentId": 168,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 85,
+        "traitId": 129
+      }
+    ]
+  },
+  {
+    "talentId": 169,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 170,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 75,
+        "traitId": 228
+      }
+    ]
+  },
+  {
+    "talentId": 171,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 132
+      }
+    ]
+  },
+  {
+    "talentId": 172,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 173,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 134
+      },
+      {
+        "points": 120,
+        "traitId": 155
+      }
+    ]
+  },
+  {
+    "talentId": 174,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 175,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 176,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 141
+      },
+      {
+        "points": 120,
+        "traitId": 228
+      }
+    ]
+  },
+  {
+    "talentId": 178,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 179,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 143
+      },
+      {
+        "points": 120,
+        "traitId": 210
+      }
+    ]
+  },
+  {
+    "talentId": 180,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 181,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 182,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 123
+      },
+      {
+        "points": 120,
+        "traitId": 155
+      }
+    ]
+  },
+  {
+    "talentId": 183,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 184,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 185,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 171
+      }
+    ]
+  },
+  {
+    "talentId": 186,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 100,
+        "traitId": 147
+      }
+    ]
+  },
+  {
+    "talentId": 187,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 170
+      },
+      {
+        "points": 100,
+        "traitId": 218
+      }
+    ]
+  },
+  {
+    "talentId": 188,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 125
+      },
+      {
+        "points": 100,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 189,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 190,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 191,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 192,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 193,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 194,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 195,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 196,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 197,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 198,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 199,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 200,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 201,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 135
+      },
+      {
+        "points": 100,
+        "traitId": 137
+      }
+    ]
+  },
+  {
+    "talentId": 202,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 168
+      },
+      {
+        "points": 30,
+        "traitId": 122
+      }
+    ]
+  },
+  {
+    "talentId": 203,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 204,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 206,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 207,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 122
+      },
+      {
+        "points": 120,
+        "traitId": 218
+      }
+    ]
+  },
+  {
+    "talentId": 208,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 168
+      },
+      {
+        "points": 100,
+        "traitId": 171
+      }
+    ]
+  },
+  {
+    "talentId": 209,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 210,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 211,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 212,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 10,
+        "traitId": 140
+      }
+    ]
+  },
+  {
+    "talentId": 213,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 214,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 141
+      },
+      {
+        "points": 100,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 216,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 134
+      },
+      {
+        "points": 100,
+        "traitId": 135
+      }
+    ]
+  },
+  {
+    "talentId": 217,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 141
+      },
+      {
+        "points": 120,
+        "traitId": 142
+      }
+    ]
+  },
+  {
+    "talentId": 218,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 150
+      },
+      {
+        "points": 120,
+        "traitId": 152
+      }
+    ]
+  },
+  {
+    "talentId": 219,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 220,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 221,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 141
+      },
+      {
+        "points": 100,
+        "traitId": 142
+      }
+    ]
+  },
+  {
+    "talentId": 222,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 168
+      },
+      {
+        "points": 70,
+        "traitId": 142
+      }
+    ]
+  },
+  {
+    "talentId": 223,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 168
+      },
+      {
+        "points": 120,
+        "traitId": 124
+      }
+    ]
+  },
+  {
+    "talentId": 224,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 150
+      },
+      {
+        "points": 100,
+        "traitId": 152
+      }
+    ]
+  },
+  {
+    "talentId": 225,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 142
+      },
+      {
+        "points": 150,
+        "traitId": 143
+      }
+    ]
+  },
+  {
+    "talentId": 226,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 227,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 228,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 85,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 229,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 141
+      },
+      {
+        "points": 70,
+        "traitId": 152
+      }
+    ]
+  },
+  {
+    "talentId": 230,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 123
+      },
+      {
+        "points": 120,
+        "traitId": 124
+      }
+    ]
+  },
+  {
+    "talentId": 231,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 85,
+        "traitId": 150
+      },
+      {
+        "points": 120,
+        "traitId": 142
+      }
+    ]
+  },
+  {
+    "talentId": 232,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 233,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 234,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 235,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 85,
+        "traitId": 142
+      }
+    ]
+  },
+  {
+    "talentId": 236,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 237,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 168
+      },
+      {
+        "points": 85,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 238,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 168
+      },
+      {
+        "points": 100,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 239,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 142
+      }
+    ]
+  },
+  {
+    "talentId": 240,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 168
+      },
+      {
+        "points": 85,
+        "traitId": 170
+      },
+      {
+        "points": 150,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 241,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 70,
+        "traitId": 142
+      }
+    ]
+  },
+  {
+    "talentId": 242,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 243,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 168
+      },
+      {
+        "points": 70,
+        "traitId": 170
+      },
+      {
+        "points": 50,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 244,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 245,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 168
+      },
+      {
+        "points": 85,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 246,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 247,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 123
+      }
+    ]
+  },
+  {
+    "talentId": 248,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 249,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 122
+      },
+      {
+        "points": 85,
+        "traitId": 133
+      }
+    ]
+  },
+  {
+    "talentId": 250,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 251,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 252,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 253,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 254,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 158
+      }
+    ]
+  },
+  {
+    "talentId": 255,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 256,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 257,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 258,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 259,
+    "maxPoints": 100,
+    "bonuses": []
+  },
+  {
+    "talentId": 260,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 141
+      },
+      {
+        "points": 100,
+        "traitId": 124
+      }
+    ]
+  },
+  {
+    "talentId": 261,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 262,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 263,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 264,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 265,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 100,
+        "traitId": 152
+      }
+    ]
+  },
+  {
+    "talentId": 266,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 267,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 268,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 269,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 270,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 271,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 272,
+    "maxPoints": 120,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 141
+      }
+    ]
+  },
+  {
+    "talentId": 273,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 274,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 275,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 276,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 277,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 282,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 283,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 124
+      },
+      {
+        "points": 100,
+        "traitId": 144
+      }
+    ]
+  },
+  {
+    "talentId": 284,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 285,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 286,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 30,
+        "traitId": 161
+      },
+      {
+        "points": 100,
+        "traitId": 136
+      }
+    ]
+  },
+  {
+    "talentId": 287,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 288,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 289,
+    "maxPoints": 120,
+    "bonuses": []
+  },
+  {
+    "talentId": 290,
+    "maxPoints": 150,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 291,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 292,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 293,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 294,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 295,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 296,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 297,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 298,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 299,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 300,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 301,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 302,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 303,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 304,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 305,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 306,
+    "maxPoints": 150,
+    "bonuses": []
+  },
+  {
+    "talentId": 307,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 308,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 309,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 310,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 311,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 312,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 313,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 314,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 315,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 316,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 317,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 318,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 319,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 320,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 321,
+    "maxPoints": 200,
+    "bonuses": []
+  },
+  {
+    "talentId": 322,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 172
+      }
+    ]
+  },
+  {
+    "talentId": 323,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 143
+      }
+    ]
+  },
+  {
+    "talentId": 324,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 154
+      }
+    ]
+  },
+  {
+    "talentId": 325,
+    "maxPoints": 200,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 161
+      }
+    ]
+  },
+  {
+    "talentId": 326,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 134
+      }
+    ]
+  },
+  {
+    "talentId": 327,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 170
+      }
+    ]
+  },
+  {
+    "talentId": 328,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 159
+      }
+    ]
+  },
+  {
+    "talentId": 329,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 152
+      }
+    ]
+  },
+  {
+    "talentId": 330,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 50,
+        "traitId": 141
+      }
+    ]
+  },
+  {
+    "talentId": 331,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 122
+      }
+    ]
+  },
+  {
+    "talentId": 332,
+    "maxPoints": 100,
+    "bonuses": [
+      {
+        "points": 20,
+        "traitId": 122
+      }
+    ]
+  }
+]

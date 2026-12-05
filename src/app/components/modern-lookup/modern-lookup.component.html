@@ -1,0 +1,159 @@
+<section class="surface resource-controls" aria-label="Search, filter, and sort monsters">
+  <div class="controls-row">
+    <div class="field resource-search">
+      <label [for]="game() + '-monster-search'">Search</label>
+      <input class="control" [id]="game() + '-monster-search'" type="search" placeholder="Name or monster number..."
+        [ngModel]="search()" (ngModelChange)="search.set($event)">
+    </div>
+    <div class="field">
+      <label [for]="game() + '-monster-sort'">Sort by</label>
+      <select class="control" [id]="game() + '-monster-sort'" [ngModel]="sort.key()" (ngModelChange)="sort.select($event)">
+        @for (option of sortOptions; track option.key) { <option [ngValue]="option.key">{{ option.label }}</option> }
+      </select>
+    </div>
+    <button class="button button--secondary direction-button" type="button" (click)="sort.flip()">
+      <span aria-hidden="true">{{ sort.direction() === 'asc' ? '▲' : '▼' }}</span> {{ sort.direction() === 'asc' ? 'Ascending' : 'Descending' }}
+    </button>
+  </div>
+  <div class="filter-groups">
+    <fieldset class="filter-group">
+      <legend>Family</legend>
+      <div class="chips">
+        @for (id of familyIds; track id) {
+          <button class="chip" type="button" [attr.aria-pressed]="selectedFamilies().includes(id)" (click)="toggleFamily(id)">{{ families[id] }}</button>
+        }
+      </div>
+    </fieldset>
+    <fieldset class="filter-group">
+      <legend>Rank</legend>
+      <div class="chips">
+        @for (rank of ranks; track rank) {
+          <button class="chip" type="button" [attr.aria-pressed]="selectedRanks().includes(rank)" (click)="toggleRank(rank)">{{ rank }}</button>
+        }
+      </div>
+    </fieldset>
+    <fieldset class="filter-group">
+      <legend>Acquisition</legend>
+      <div class="chips">
+        @for (type of acquisitionTypes; track type) {
+          <button class="chip" type="button" [attr.aria-pressed]="selectedAcquisition().includes(type)" (click)="toggleAcquisition(type)">{{ acquisitionLabels[type] }}</button>
+        }
+      </div>
+    </fieldset>
+  </div>
+  <div class="controls-footer">
+    <span role="status">Showing <strong>{{ rows().length }}</strong> of {{ monsters().length }} monsters</span>
+    @if (hasFilters()) { <button class="text-button" type="button" (click)="clearFilters()">Clear filters</button> }
+  </div>
+</section>
+
+<div class="surface resource-table">
+  <table class="data-table">
+    <caption class="visually-hidden">Monsters. Select a row to view details.</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('id')">
+          <button class="sort-button" type="button" (click)="sort.toggle('id')">No. <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('id') }}</span></button>
+        </th>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('name')">
+          <button class="sort-button" type="button" (click)="sort.toggle('name')">Name <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('name') }}</span></button>
+        </th>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('default')">
+          <button class="sort-button" type="button" (click)="sort.toggle('default')">Family <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('default') }}</span></button>
+        </th>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('rank')">
+          <button class="sort-button" type="button" (click)="sort.toggle('rank')">Rank <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('rank') }}</span></button>
+        </th>
+        @for (stat of statNames; track stat) {
+          <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort(stat)">
+            <button class="sort-button" type="button" (click)="sort.toggle(stat)">{{ statLabels[stat] }} <span class="sort-indicator" aria-hidden="true">{{ sort.indicator(stat) }}</span></button>
+          </th>
+        }
+        <th scope="col"><span>Acquisition</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (monster of rows(); track monster.id) {
+        <tr [class.selected]="selectedId() === monster.id" (click)="open(monster.id)">
+          <td class="numeric">{{ monster.id }}</td>
+          <td><button class="row-button" type="button">{{ monster.name }}</button></td>
+          <td><span [class]="'family-pill family-' + monster.type">{{ families[monster.type] || 'Unknown' }}</span></td>
+          <td><span class="rank-badge">{{ monster.rank }}</span></td>
+          @for (stat of statNames; track stat) { <td class="numeric">{{ monster.maxStat[stat] ?? '—' }}</td> }
+          <td>@for (type of monster.acquisition; track type) { <span class="pill">{{ acquisitionLabels[type] }}</span> } @empty { <span class="muted">Not recorded</span> }</td>
+        </tr>
+      } @empty {
+        <tr class="empty-row"><td colspan="11">No monsters match these filters.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (selected(); as monster) {
+  <app-detail-drawer [heading]="monster.name" [headingId]="game() + '-detail-heading'" [overline]="'MONSTER #' + monster.id" (closed)="close()">
+    <div class="drawer-meta" drawerMeta>
+      <span [class]="'family-pill family-' + monster.type">{{ families[monster.type] || 'Unknown family' }}</span>
+      <span class="pill">Rank {{ monster.rank }}</span>
+      @for (type of monster.acquisition; track type) { <span class="pill">{{ acquisitionLabels[type] }}</span> }
+    </div>
+    <section class="drawer-section">
+      <h4>Base max stats</h4>
+      <dl class="stat-grid">
+        @for (stat of statNames; track stat) { <div><dt>{{ statLabels[stat] }}</dt><dd>{{ monster.maxStat[stat] ?? 'Unavailable' }}</dd></div> }
+      </dl>
+    </section>
+    <section class="drawer-section">
+      <h4>Talents <span class="count">{{ monster.talents.length }}</span></h4>
+      <p class="muted">Source assignments; inherited talents and some alternatives may be missing.</p>
+      <ul class="link-list">
+        @for (assignment of monster.talents; track $index) {
+          <li>
+            @if (talentsById().get(assignment.id); as talent) {
+              <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'talent', id: talent.id })">{{ talent.name }}</button>
+              @if (talent.isEggOnly) { <span class="pill">Egg only</span> }
+            } @else { Unknown talent #{{ assignment.id }} }
+            @if (assignment.isPrimary) { <span class="meta"> · source primary</span> }
+          </li>
+        } @empty { <li>No talent data available.</li> }
+      </ul>
+    </section>
+    <section class="drawer-section">
+      <h4>Traits</h4>
+      <p class="muted">Large monsters also retain their small traits.</p>
+      @for (group of ['small', 'large']; track group) {
+        <p class="trait-group-label">{{ group === 'small' ? 'Small' : 'Large (additional)' }}</p>
+        <ul class="link-list">
+          @for (entry of group === 'small' ? monster.traits.small : monster.traits.large; track $index) {
+            <li>
+              <span class="meta">Lv. {{ entry.level }} · </span>
+              @if (traitsById().get(entry.id); as trait) {
+                <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'trait', id: trait.id })">{{ trait.name }}</button>
+                <p>{{ trait.description ?? 'Description unavailable.' }} @if (traitBonuses(trait); as bonuses) { ({{ bonuses }}) }</p>
+              } @else { Unknown trait #{{ entry.id }} }
+            </li>
+          } @empty { <li>No trait data available.</li> }
+        </ul>
+      }
+    </section>
+    <section class="drawer-section">
+      <h4>Synthesis recipes <span class="count">{{ monster.breedingPairs.length }}</span></h4>
+      <div class="recipe-stack">
+        @for (recipe of monster.breedingPairs; track recipe.id) {
+          <app-synthesis-recipe [recipe]="recipe" [monsters]="monstersById()" [game]="game()" (lookup)="navigate.emit({ kind: 'monster', id: $event })" />
+        } @empty { <p class="muted">No recipes recorded in the source.</p> }
+      </div>
+    </section>
+    <section class="drawer-section">
+      <h4>Named in recipes <span class="count">{{ usedIn().length }}</span></h4>
+      <p class="muted">Includes named parents and grandparents, not family substitutions.</p>
+      <div class="recipe-stack">
+        @for (entry of usedIn(); track entry.recipe.id) {
+          <div>
+            <p class="recipe-result">Result: <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'monster', id: entry.monster.id })">{{ entry.monster.name }}</button></p>
+            <app-synthesis-recipe [recipe]="entry.recipe" [monsters]="monstersById()" [game]="game()" (lookup)="navigate.emit({ kind: 'monster', id: $event })" />
+          </div>
+        } @empty { <p class="muted">No named uses recorded.</p> }
+      </div>
+    </section>
+  </app-detail-drawer>
+}

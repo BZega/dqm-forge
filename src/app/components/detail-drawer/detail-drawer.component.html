@@ -1,0 +1,15 @@
+<div class="drawer-backdrop" aria-hidden="true" (click)="close()"></div>
+<aside class="drawer" role="dialog" [attr.aria-labelledby]="headingId()" (keydown.escape)="close()">
+  <header class="drawer-header">
+    <div>
+      @if (history.canGoBack()) {
+        <button class="drawer-back" type="button" (click)="history.back()"><span aria-hidden="true">&larr;</span> Back</button>
+      }
+      @if (overline()) { <p class="overline">{{ overline() }}</p> }
+      <h3 #headingElement [id]="headingId()" tabindex="-1">{{ heading() }}</h3>
+      <ng-content select="[drawerMeta]" />
+    </div>
+    <button class="drawer-close" type="button" aria-label="Close details" (click)="close()">&times;</button>
+  </header>
+  <div class="drawer-body"><ng-content /></div>
+</aside>

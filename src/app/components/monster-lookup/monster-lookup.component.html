@@ -1,0 +1,125 @@
+<section class="surface resource-controls" aria-label="Search, filter, and sort monsters">
+  <div class="controls-row">
+    <div class="field resource-search">
+      <label [for]="idPrefix() + '-monster-search'">Search</label>
+      <input class="control" [id]="idPrefix() + '-monster-search'" type="search"
+        [placeholder]="searchSkills() ? 'Monster or skill name...' : 'Monster name...'"
+        [ngModel]="search()" (ngModelChange)="search.set($event)">
+    </div>
+    <div class="field">
+      <label [for]="idPrefix() + '-monster-sort'">Sort by</label>
+      <select class="control" [id]="idPrefix() + '-monster-sort'" [ngModel]="sort.key()" (ngModelChange)="sort.select($event)">
+        @for (option of sortOptions; track option.key) { <option [ngValue]="option.key">{{ option.label }}</option> }
+      </select>
+    </div>
+    <button class="button button--secondary direction-button" type="button" (click)="sort.flip()">
+      <span aria-hidden="true">{{ sort.direction() === 'asc' ? '▲' : '▼' }}</span> {{ sort.direction() === 'asc' ? 'Ascending' : 'Descending' }}
+    </button>
+  </div>
+  <label class="mode-control">
+    <input type="checkbox" [ngModel]="searchSkills()" (ngModelChange)="searchSkills.set($event)">
+    <span><strong>Also search skills</strong><small>Find monsters that learn a skill by name.</small></span>
+  </label>
+  <div class="filter-groups">
+    <fieldset class="filter-group">
+      <legend>Family</legend>
+      <div class="chips">
+        @for (type of families(); track type) {
+          <button class="chip" type="button" [attr.aria-pressed]="selectedFamilies().includes(type)" (click)="toggleFamily(type)">{{ familyLabel(type) }}</button>
+        }
+      </div>
+    </fieldset>
+    <fieldset class="filter-group">
+      <legend>Breeding</legend>
+      <div class="chips">
+        @for (option of recipeOptions; track option.key) {
+          <button class="chip" type="button" [attr.aria-pressed]="selectedRecipes().includes(option.key)" (click)="toggleRecipe(option.key)">{{ option.label }}</button>
+        }
+      </div>
+    </fieldset>
+  </div>
+  <div class="controls-footer">
+    <span role="status">Showing <strong>{{ rows().length }}</strong> of {{ monsters().length }} monsters</span>
+    @if (hasFilters()) { <button class="text-button" type="button" (click)="clearFilters()">Clear filters</button> }
+  </div>
+</section>
+
+<div class="surface resource-table">
+  <table class="data-table">
+    <caption class="visually-hidden">Monsters. Select a row to view details.</caption>
+    <thead>
+      <tr>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('name')">
+          <button class="sort-button" type="button" (click)="sort.toggle('name')">Name <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('name') }}</span></button>
+        </th>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('default')">
+          <button class="sort-button" type="button" (click)="sort.toggle('default')">Family <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('default') }}</span></button>
+        </th>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('skills')">
+          <button class="sort-button" type="button" (click)="sort.toggle('skills')">Skills <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('skills') }}</span></button>
+        </th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('recipes')">
+          <button class="sort-button" type="button" (click)="sort.toggle('recipes')">Recipes <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('recipes') }}</span></button>
+        </th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('usedIn')">
+          <button class="sort-button" type="button" (click)="sort.toggle('usedIn')">Used in <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('usedIn') }}</span></button>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (monster of rows(); track monster.name) {
+        <tr [class.selected]="selected()?.name === monster.name" (click)="open(monster.name)">
+          <td><button class="row-button" type="button">{{ monster.name }}</button></td>
+          <td><span [class]="'family-pill family-' + monster.type">{{ familyLabel(monster.type) }}</span></td>
+          <td class="wrap-cell">{{ monster.skills.join(', ') || '—' }}</td>
+          <td class="numeric">{{ monster.breeds.length }}</td>
+          <td class="numeric">{{ usedInCounts().get(monster.name) ?? 0 }}</td>
+        </tr>
+      } @empty {
+        <tr class="empty-row"><td colspan="5">No monsters match these filters.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (selected(); as monster) {
+  <app-detail-drawer [heading]="monster.name" [headingId]="idPrefix() + '-detail-heading'" overline="MONSTER PROFILE" (closed)="close()">
+    <div class="drawer-meta" drawerMeta><span [class]="'family-pill family-' + monster.type">{{ familyLabel(monster.type) }}</span></div>
+    <section class="drawer-section">
+      <h4>Skills <span class="count">{{ monster.skills.length }}</span></h4>
+      <div class="skill-list">
+        @for (skill of monster.skills; track $index) {
+          <button class="skill" type="button" (click)="navigate.emit({ kind: 'skill', id: skill })">{{ skill }}</button>
+        } @empty { <p class="muted">No skills available.</p> }
+      </div>
+    </section>
+    <section class="drawer-section">
+      <h4>Breeding recipes <span class="count">{{ monster.breeds.length }}</span></h4>
+      <ul class="recipe-list">
+        @for (pair of monster.breeds; track $index) {
+          <ng-container *ngTemplateOutlet="recipeRow; context: { $implicit: pair }" />
+        } @empty { <li class="muted">No breeding recipes available.</li> }
+      </ul>
+    </section>
+    <section class="drawer-section">
+      <h4>Used in breeding <span class="count">{{ usedIn().length }}</span></h4>
+      <ul class="recipe-list">
+        @for (pair of usedIn(); track $index) {
+          <ng-container *ngTemplateOutlet="recipeRow; context: { $implicit: pair }" />
+        } @empty { <li class="muted">No direct breeding recipes available.</li> }
+      </ul>
+    </section>
+  </app-detail-drawer>
+}
+
+<ng-template #recipeRow let-pair>
+  <li class="recipe-row">
+    @for (name of [pair.baseMonster, pair.mateMonster]; track $index; let i = $index) {
+      @if (i) { <span class="arrow">+</span> }
+      @if (isMonster(name)) { <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'monster', id: name })">{{ name }}</button> }
+      @else { <span>{{ familyName(name) }}</span> }
+    }
+    <span class="arrow">&rarr;</span>
+    <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'monster', id: pair.offspringMonster })">{{ pair.offspringMonster }}</button>
+  </li>
+</ng-template>

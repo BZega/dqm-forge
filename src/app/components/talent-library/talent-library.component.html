@@ -1,0 +1,129 @@
+<section class="surface resource-controls" aria-label="Search, filter, and sort talents">
+  <div class="controls-row">
+    <div class="field resource-search">
+      <label [for]="game() + '-talent-search'">Search</label>
+      <input class="control" [id]="game() + '-talent-search'" type="search"
+        [placeholder]="searchUnlocks() ? 'Talent, skill, or trait name...' : 'Talent name...'"
+        [ngModel]="search()" (ngModelChange)="search.set($event)">
+    </div>
+    <div class="field">
+      <label [for]="game() + '-talent-sort'">Sort by</label>
+      <select class="control" [id]="game() + '-talent-sort'" [ngModel]="sort.key()" (ngModelChange)="sort.select($event)">
+        @for (option of sortOptions; track option.key) { <option [ngValue]="option.key">{{ option.label }}</option> }
+      </select>
+    </div>
+    <button class="button button--secondary direction-button" type="button" (click)="sort.flip()">
+      <span aria-hidden="true">{{ sort.direction() === 'asc' ? '▲' : '▼' }}</span> {{ sort.direction() === 'asc' ? 'Ascending' : 'Descending' }}
+    </button>
+  </div>
+  <label class="mode-control">
+    <input type="checkbox" [ngModel]="searchUnlocks()" (ngModelChange)="searchUnlocks.set($event)">
+    <span><strong>Search unlocked skills and traits</strong><small>Find talents that teach a skill or trait by name.</small></span>
+  </label>
+  <div class="filter-groups">
+    <fieldset class="filter-group">
+      <legend>Availability</legend>
+      <div class="chips">
+        @for (option of availabilityOptions; track option.key) {
+          <button class="chip" type="button" [attr.aria-pressed]="selectedAvailability().includes(option.key)" (click)="toggleAvailability(option.key)">{{ option.label }}</button>
+        }
+      </div>
+    </fieldset>
+    <fieldset class="filter-group">
+      <legend>Unlocks</legend>
+      <div class="chips">
+        @for (option of unlockKinds; track option.key) {
+          <button class="chip" type="button" [attr.aria-pressed]="selectedKinds().includes(option.key)" (click)="toggleKind(option.key)">{{ option.label }}</button>
+        }
+      </div>
+    </fieldset>
+    <div class="filter-group field">
+      <label [for]="game() + '-talent-attribute'">Skill attribute</label>
+      <select class="control" [id]="game() + '-talent-attribute'" [ngModel]="attribute()" (ngModelChange)="attribute.set($event)">
+        <option value="">Any attribute</option>
+        @for (item of attributes(); track item) { <option [value]="item">{{ item }}</option> }
+      </select>
+    </div>
+  </div>
+  <div class="controls-footer">
+    <span role="status">Showing <strong>{{ rows().length }}</strong> of {{ talents().length }} talents</span>
+    @if (hasFilters()) { <button class="text-button" type="button" (click)="clearFilters()">Clear filters</button> }
+  </div>
+</section>
+
+<div class="surface resource-table">
+  <table class="data-table">
+    <caption class="visually-hidden">Talents. Select a row to view unlocks.</caption>
+    <thead>
+      <tr>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('name')">
+          <button class="sort-button" type="button" (click)="sort.toggle('name')">Talent <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('name') }}</span></button>
+        </th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('skills')">
+          <button class="sort-button" type="button" (click)="sort.toggle('skills')">Skills <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('skills') }}</span></button>
+        </th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('traits')">
+          <button class="sort-button" type="button" (click)="sort.toggle('traits')">Traits <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('traits') }}</span></button>
+        </th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('maxTp')">
+          <button class="sort-button" type="button" (click)="sort.toggle('maxTp')">Max TP <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('maxTp') }}</span></button>
+        </th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('monsters')">
+          <button class="sort-button" type="button" (click)="sort.toggle('monsters')">Monsters <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('monsters') }}</span></button>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (talent of rows(); track talent.id) {
+        <tr [class.selected]="selectedId() === talent.id" (click)="open(talent.id)">
+          <td class="wrap-cell">
+            <button class="row-button" type="button">{{ talent.name }}</button>
+            @if (talent.isEggOnly) { <span class="pill">Egg only</span> }
+            <span class="cell-description">{{ preview(talent) || 'No unlocks recorded.' }}</span>
+          </td>
+          <td class="numeric">{{ count(talent, false) }}</td>
+          <td class="numeric">{{ count(talent, true) }}</td>
+          <td class="numeric">{{ maxTp(talent) || '—' }}</td>
+          <td class="numeric">{{ monstersByTalent().get(talent.id)?.length ?? 0 }}</td>
+        </tr>
+      } @empty {
+        <tr class="empty-row"><td colspan="5">No talents match these filters.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (selected(); as talent) {
+  <app-detail-drawer [heading]="talent.name" [headingId]="game() + '-talent-heading'" overline="TALENT" (closed)="close()">
+    <div class="drawer-meta" drawerMeta>
+      <span class="pill">{{ count(talent, false) }} skills</span>
+      <span class="pill">{{ count(talent, true) }} traits</span>
+      @if (talent.isEggOnly) { <span class="pill">Egg only</span> }
+    </div>
+    <section class="drawer-section">
+      <h4>Unlocks by talent points <span class="count">{{ talent.unlocks.length }}</span></h4>
+      <ul class="link-list">
+        @for (unlock of talent.unlocks; track $index) {
+          <li>
+            <span class="tp-badge">{{ unlock.tpCost }} TP</span>
+            <button class="monster-link" type="button" (click)="navigate.emit({ kind: unlock.isTrait ? 'trait' : 'skill', id: unlock.id })">{{ unlockName(unlock) }}</button>
+            <span class="meta"> · {{ unlockKind(unlock) === 'skill' ? 'Skill' : unlockKind(unlock) === 'stat' ? 'Stat boost' : 'Trait' }}</span>
+            <p>{{ unlockDetail(unlock) }}</p>
+          </li>
+        } @empty { <li>No unlocks recorded.</li> }
+      </ul>
+    </section>
+    <section class="drawer-section">
+      <h4>Monsters with this talent <span class="count">{{ monstersByTalent().get(talent.id)?.length ?? 0 }}</span></h4>
+      <p class="muted">Source assignments; talents can also be inherited through synthesis.</p>
+      <ul class="link-list">
+        @for (entry of monstersByTalent().get(talent.id) ?? []; track $index) {
+          <li>
+            <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'monster', id: entry.monster.id })">{{ entry.monster.name }}</button>
+            @if (entry.isPrimary) { <span class="meta"> · source primary</span> }
+          </li>
+        } @empty { <li>No monster assignments recorded.</li> }
+      </ul>
+    </section>
+  </app-detail-drawer>
+}

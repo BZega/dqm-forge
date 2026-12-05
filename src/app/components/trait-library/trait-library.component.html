@@ -1,0 +1,103 @@
+<section class="surface resource-controls" aria-label="Search, filter, and sort traits">
+  <div class="controls-row">
+    <div class="field resource-search">
+      <label [for]="game() + '-trait-search'">Search</label>
+      <input class="control" [id]="game() + '-trait-search'" type="search" placeholder="Name or description..."
+        [ngModel]="search()" (ngModelChange)="search.set($event)">
+    </div>
+    <div class="field">
+      <label [for]="game() + '-trait-sort'">Sort by</label>
+      <select class="control" [id]="game() + '-trait-sort'" [ngModel]="sort.key()" (ngModelChange)="sort.select($event)">
+        @for (option of sortOptions; track option.key) { <option [ngValue]="option.key">{{ option.label }}</option> }
+      </select>
+    </div>
+    <button class="button button--secondary direction-button" type="button" (click)="sort.flip()">
+      <span aria-hidden="true">{{ sort.direction() === 'asc' ? '▲' : '▼' }}</span> {{ sort.direction() === 'asc' ? 'Ascending' : 'Descending' }}
+    </button>
+  </div>
+  <div class="filter-groups">
+    <fieldset class="filter-group">
+      <legend>Stat bonus</legend>
+      <div class="chips">
+        @for (stat of statNames; track stat) {
+          <button class="chip" type="button" [attr.aria-pressed]="selectedStats().includes(stat)" (click)="toggleStat(stat)">{{ statLabels[stat] }}</button>
+        }
+      </div>
+    </fieldset>
+    <fieldset class="filter-group">
+      <legend>Obtained as</legend>
+      <div class="chips">
+        @for (source of sources; track source.key) {
+          <button class="chip" type="button" [attr.aria-pressed]="selectedSources().includes(source.key)" (click)="toggleSource(source.key)">{{ source.label }}</button>
+        }
+      </div>
+    </fieldset>
+  </div>
+  <div class="controls-footer">
+    <span role="status">Showing <strong>{{ rows().length }}</strong> of {{ traits().length }} traits</span>
+    @if (hasFilters()) { <button class="text-button" type="button" (click)="clearFilters()">Clear filters</button> }
+  </div>
+</section>
+
+<div class="surface resource-table">
+  <table class="data-table">
+    <caption class="visually-hidden">Traits. Select a row to view details.</caption>
+    <thead>
+      <tr>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('name')">
+          <button class="sort-button" type="button" (click)="sort.toggle('name')">Trait <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('name') }}</span></button>
+        </th>
+        <th scope="col"><span>Stat bonuses</span></th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('monsters')">
+          <button class="sort-button" type="button" (click)="sort.toggle('monsters')">Monsters <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('monsters') }}</span></button>
+        </th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('talents')">
+          <button class="sort-button" type="button" (click)="sort.toggle('talents')">Talents <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('talents') }}</span></button>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (trait of rows(); track trait.id) {
+        <tr [class.selected]="selectedId() === trait.id" (click)="open(trait.id)">
+          <td class="wrap-cell"><button class="row-button" type="button">{{ trait.name }}</button><span class="cell-description">{{ trait.description ?? 'Description unavailable.' }}</span></td>
+          <td>{{ bonuses(trait) || '—' }}</td>
+          <td class="numeric">{{ monsterCount(trait.id) }}</td>
+          <td class="numeric">{{ talentUses().get(trait.id)?.length ?? 0 }}</td>
+        </tr>
+      } @empty {
+        <tr class="empty-row"><td colspan="4">No traits match these filters.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (selected(); as trait) {
+  <app-detail-drawer [heading]="trait.name" [headingId]="game() + '-trait-heading'" overline="TRAIT" (closed)="close()">
+    @if (bonuses(trait); as statBonuses) { <div class="drawer-meta" drawerMeta><span class="pill">{{ statBonuses }}</span></div> }
+    <section class="drawer-section">
+      <p>{{ trait.description ?? 'Description unavailable.' }}</p>
+    </section>
+    <section class="drawer-section">
+      <h4>Unlocked by talents <span class="count">{{ talentUses().get(trait.id)?.length ?? 0 }}</span></h4>
+      <ul class="link-list">
+        @for (use of talentUses().get(trait.id) ?? []; track use.talent.id) {
+          <li>
+            <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'talent', id: use.talent.id })">{{ use.talent.name }}</button>
+            <span class="meta"> · {{ use.tpCosts.join(', ') }} TP</span>
+          </li>
+        } @empty { <li>No talent unlocks recorded.</li> }
+      </ul>
+    </section>
+    <section class="drawer-section">
+      <h4>Monsters with this trait <span class="count">{{ monsterCount(trait.id) }}</span></h4>
+      <ul class="link-list">
+        @for (use of monsterUses().get(trait.id) ?? []; track $index) {
+          <li>
+            <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'monster', id: use.monster.id })">{{ use.monster.name }}</button>
+            <span class="meta"> · {{ use.size }} · Lv. {{ use.level }}</span>
+          </li>
+        } @empty { <li>No monsters recorded with this trait.</li> }
+      </ul>
+    </section>
+  </app-detail-drawer>
+}

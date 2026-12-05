@@ -1,0 +1,121 @@
+<section class="surface resource-controls" aria-label="Search, filter, and sort skills">
+  <div class="controls-row">
+    <div class="field resource-search">
+      <label [for]="game() + '-skill-search'">Search</label>
+      <input class="control" [id]="game() + '-skill-search'" type="search" placeholder="Name or description..."
+        [ngModel]="search()" (ngModelChange)="search.set($event)">
+    </div>
+    <div class="field">
+      <label [for]="game() + '-skill-sort'">Sort by</label>
+      <select class="control" [id]="game() + '-skill-sort'" [ngModel]="sort.key()" (ngModelChange)="sort.select($event)">
+        @for (option of sortOptions; track option.key) { <option [ngValue]="option.key">{{ option.label }}</option> }
+      </select>
+    </div>
+    <button class="button button--secondary direction-button" type="button" (click)="sort.flip()">
+      <span aria-hidden="true">{{ sort.direction() === 'asc' ? '▲' : '▼' }}</span> {{ sort.direction() === 'asc' ? 'Ascending' : 'Descending' }}
+    </button>
+  </div>
+  <div class="filter-groups">
+    <fieldset class="filter-group">
+      <legend>Skill type</legend>
+      <div class="chips">
+        @for (type of types(); track type) {
+          <button class="chip" type="button" [attr.aria-pressed]="selectedTypes().includes(type)" (click)="toggleType(type)">{{ type }}</button>
+        }
+      </div>
+    </fieldset>
+    <div class="filter-group field">
+      <label [for]="game() + '-skill-attribute'">Attribute</label>
+      <select class="control" [id]="game() + '-skill-attribute'" [ngModel]="attribute()" (ngModelChange)="attribute.set($event)">
+        <option value="">Any attribute</option>
+        @for (item of attributes(); track item) { <option [value]="item">{{ item }}</option> }
+      </select>
+    </div>
+    <div class="filter-group field">
+      <label [for]="game() + '-skill-attack-type'">Attack type</label>
+      <select class="control" [id]="game() + '-skill-attack-type'" [ngModel]="attackType()" (ngModelChange)="attackType.set($event)">
+        <option value="">Any attack type</option>
+        @for (item of attackTypes(); track item) { <option [value]="item">{{ item }}</option> }
+      </select>
+    </div>
+  </div>
+  <div class="controls-footer">
+    <span role="status">Showing <strong>{{ rows().length }}</strong> of {{ skills().length }} skills</span>
+    @if (hasFilters()) { <button class="text-button" type="button" (click)="clearFilters()">Clear filters</button> }
+  </div>
+</section>
+
+<div class="surface resource-table">
+  <table class="data-table">
+    <caption class="visually-hidden">Skills. Select a row to view details.</caption>
+    <thead>
+      <tr>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('name')">
+          <button class="sort-button" type="button" (click)="sort.toggle('name')">Skill <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('name') }}</span></button>
+        </th>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('type')">
+          <button class="sort-button" type="button" (click)="sort.toggle('type')">Type <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('type') }}</span></button>
+        </th>
+        <th scope="col"><span>Attributes</span></th>
+        <th scope="col"><span>Attack type</span></th>
+        <th scope="col"><span>Target</span></th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('mpCost')">
+          <button class="sort-button" type="button" (click)="sort.toggle('mpCost')">MP <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('mpCost') }}</span></button>
+        </th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('damageMax')">
+          <button class="sort-button" type="button" (click)="sort.toggle('damageMax')">Range <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('damageMax') }}</span></button>
+        </th>
+        <th scope="col" class="numeric" [attr.aria-sort]="sort.ariaSort('talents')">
+          <button class="sort-button" type="button" (click)="sort.toggle('talents')">Talents <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('talents') }}</span></button>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (skill of rows(); track skill.id) {
+        <tr [class.selected]="selectedId() === skill.id" (click)="open(skill.id)">
+          <td class="wrap-cell"><button class="row-button" type="button">{{ skill.name }}</button><span class="cell-description">{{ skill.description }}</span></td>
+          <td>{{ skill.type ?? '—' }}</td>
+          <td>@for (item of skill.attributes; track item) { <span class="pill">{{ item }}</span> } @empty { — }</td>
+          <td>{{ skill.attackType ?? '—' }}</td>
+          <td>{{ skill.target ?? '—' }}</td>
+          <td class="numeric">{{ mpCost(skill) }}</td>
+          <td class="numeric">{{ range(skill.damageMin, skill.damageMax) }}</td>
+          <td class="numeric">{{ learnedFrom().get(skill.id)?.length ?? 0 }}</td>
+        </tr>
+      } @empty {
+        <tr class="empty-row"><td colspan="8">No skills match these filters.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (selected(); as skill) {
+  <app-detail-drawer [heading]="skill.name" [headingId]="game() + '-skill-heading'" overline="SKILL" (closed)="close()">
+    <div class="drawer-meta" drawerMeta>
+      @if (skill.type) { <span class="pill">{{ skill.type }}</span> }
+      @for (item of skill.attributes; track item) { <span class="pill">{{ item }}</span> }
+    </div>
+    <section class="drawer-section">
+      <p>{{ skill.description ?? 'Description unavailable.' }}</p>
+      @if (skill.notes) { <p class="muted">{{ skill.notes }}</p> }
+      <dl class="stat-grid">
+        <div><dt>Attack type</dt><dd>{{ skill.attackType ?? 'Unavailable' }}</dd></div>
+        <div><dt>Calculation</dt><dd>{{ skill.calculationType ?? 'Unavailable' }}</dd></div>
+        <div><dt>Target</dt><dd>{{ skill.target ?? 'Unavailable' }}</dd></div>
+        <div><dt>MP cost</dt><dd>{{ mpCost(skill) }}</dd></div>
+        <div><dt>Source range</dt><dd>{{ range(skill.damageMin, skill.damageMax) }}</dd></div>
+        <div><dt>Hits</dt><dd>{{ range(skill.hitsMin, skill.hitsMax) }}</dd></div>
+      </dl>
+      <p class="muted">Ranges can describe damage or healing and may depend on stats or other conditions.</p>
+    </section>
+    <section class="drawer-section">
+      <h4>Learned from talents <span class="count">{{ learnedFrom().get(skill.id)?.length ?? 0 }}</span></h4>
+      <ul class="link-list">
+        @for (entry of learnedFrom().get(skill.id) ?? []; track $index) {
+          <li><span class="tp-badge">{{ entry.tpCost }} TP</span>
+            <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'talent', id: entry.talent.id })">{{ entry.talent.name }}</button></li>
+        } @empty { <li>No talent unlocks recorded.</li> }
+      </ul>
+    </section>
+  </app-detail-drawer>
+}

@@ -1,0 +1,66 @@
+<div class="breeding-layout">
+  <section class="surface surface-pad" aria-labelledby="path-setup-heading">
+    <div class="surface-header">
+      <div><h3 id="path-setup-heading">Set your starting point</h3><p>Choose an available monster, a target, or both.</p></div>
+      <span class="step-mark">01</span>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label for="available">AVAILABLE MONSTER</label>
+        <select class="control" id="available" [(ngModel)]="available" (ngModelChange)="results = undefined; error = ''">
+          <option value="">Select a monster</option>
+          @for (name of names; track name) { <option [value]="name">{{ name }}</option> }
+        </select>
+      </div>
+      <div class="connection" aria-hidden="true"><span>+</span><i></i></div>
+      <div class="field">
+        <label for="target">TARGET MONSTER</label>
+        <select class="control" id="target" [(ngModel)]="target" (ngModelChange)="results = undefined; error = ''">
+          <option value="">Select a monster</option>
+          @for (name of names; track name) { <option [value]="name">{{ name }}</option> }
+        </select>
+      </div>
+      <label class="mode-control">
+        <input type="checkbox" [(ngModel)]="direct" (ngModelChange)="results = undefined; error = ''">
+        <span><strong>Direct recipes only</strong><small>Use exact monster names instead of family types.</small></span>
+      </label>
+      <button class="button button--primary" type="button" (click)="calculate()">Find breeding paths <span aria-hidden="true">&rarr;</span></button>
+      @if (error) { <p class="alert" role="alert">{{ error }}</p> }
+    </div>
+  </section>
+
+  <section class="surface surface-pad" aria-labelledby="path-results-heading">
+    <div class="surface-header">
+      <div><h3 id="path-results-heading">Your results</h3><p>Recipes and paths will appear here.</p></div>
+      <span class="tag">BREEDING GUIDE</span>
+    </div>
+    @if (results; as items) {
+      @if (items.length) {
+        <p class="results-count">{{ items.length }} {{ items.length === 1 ? 'RESULT' : 'RESULTS' }}</p>
+        <ul class="recipe-list">
+          @for (item of items; track $index) {
+            <li class="recipe-row">
+              @if (typeof item === 'string') {
+                <button class="monster-link" type="button" (click)="lookup.emit(item)">{{ item }}</button>
+              } @else {
+                @if (isMonster(item.baseMonster)) {
+                  <button class="monster-link" type="button" (click)="lookup.emit(item.baseMonster)">{{ item.baseMonster }}</button>
+                } @else { <span>{{ item.baseMonster }}</span> }
+                <span class="arrow">+</span>
+                @if (isMonster(item.mateMonster)) {
+                  <button class="monster-link" type="button" (click)="lookup.emit(item.mateMonster)">{{ item.mateMonster }}</button>
+                } @else { <span>{{ item.mateMonster }}</span> }
+                <span class="arrow">&rarr;</span>
+                <button class="monster-link" type="button" (click)="lookup.emit(item.offspringMonster)">{{ item.offspringMonster }}</button>
+              }
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="empty-state"><span class="empty-icon" aria-hidden="true">&#10022;</span><strong>No steps or recipes found</strong><p>Try a different selection to explore more possibilities.</p></div>
+      }
+    } @else {
+      <div class="empty-state"><span class="empty-icon" aria-hidden="true">&#10022;</span><strong>Every pairing has potential</strong><p>Make your selections and find out where your monsters can take you.</p></div>
+    }
+  </section>
+</div>

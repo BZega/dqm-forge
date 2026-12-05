@@ -1,0 +1,152 @@
+[
+  {
+    "baseMonster": "Skullgon",
+    "mateMonster": "Dragon",
+    "offspringMonster": "??Spooky??"
+  },
+  {
+    "baseMonster": "DeadNoble",
+    "mateMonster": "Dragon",
+    "offspringMonster": "??Spooky??"
+  },
+  {
+    "baseMonster": "WhiteKing",
+    "mateMonster": "Dragon",
+    "offspringMonster": "??Spooky??"
+  },
+  {
+    "baseMonster": "BoneSlave",
+    "mateMonster": "Dragon",
+    "offspringMonster": "??Spooky??"
+  },
+  {
+    "baseMonster": "Skeletor",
+    "mateMonster": "Dragon",
+    "offspringMonster": "??Spooky??"
+  },
+  {
+    "baseMonster": "Mudron",
+    "mateMonster": "ArcDemon",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "MadSpirit",
+    "mateMonster": "ArcDemon",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "BoneSlave",
+    "mateMonster": "ArcDemon",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "Skeletor",
+    "mateMonster": "ArcDemon",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "Mudron",
+    "mateMonster": "Lionex",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "MadSpirit",
+    "mateMonster": "Lionex",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "BoneSlave",
+    "mateMonster": "Lionex",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "Skeletor",
+    "mateMonster": "Lionex",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "Mudron",
+    "mateMonster": "GateGuard",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "MadSpirit",
+    "mateMonster": "GateGuard",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "BoneSlave",
+    "mateMonster": "GateGuard",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "Skeletor",
+    "mateMonster": "GateGuard",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "Mudron",
+    "mateMonster": "MetalDrak",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "MadSpirit",
+    "mateMonster": "MetalDrak",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "BoneSlave",
+    "mateMonster": "MetalDrak",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "Skeletor",
+    "mateMonster": "MetalDrak",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "Mudron",
+    "mateMonster": "Roboster",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "MadSpirit",
+    "mateMonster": "Roboster",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "BoneSlave",
+    "mateMonster": "Roboster",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "Skeletor",
+    "mateMonster": "Roboster",
+    "offspringMonster": "???Reaper???"
+  },
+  {
+    "baseMonster": "Servant",
+    "mateMonster": "Andreal",
+    "offspringMonster": "DracoLord1"
+  },
+  {
+    "baseMonster": "Servant",
+    "mateMonster": "GreatDrak",
+    "offspringMonster": "DracoLord1"
+  },
+  {
+    "baseMonster": "Esterk",
+    "mateMonster": "GoldSlime",
+    "offspringMonster": "Mirudraas1"
+  },
+  {
+    "baseMonster": "Zoma",
+    "mateMonster": "Mirudraas",
+    "offspringMonster": "DeathMore1"
+  },
+  {
+    "baseMonster": "Zoma",
+    "mateMonster": "Mirudraas2",
+    "offspringMonster": "DeathMore1"
+  }
+]

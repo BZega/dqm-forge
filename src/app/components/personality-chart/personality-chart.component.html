@@ -1,0 +1,74 @@
+<section class="surface resource-controls" aria-label="Search, filter, and sort personalities">
+  <div class="controls-row">
+    <div class="field resource-search">
+      <label for="dqm4-personality-search">Search</label>
+      <input class="control" id="dqm4-personality-search" type="search" placeholder="Personality name..."
+        [ngModel]="search()" (ngModelChange)="search.set($event)">
+    </div>
+    <div class="field">
+      <label for="dqm4-personality-sort">Sort by</label>
+      <select class="control" id="dqm4-personality-sort" [ngModel]="sort.key()" (ngModelChange)="sort.select($event)">
+        @for (option of sortOptions; track option.key) { <option [ngValue]="option.key">{{ option.label }}</option> }
+      </select>
+    </div>
+    <button class="button button--secondary direction-button" type="button" (click)="sort.flip()">
+      <span aria-hidden="true">{{ sort.direction() === 'asc' ? '▲' : '▼' }}</span> {{ sort.direction() === 'asc' ? 'Ascending' : 'Descending' }}
+    </button>
+  </div>
+  <div class="filter-groups">
+    <fieldset class="filter-group">
+      <legend>Raises (all selected)</legend>
+      <div class="chips">
+        @for (stat of statNames; track stat) {
+          <button class="chip" type="button" [attr.aria-pressed]="raises().includes(stat)" (click)="toggleRaise(stat)">{{ statLabels[stat] }}</button>
+        }
+      </div>
+    </fieldset>
+    <fieldset class="filter-group">
+      <legend>Doesn't lower</legend>
+      <div class="chips">
+        @for (stat of statNames; track stat) {
+          <button class="chip" type="button" [attr.aria-pressed]="keeps().includes(stat)" (click)="toggleKeep(stat)">{{ statLabels[stat] }}</button>
+        }
+      </div>
+    </fieldset>
+  </div>
+  <div class="controls-footer">
+    <span role="status">Showing <strong>{{ rows().length }}</strong> of {{ personalities.length }} personalities</span>
+    @if (hasFilters()) { <button class="text-button" type="button" (click)="clearFilters()">Clear filters</button> }
+  </div>
+</section>
+
+<div class="surface resource-table">
+  <table class="data-table personality-table">
+    <caption>Stat cap adjustments by personality</caption>
+    <thead>
+      <tr>
+        <th scope="col" [attr.aria-sort]="sort.ariaSort('name')">
+          <button class="sort-button" type="button" (click)="sort.toggle('name')">Personality <span class="sort-indicator" aria-hidden="true">{{ sort.indicator('name') }}</span></button>
+        </th>
+        @for (stat of statNames; track stat) {
+          <th scope="col" [attr.aria-sort]="sort.ariaSort(stat)">
+            <button class="sort-button" type="button" (click)="sort.toggle(stat)">{{ statLabels[stat] }} <span class="sort-indicator" aria-hidden="true">{{ sort.indicator(stat) }}</span></button>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (personality of rows(); track personality.name) {
+        <tr>
+          <th scope="row">{{ personality.name }}</th>
+          @for (stat of statNames; track stat) {
+            <td [class.up]="personality.values[stat] > 0" [class.down]="personality.values[stat] < 0">
+              <span aria-hidden="true">{{ symbol(personality.values[stat]) }}</span>
+              <span class="visually-hidden">{{ personality.values[stat] === 0 ? 'No change' : (personality.values[stat] > 0 ? '+' : '') + personality.values[stat] }}</span>
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr class="empty-row"><td colspan="7">No personalities match these filters.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
+<p class="legend"><span class="up">++</span> +200 <span class="up">+</span> +100 <span class="down">−</span> −100 · blank means no change to the stat cap.</p>

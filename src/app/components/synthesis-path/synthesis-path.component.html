@@ -1,0 +1,71 @@
+<div class="path-layout">
+  <section class="surface surface-pad" [attr.aria-labelledby]="game() + '-path-setup-heading'">
+    <div class="surface-header"><div><h3 [id]="game() + '-path-setup-heading'">Plan a synthesis route</h3><p>Choose a starting monster, a target, or both.</p></div></div>
+    <div class="fields">
+      <app-monster-picker [monsters]="monsters()" [inputId]="game() + '-path-start'" label="Starting monster"
+        [value]="start()" (valueChange)="setStart($event)" />
+      <app-monster-picker [monsters]="monsters()" [inputId]="game() + '-path-target'" label="Target monster"
+        [value]="target()" (valueChange)="setTarget($event)" />
+      <ul class="modes">
+        <li><strong>Both:</strong> the shortest recorded route from one to the other.</li>
+        <li><strong>Target only:</strong> every recorded recipe for the target.</li>
+        <li><strong>Start only:</strong> everything the starting monster can lead to.</li>
+      </ul>
+      <button class="button button--primary" type="button" (click)="calculate()">Find synthesis paths <span aria-hidden="true">&rarr;</span></button>
+      @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
+    </div>
+  </section>
+
+  <section class="surface surface-pad" [attr.aria-labelledby]="game() + '-path-results-heading'">
+    <div class="surface-header"><div><h3 [id]="game() + '-path-results-heading'">Results</h3><p>Based on recorded recipes, not your inventory.</p></div></div>
+    @if (result(); as current) {
+      @if (current.mode === 'path') {
+        <p class="note">Each step needs the other listed ingredients. Grandparent recipes also need two intermediate offspring. More specific recipes can override family pairings; check ranks in-game.</p>
+        @if (current.steps === null) {
+          <div class="empty-state"><strong>No recorded path found</strong><p>Try another start or target. An unlisted path may still exist.</p></div>
+        } @else if (!current.steps.length) {
+          <div class="empty-state"><strong>Already at your target</strong></div>
+        } @else {
+          <ol class="steps">
+            @for (step of current.steps; track $index) {
+              <li>
+                <div class="step-heading"><span>{{ $index + 1 }}</span><div><strong>{{ step.from.name }} → {{ step.result.name }}</strong><small>Used as {{ step.role === 'parent' ? 'a parent' : 'a grandparent' }}</small></div></div>
+                <app-synthesis-recipe [recipe]="step.recipe" [monsters]="monstersById()" [game]="game()" (lookup)="lookup.emit($event)" />
+                <p><button class="monster-link" type="button" (click)="lookup.emit(step.result.id)">View {{ step.result.name }}</button></p>
+              </li>
+            }
+          </ol>
+        }
+      } @else if (current.mode === 'recipes') {
+        <p class="results-count">{{ current.target.breedingPairs.length }} RECIPES FOR
+          <button class="monster-link" type="button" (click)="lookup.emit(current.target.id)">{{ current.target.name }}</button></p>
+        <div class="recipe-stack">
+          @for (recipe of current.target.breedingPairs; track recipe.id) {
+            <app-synthesis-recipe [recipe]="recipe" [monsters]="monstersById()" [game]="game()" (lookup)="lookup.emit($event)" />
+          } @empty {
+            <div class="empty-state"><strong>No recorded recipes</strong><p>This monster may need to be scouted or obtained another way.</p></div>
+          }
+        </div>
+      } @else {
+        <p class="results-count">{{ current.start.name }} CAN LEAD TO {{ current.total }} MONSTERS</p>
+        @for (group of current.groups; track group.depth) {
+          <details class="depth-group" [open]="group.depth === 1">
+            <summary>{{ group.depth }} synthesis {{ group.depth === 1 ? 'step' : 'steps' }} away <span class="count">{{ group.entries.length }}</span></summary>
+            <div class="result-chips">
+              @for (entry of group.entries; track entry.monster.id) {
+                <button class="result-chip" type="button" (click)="lookup.emit(entry.monster.id)">
+                  <span [class]="'family-pill family-' + entry.monster.type">{{ entry.monster.name }}</span>
+                  <span class="rank-badge">{{ entry.monster.rank }}</span>
+                </button>
+              }
+            </div>
+          </details>
+        } @empty {
+          <div class="empty-state"><strong>No recorded recipes use this monster</strong></div>
+        }
+      }
+    } @else {
+      <div class="empty-state"><span class="empty-icon" aria-hidden="true">&#10022;</span><strong>Every synthesis has potential</strong><p>Pick your monsters to explore recipes and routes.</p></div>
+    }
+  </section>
+</div>

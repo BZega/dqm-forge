@@ -1,0 +1,217 @@
+# DQM Forge
+
+An Angular 22 application.
+
+The site bundles monster data locally and does not call a backend API. It uses
+a dark theme whose colors are CSS custom properties defined in
+`src/styles.scss`. Select a game in the sticky header; the navigation bar
+below it groups that game's pages into **Resources** and **Tools**:
+
+- **The Dark Prince (DQM3):** Monsters, Skills, Traits, and Talents resources;
+  max-stat calculator and recorded synthesis paths.
+- **Dragon Warrior Monsters 2 (DWM2):** Monsters and Skills resources; breeding
+  paths and team planner.
+- **Dragon Warrior Monsters (DWM):** Monsters and Skills resources.
+- **The Withered World (DQM4):** Monsters, Skills, Traits, Talents, and
+  Personalities resources; max-stat calculator, synthesis paths, and team
+  planner.
+
+Every resource page has a search box, filter chips, and sort controls; table
+headers can also be clicked to sort, and missing values always sort last.
+Selecting a row opens a details panel over the current page. Links to related
+monsters, skills, traits, and talents (including monster links from the tools)
+swap the panel in place without changing pages, and **Back** returns to the
+previous panel. Changing pages closes the panel. Modern monsters are sorted by family, then rank
+(G to X), by default and can be filtered by family, rank, and acquisition type.
+DWM and DWM2 sources have no ranks, stats, monster numbers, or skill
+descriptions, so their pages filter by family and breeding availability, and
+their skill pages are built from monster skill lists. The personality chart
+uses `++` for +200, `+` for +100, and `−` for −100 to the stat cap.
+
+DWM and DQM4 data, and the DQM3 talent, trait, and skill catalogs, are loaded
+as local application chunks when selected. The
+interface uses in-page navigation and retains selections when switching tools.
+Existing DWM2 fragment links continue to open the corresponding tool.
+
+The DQM3 and DQM4 synthesis path pages accept a start, a target, or both:
+both finds the shortest recorded route, a target alone lists its recipes, and
+a start alone lists every monster it can lead to, grouped by synthesis steps.
+The path finder searches recorded recipe dependencies, not an inventory. Each
+step requires the remaining ingredients, and grandparent
+recipes require intermediate offspring. Specific recipes can override family
+pairings, so verify the choices in-game. A missing path does not prove that no
+path exists.
+
+The DQM4 calculator estimates each stat cap as
+`floor(base × (1 + family coefficient × plus value) × size × action) + personality + additional bonuses`.
+Each matching parent contributes 0.04% to the coefficient and each matching
+grandparent 0.02%; four different known grandparent families add 0.04% to
+all stats. Unknown families contribute nothing. Plus values are entered for
+the offspring and checked against its rank's limit. Large size multiplies
+HP and MP by 1.5 and other stats by 1.1; the appropriate tactical action
+trait is selected from the monster's recorded small and large traits.
+Choose up to three talents; each defaults to its maximum points and can be
+adjusted. Stat bonuses from all unlocked talent traits are added automatically,
+including repeated unlocks. Enter equipment and other bonuses separately to
+avoid counting talent bonuses twice. The calculator does not validate whether
+the chosen talent combination is obtainable in-game. Unavailable base stats
+remain unavailable. Calculations are estimates based on currently
+documented mechanics and do not account for unverified global stat clamps.
+See the [family bonus worked example](https://gamewith.ai/dragon-quest-monsters-the-withered-world/en/articles/family-bonus),
+[stat calculator guide](https://gamewith.ai/dragon-quest-monsters-the-withered-world/en/stat-calculator),
+[plus value limits](https://meowdb.com/db/dragon-quest-monsters-withered-world/mechanics/plus-values),
+and [personality table](https://meowdb.com/db/dragon-quest-monsters-withered-world/mechanics/personalities).
+
+The DQM4 team planner turns the monsters you have into a step-by-step plan for
+up to three targets. It chooses recipes and family ingredients with the fewest
+estimated scouts and syntheses, uses your monsters first, and (with
+**Allow scouting** on) scouts ingredients that have recorded field locations;
+the target itself is synthesized when possible. Family ingredients must match
+the recorded rank exactly, which is stricter than the DQM3 "at least one
+parent" rule but always valid. Grandparent recipes add a synthesis of the two
+grandparents whose offspring (any species) becomes a parent. Pairs that also
+match a more specific recipe for another monster are avoided when possible and
+otherwise flagged. Completed and already-owned targets reserve their monsters
+for later targets; incomplete plans reserve nothing. Long plans show a
+scouting list and the first 30 steps. High-rank targets from an empty roster
+can need hundreds of steps because the highest scoutable DQM4 rank is B.
+
+The DWM2 team planner selects recipes using the original backend's scoring
+heuristic; an incomplete plan does not prove that no alternative exists.
+Enter duplicate available monsters separately. Targets are processed in
+order: a successful target is reserved, and an unsuccessful plan does not
+consume inventory needed by later targets. The planner also flags selected
+family substitutions that are overridden by a more specific recipe.
+
+The [DWM2 monster dataset](src/app/data/dwm2-monsters.json) was exported from
+the backend seed store. The [Dark Prince max-stat dataset](src/app/data/monsters.json)
+contains all 526 monsters, combining the original seed with stats, families,
+and tactical traits from [MetalKid's DQM3 Database](https://github.com/MetalKid/DQM3_Database)
+at commit `2835c2bb28f36fd3c44091f9bf7c47ce10f75a27`.
+The database's [MIT license](public/DQM3_DATABASE_LICENSE.txt) is included in
+the published site.
+
+Existing nonzero seed stats were retained except for Gem Slime's HP, which uses
+the unadjusted base cap. The imported Bullfinch, Suckling Ocker, Powie Yowie,
+Orc, and Foo Dog use base defense and agility rather than size-adjusted values.
+These corrections were checked against [Game8](https://game8.co/games/DQM-Dark-Prince/archives/435873)
+and [Dragon Quest Synthesis](https://dragon-quest-synth.com/game/DQM3).
+Stats from different sources may otherwise disagree.
+
+The Dark Prince dataset also contains the source's 714 synthesis recipes,
+including specific monsters, family/rank ingredients, and four-grandparent
+recipes. Monster IDs in recipes are Monsterpedia numbers; `familyId` uses the
+same family numbering as `type`, and a family ingredient's null `rank` means
+any rank. For rank-based recipes, retain `areBothRankSpecific`: rank labels
+alone do not mean both parents must have that rank. Grandparents are grouped
+by their respective parent. An empty recipe list only means the source lists
+no recipes; it does not prove a monster cannot be synthesized.
+
+[Talents](src/app/data/talents.json) and [traits](src/app/data/traits.json)
+use the source database's IDs. Monster talent references retain the source's
+`isPrimary` flag; they are not an exhaustive list of talents obtainable through
+inheritance. Source assignments are incomplete and may conflict: for example,
+Rubble Slime has two primary entries, while Fromage Fray and Ursa Mega have
+none. Trait references include unlock levels; `large` contains additional
+large-monster traits, not a replacement for the `small` traits.
+
+Each DQM3 and DQM4 monster has an `acquisition` list containing any of
+`scout`, `synthesis`, and `egg`. `scout` means the source records at least one
+field location (including mini-boss encounters), `synthesis` means it records
+a synthesis recipe, and DQM3 `egg` comes from the source's egg types. The DQM4
+source has no egg data, so no DQM4 monster is marked `egg` yet; add `egg` to a
+monster's list in [dqm4-monsters.json](src/app/data/dqm4-monsters.json) to
+include it in the Egg filter. An empty list means no method was recorded, not
+that the monster cannot be obtained. DQM4 personality cap adjustments match the
+source's `Personality` table.
+
+The DQM3 [skills](src/app/data/skills.json) and DQM4
+[skills](src/app/data/dqm4-skills.json), trait descriptions, and talent
+unlocks come from the same respective pinned databases. Each talent's
+`unlocks` is ordered by `tpCost`; `isTrait` distinguishes trait IDs from
+skill IDs. Stat boosts are traits, and repeated unlocks are retained.
+Skill types, targets, MP cost types, attack types, calculations, and attribute names use the
+source's categories rather than an inferred physical/magical classification.
+Attributes may include status effects as well as elements. Source ranges can
+represent damage or healing and may depend on stats or other conditions;
+null means unavailable, not zero. Each source also has 24 attribute links to
+placeholder skill ID 0, which cannot be assigned to a specific skill. Source
+data, especially for DQM4, may be incomplete or unverified.
+
+The [DWM dataset](src/app/data/dwm-monsters.json) contains 215 monsters and
+965 recipes from [kalynrobinson/dwm-database](https://github.com/kalynrobinson/dwm-database)
+at commit `8c2b60543534868b584ffe05113493f795c0a813`. The source's 30 recipes
+with unresolved result names are retained separately in
+[dwm-unresolved-recipes.json](src/app/data/dwm-unresolved-recipes.json) and
+are not shown in the library. Some ingredient names remain unresolved and are
+shown as text rather than links. Its [MIT license](public/DWM_DATABASE_LICENSE.txt)
+is included.
+
+The DQM4 [monsters](src/app/data/dqm4-monsters.json),
+[talents](src/app/data/dqm4-talents.json), and
+[traits](src/app/data/dqm4-traits.json) come from
+[MetalKid/Databases](https://github.com/MetalKid/Databases) at commit
+`6a57fc771d6ddb2d09732df347c1b1efce5e0bb4` and include 580 monsters,
+850 recipes, 321 talents, and 302 traits. The
+[MIT license](public/METALKID_DATABASES_LICENSE.txt) is included. Seven
+monsters have placeholder stats displayed as unavailable. Five recipes carry
+a minimum combined plus value. The source does not provide DQM3's
+`areBothRankSpecific` flag, so DQM4 family-rank recipes are displayed as
+recorded without assuming the DQM3 rules.
+The [talent stat progression data](src/app/data/dqm4-talent-stat-bonuses.json)
+uses the same source commit's `TalentTrait` unlocks and the maximum point
+threshold across `TalentTrait` and `TalentSkill`. Trait IDs resolve through the
+local DQM4 trait dataset; an empty stat-unlock list means the source records no
+stat bonuses for that talent, not necessarily that the source is complete.
+
+Feature components and their SCSS live in `src/app/components`; shared
+resource-page helpers (sorting, filtering, resource links, details-panel history) live in
+`src/app/shared`, and the theme tokens plus shared control-box and table styles live in
+`src/styles.scss`.
+
+## Getting started
+
+Install dependencies and start the development server:
+
+```bash
+npm install
+npm start
+```
+
+Open `http://localhost:4200/`. The application reloads when source files change.
+
+## Code scaffolding
+
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+
+```bash
+ng generate component component-name
+```
+
+For a complete list of available schematics, run:
+
+```bash
+ng generate --help
+```
+
+## Building
+
+To build the project run:
+
+```bash
+ng build
+```
+
+This compiles the project and stores production build artifacts in `dist/`.
+
+## Running unit tests
+
+To execute unit tests with Vitest, run:
+
+```bash
+ng test
+```
+
+## Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -1,0 +1,25 @@
+:host { display: block; }
+.path-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; align-items: start; }
+.fields { display: grid; gap: 18px; margin-top: 22px; }
+.modes { display: grid; gap: 6px; margin: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: .74rem; line-height: 1.45; list-style: none; }
+.modes strong { color: var(--heading); }
+.note { color: var(--muted); font-size: .75rem; line-height: 1.55; }
+.results-count { margin: 20px 0 12px; color: var(--muted); font-size: .66rem; font-weight: 800; letter-spacing: .08em; }
+.recipe-stack { display: grid; gap: 8px; max-height: 640px; overflow-y: auto; }
+.steps { display: grid; gap: 15px; padding: 0; list-style: none; }
+.steps li { padding-top: 12px; border-top: 1px solid var(--border); }
+.step-heading { display: flex; gap: 10px; align-items: start; margin-bottom: 10px; color: var(--text); font-size: .8rem; }
+.step-heading > span { display: grid; place-items: center; min-width: 23px; height: 23px; border-radius: 7px; background: var(--badge); color: var(--badge-ink); font-size: .66rem; font-weight: 800; }
+.step-heading div { display: grid; gap: 4px; }
+.step-heading strong { color: var(--heading); }
+.step-heading small { color: var(--muted); font-size: .7rem; }
+.steps p { margin: 8px 0 0; }
+.depth-group { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.depth-group summary { color: var(--heading); font-size: .8rem; font-weight: 750; cursor: pointer; }
+.depth-group .count { margin-left: 6px; color: var(--subtle); }
+.result-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.result-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 5px 4px 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); font-size: .74rem; }
+.result-chip:hover { border-color: var(--accent); }
+.result-chip .rank-badge { width: 22px; height: 22px; font-size: .64rem; }
+.empty-state { min-height: 240px; display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 860px) { .path-layout { grid-template-columns: 1fr; } .empty-state { min-height: 170px; } }

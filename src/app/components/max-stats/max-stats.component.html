@@ -1,0 +1,74 @@
+<div class="stats-layout">
+  <section class="surface surface-pad" aria-labelledby="stat-settings-heading">
+    <div class="surface-header">
+      <div><h3 id="stat-settings-heading">Build your monster</h3><p>Choose a monster and fine-tune its family tree.</p></div>
+      <span class="step-mark">01</span>
+    </div>
+
+    <div class="field monster-field">
+      <label for="stat-monster">MONSTER</label>
+      <select class="control" id="stat-monster" [(ngModel)]="name" (ngModelChange)="result = undefined; error = ''">
+        @for (monster of monsters; track monster.id) { <option [value]="monster.name">{{ monster.name }}</option> }
+      </select>
+    </div>
+
+    <div class="group-heading"><span>01</span><h4>Parents</h4><small>FAMILY &amp; LEVEL</small></div>
+    <div class="parent-grid">
+      @for (index of [0, 1]; track index) {
+        <div class="field">
+          <label [for]="'parent-' + index">Parent {{ index + 1 }} family</label>
+          <select class="control" [id]="'parent-' + index" [(ngModel)]="parents[index]" (ngModelChange)="result = undefined">
+            @for (family of families; track $index) { <option [ngValue]="$index">{{ family }}</option> }
+          </select>
+        </div>
+        <div class="field">
+          <label [for]="'level-' + index">Parent {{ index + 1 }} level</label>
+          <input class="control" [id]="'level-' + index" type="number" min="10" max="100" [(ngModel)]="levels[index]" (ngModelChange)="result = undefined">
+        </div>
+      }
+    </div>
+
+    <div class="group-heading"><span>02</span><h4>Grandparents</h4><small>OPTIONAL</small></div>
+    <div class="grandparent-grid">
+      @for (index of [0, 1, 2, 3]; track index) {
+        <div class="field">
+          <label [for]="'grandparent-' + index">Grandparent {{ index + 1 }}</label>
+          <select class="control" [id]="'grandparent-' + index" [(ngModel)]="grandparents[index]" (ngModelChange)="result = undefined">
+            @for (family of families; track $index) { <option [ngValue]="$index">{{ family }}</option> }
+          </select>
+        </div>
+      }
+    </div>
+    <div class="group-heading"><span>03</span><h4>Size</h4><small>1&ndash;100</small></div>
+    <div class="calculate-row">
+      <div class="field size-field"><label for="size">Monster size</label><input class="control" id="size" type="number" min="1" max="100" [(ngModel)]="size" (ngModelChange)="result = undefined"></div>
+      <button class="button button--primary" type="button" (click)="calculate()">Calculate max stats <span aria-hidden="true">&rarr;</span></button>
+    </div>
+    @if (error) { <p class="alert" role="alert">{{ error }}</p> }
+  </section>
+
+  @if (displayedMonster; as monster) {
+    <section class="surface result-card" aria-labelledby="stat-result-heading">
+      <div class="result-top">
+        <div class="result-topline"><span class="overline">{{ result ? 'CALCULATED POTENTIAL' : 'MONSTER PROFILE' }}</span><span class="profile-index">#{{ monster.id }}</span></div>
+        <div class="portrait">
+          @if (imageNames.has(monster.name)) {
+            <img [src]="'assets/monster-images/' + monster.name + '.jpg'" [alt]="monster.name">
+          } @else {
+            <span class="portrait-fallback" aria-hidden="true">&#10022;</span>
+          }
+        </div>
+        <div class="profile-name"><div><p class="overline">MEET YOUR MONSTER</p><h3 id="stat-result-heading">{{ monster.name }}</h3></div><span class="tag">{{ families[monster.type] || 'Unknown' }}</span></div>
+      </div>
+      <div class="result-bottom">
+        <div class="surface-header"><div><h3>Maximum stats</h3><p>{{ result ? 'Based on your selections' : 'Base values before breeding bonuses' }}</p></div><span class="stat-state">{{ result ? 'CALCULATED' : 'BASE' }}</span></div>
+        <dl class="stat-grid">
+          @for (stat of statNames; track stat) {
+            <div class="stat-tile"><dt>{{ stat }}</dt><dd>{{ monster.maxStat[stat] }}</dd></div>
+          }
+        </dl>
+        <p class="result-note"><span aria-hidden="true">&#10022;</span> Results update when you calculate your stats.</p>
+      </div>
+    </section>
+  }
+</div>
