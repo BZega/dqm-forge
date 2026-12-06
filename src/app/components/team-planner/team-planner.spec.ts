@@ -1,5 +1,7 @@
+import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { planBreedingGuide } from './team-planner';
+import { TeamPlannerComponent } from './team-planner.component';
 
 describe('team breeding guide', () => {
   it('counts duplicate ingredients when a recipe uses the same monster twice', () => {
@@ -40,6 +42,17 @@ describe('team breeding guide', () => {
       { baseMonster: 'Slime', mateMonster: 'Slime', offspringMonster: 'KingSlime' },
       { baseMonster: 'KingSlime', mateMonster: 'MetalDrak', offspringMonster: 'MetalKing' },
     ]);
+  });
+
+  it('displays each breeding result in its own numbered section', () => {
+    const fixture = TestBed.createComponent(TeamPlannerComponent);
+    fixture.componentInstance.result = planBreedingGuide(['Slime', 'Slime', 'MetalDrak'], ['MetalKing'], true);
+    fixture.detectChanges();
+    const sections = Array.from(fixture.nativeElement.querySelectorAll('.plan-step')) as HTMLElement[];
+    expect(sections.map(section => section.querySelector('h5')!.textContent!.trim())).toEqual(['1 KingSlime', '2 MetalKing']);
+    expect(sections[0].querySelector('.recipe-row')!.textContent).toContain('Slime + Slime = KingSlime');
+    expect(sections[1].querySelector('.recipe-row')!.textContent).toContain('KingSlime + MetalDrak = MetalKing');
+    expect(sections[0].textContent).toContain('1 time(s)');
   });
 
   it('resolves family ingredients and provides suggestions when unavailable', () => {

@@ -68,38 +68,57 @@
         @if (plan.fromInventory.length && plan.status !== 'owned') {
           <p class="used-monsters"><strong>{{ plan.status === 'ready' ? 'Using' : 'Would use' }}:</strong> {{ plan.fromInventory.join(', ') }}</p>
         }
+        @if (groupedPlans()?.[targetIndex]; as grouped) {
         @if (plan.steps.length) {
           <p class="plan-summary">
-            <span><strong>{{ plan.steps.length }}</strong> steps</span>
+            <span><strong>{{ grouped.sections.length }}</strong> steps</span>
             <span><strong>{{ plan.steps.length - synthesisCount(plan) }}</strong> scouts</span>
             <span><strong>{{ synthesisCount(plan) }}</strong> syntheses</span>
           </p>
           @if (scoutList(plan); as scouts) {
             @if (scouts.length) { <p class="used-monsters"><strong>To scout:</strong> {{ scouts.join(', ') }}</p> }
           }
-          <ol class="recipe-list">
-            @for (step of visibleSteps(plan, targetIndex); track $index; let i = $index) {
-              <li class="recipe-row">
-                <span class="recipe-number">{{ i + 1 }}</span>
-                @if (step.kind === 'scout') {
-                  <span class="step-kind step-kind--scout">Scout</span>
-                  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.result }" />
-                } @else {
-                  <span class="step-kind">Synthesize</span>
-                  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.parents[0] }" />
-                  <span class="arrow">+</span>
-                  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.parents[1] }" />
-                  <span class="arrow">&rarr;</span>
-                  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.result }" />
-                }
-                @for (note of step.notes; track $index) { <small class="step-note">{{ note }}</small> }
+          <ol class="plan-steps">
+            @for (section of visibleSections(grouped.sections, targetIndex); track $index; let i = $index) {
+              <li class="plan-step">
+                <h5 class="plan-step-heading"><span class="recipe-number">{{ i + 1 }}</span>
+                  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: section.result }" /></h5>
+                <ul class="recipe-list">
+                  @for (scout of section.scouts; track $index) {
+                    <li class="recipe-row"><span class="step-kind step-kind--scout">Scout</span>
+                      <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: scout.result }" /></li>
+                  }
+                  @if (section.synthesis; as step) {
+                    <li class="recipe-row">
+                      <span class="step-kind">Synthesize</span>
+                      <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.parents[0] }" />
+                      <span class="arrow">+</span>
+                      <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.parents[1] }" />
+                      <span class="arrow">=</span>
+                      <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.result }" />
+                      @for (note of step.notes; track $index) { <small class="step-note">{{ note }}</small> }
+                    </li>
+                  }
+                </ul>
               </li>
             }
           </ol>
-          @if (plan.steps.length > stepPreview) {
-            <button class="text-button show-steps" type="button" (click)="toggleSteps(targetIndex)" [attr.aria-expanded]="expanded().has(targetIndex)">
-              {{ expanded().has(targetIndex) ? 'Show fewer steps' : 'Show all ' + plan.steps.length + ' steps' }}</button>
+          @if (grouped.remainingScouts.length) {
+            <div class="plan-step">
+              <h5 class="plan-step-heading">Scouting for the incomplete plan</h5>
+              <ul class="recipe-list">
+                @for (scout of grouped.remainingScouts; track $index) {
+                  <li class="recipe-row"><span class="step-kind step-kind--scout">Scout</span>
+                    <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: scout.result }" /></li>
+                }
+              </ul>
+            </div>
           }
+          @if (grouped.sections.length > stepPreview) {
+            <button class="text-button show-steps" type="button" (click)="toggleSteps(targetIndex)" [attr.aria-expanded]="expanded().has(targetIndex)">
+              {{ expanded().has(targetIndex) ? 'Show fewer steps' : 'Show all ' + grouped.sections.length + ' steps' }}</button>
+          }
+        }
         }
         @if (plan.missing.length) {
           <div class="missing"><h5>Missing ingredients</h5>

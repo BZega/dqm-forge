@@ -67,20 +67,23 @@
         }
         @if (plan.monstersUsed.length) { <p class="used-monsters"><strong>Using:</strong> {{ plan.monstersUsed.join(', ') }}</p> }
         @if (plan.steps.length) {
-          <ol class="recipe-list">
+          <ol class="plan-steps">
             @for (step of plan.steps; track $index; let i = $index) {
-              <li class="recipe-row">
-                <span class="recipe-number">{{ i + 1 }}</span>
-                @if (isMonster(step.baseMonster)) {
-                  <button class="monster-link" type="button" (click)="lookup.emit(step.baseMonster)">{{ step.baseMonster }}</button>
-                } @else { <span>{{ step.baseMonster }}</span> }
-                <span class="arrow">+</span>
-                @if (isMonster(step.mateMonster)) {
-                  <button class="monster-link" type="button" (click)="lookup.emit(step.mateMonster)">{{ step.mateMonster }}</button>
-                } @else { <span>{{ step.mateMonster }}</span> }
-                <span class="arrow">&rarr;</span>
-                <button class="monster-link" type="button" (click)="lookup.emit(step.offspringMonster)">{{ step.offspringMonster }}</button>
-                <span class="run-count">{{ plan.stepRuns[i] }} time(s)</span>
+              <li class="plan-step">
+                <h5 class="plan-step-heading"><span class="recipe-number">{{ i + 1 }}</span>
+                  <button class="monster-link" type="button" (click)="lookup.emit(step.offspringMonster)">{{ step.offspringMonster }}</button></h5>
+                <div class="recipe-row">
+                  @if (isMonster(step.baseMonster)) {
+                    <button class="monster-link" type="button" (click)="lookup.emit(step.baseMonster)">{{ step.baseMonster }}</button>
+                  } @else { <span>{{ step.baseMonster }}</span> }
+                  <span class="arrow">+</span>
+                  @if (isMonster(step.mateMonster)) {
+                    <button class="monster-link" type="button" (click)="lookup.emit(step.mateMonster)">{{ step.mateMonster }}</button>
+                  } @else { <span>{{ step.mateMonster }}</span> }
+                  <span class="arrow">=</span>
+                  <button class="monster-link" type="button" (click)="lookup.emit(step.offspringMonster)">{{ step.offspringMonster }}</button>
+                  <span class="run-count">{{ plan.stepRuns[i] }} time(s)</span>
+                </div>
               </li>
             }
           </ol>

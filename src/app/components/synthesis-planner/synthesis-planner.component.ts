@@ -3,8 +3,38 @@ import { Component, OnInit, computed, inject, input, output, signal } from '@ang
 import { FormsModule } from '@angular/forms';
 import { ModernMonster } from '../../data/dark-prince';
 import { MonsterPickerComponent } from '../monster-picker/monster-picker.component';
-import { planSynthesis, TargetPlan } from './synthesis-planner';
+import { PlanIngredient, PlanStep, planSynthesis, TargetPlan } from './synthesis-planner';
 import { loadPaddock, savePaddock } from '../../shared/paddock-storage';
+
+interface PlanSection {
+  result: PlanIngredient;
+  scouts: PlanStep[];
+  synthesis?: PlanStep;
+}
+
+export function groupPlanSteps(plan: TargetPlan): { sections: PlanSection[]; remainingScouts: PlanStep[] } {
+  const sections: PlanSection[] = [];
+  const pending: { step: PlanStep; index: number }[] = [];
+  plan.steps.forEach((step, index) => {
+    if (step.kind === 'scout') {
+      pending.push({ step, index });
+      return;
+    }
+    const scouts: typeof pending = [];
+    for (const parent of step.parents) {
+      if (parent.monsterId === null) continue;
+      const match = pending.findIndex(item => item.step.result.monsterId === parent.monsterId);
+      if (match !== -1) scouts.push(...pending.splice(match, 1));
+    }
+    scouts.sort((a, b) => a.index - b.index);
+    sections.push({ result: step.result, scouts: scouts.map(item => item.step), synthesis: step });
+  });
+  if (plan.steps.length === 1 && pending[0]?.step.result.monsterId === plan.target.id) {
+    sections.push({ result: pending[0].step.result, scouts: [pending[0].step] });
+    pending.length = 0;
+  }
+  return { sections, remainingScouts: pending.map(item => item.step) };
+}
 
 @Component({
   selector: 'app-synthesis-planner',
@@ -24,6 +54,7 @@ export class SynthesisPlannerComponent implements OnInit {
   readonly targets = signal<number[]>([]);
   readonly allowScouting = signal(true);
   readonly result = signal<TargetPlan[] | undefined>(undefined);
+  readonly groupedPlans = computed(() => this.result()?.map(groupPlanSteps));
   readonly error = signal('');
   readonly paddockError = signal('');
   readonly monstersById = computed(() => new Map(this.monsters().map(monster => [monster.id, monster])));
@@ -45,8 +76,8 @@ export class SynthesisPlannerComponent implements OnInit {
     return plan.steps.filter(step => step.kind === 'synthesize').length;
   }
 
-  visibleSteps(plan: TargetPlan, index: number) {
-    return this.expanded().has(index) ? plan.steps : plan.steps.slice(0, this.stepPreview);
+  visibleSections(sections: PlanSection[], index: number): PlanSection[] {
+    return this.expanded().has(index) ? sections : sections.slice(0, this.stepPreview);
   }
 
   toggleSteps(index: number): void {

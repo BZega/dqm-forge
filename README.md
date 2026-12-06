@@ -96,8 +96,9 @@ parent" rule but always valid. Grandparent recipes add a synthesis of the two
 grandparents whose offspring (any species) becomes a parent. Pairs that also
 match a more specific recipe for another monster are avoided when possible and
 otherwise flagged. Completed and already-owned targets reserve their monsters
-for later targets; incomplete plans reserve nothing. Long plans show a
-scouting list and the first 30 steps. High-rank targets from an empty roster
+for later targets; incomplete plans reserve nothing. Each numbered step groups
+a resulting monster with the scouts for its ingredients and its synthesis.
+Long plans show a scouting list and the first 30 grouped steps. High-rank targets from an empty roster
 can need hundreds of steps because the highest scoutable DQM4 rank is B.
 
 The DWM2 team planner selects recipes using the original backend's scoring
@@ -106,6 +107,7 @@ Enter duplicate available monsters separately. Targets are processed in
 order: a successful target is reserved, and an unsuccessful plan does not
 consume inventory needed by later targets. The planner also flags selected
 family substitutions that are overridden by a more specific recipe.
+Each numbered breeding step is headed by its resulting monster.
 
 Both team planners save their paddock automatically in this browser's local
 storage, separately for each game. Add duplicates separately and remove

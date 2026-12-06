@@ -1,6 +1,8 @@
+import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { AcquisitionType, BreedingIngredient, BreedingPair, BreedingParent, ModernMonster } from '../../data/dark-prince';
 import { planSynthesis } from './synthesis-planner';
+import { groupPlanSteps, SynthesisPlannerComponent } from './synthesis-planner.component';
 
 let recipeId = 1;
 const ingredient = (monsterId: number | null, familyId: number | null = null, rank: string | null = null): BreedingIngredient =>
@@ -32,6 +34,75 @@ describe('planSynthesis', () => {
     expect(plan.fromInventory).toEqual(['M1', 'M2', 'M3']);
     expect(plan.resources.find(row => row.monsterId === 4)).toMatchObject({ produced: 1, consumed: 1, remaining: 0 });
     expect(plan.resources.find(row => row.monsterId === 5)).toMatchObject({ produced: 1, consumed: 0, remaining: 1 });
+  });
+
+  describe('synthesis plan sections', () => {
+    it('groups scouts with the synthesis that consumes them, including repeated monsters', () => {
+      const records = [
+        monster(1, 1, 'G', [], ['scout']), monster(2, 2, 'G', [], ['scout']),
+        monster(3, 3, 'F', [recipe(named(2), named(2))]),
+        monster(4, 4, 'E', [recipe(named(1), named(3))]),
+      ];
+      const plan = planSynthesis(records, [], [4], on)[0];
+      expect(describeSteps(plan)).toEqual(['scout M1', 'scout M2', 'scout M2', 'M2 + M2 -> M3', 'M1 + M3 -> M4']);
+      const grouped = groupPlanSteps(plan);
+      expect(grouped.sections.map(section => [section.result.label, section.scouts.map(scout => scout.result.label)]))
+        .toEqual([['M3', ['M2', 'M2']], ['M4', ['M1']]]);
+      expect(grouped.remainingScouts).toEqual([]);
+
+      const fixture = TestBed.createComponent(SynthesisPlannerComponent);
+      fixture.componentRef.setInput('monsters', records);
+      fixture.componentInstance.result.set([plan]);
+      fixture.detectChanges();
+      const sections = Array.from(fixture.nativeElement.querySelectorAll('.plan-step')) as HTMLElement[];
+      expect(sections.map(section => section.querySelector('h5')!.textContent!.trim())).toEqual(['1 M3', '2 M4']);
+      expect(sections[0].querySelectorAll('.step-kind--scout').length).toBe(2);
+      expect(sections[1].querySelectorAll('.step-kind--scout').length).toBe(1);
+      expect(sections[1].textContent).toContain('M1');
+      expect(sections[1].textContent).toContain('M3');
+      expect(sections[1].textContent).toContain('=');
+      const clicked: number[] = [];
+      fixture.componentInstance.lookup.subscribe(id => clicked.push(id));
+      sections[0].querySelector<HTMLButtonElement>('h5 button')!.click();
+      expect(clicked).toEqual([3]);
+    });
+
+    it('retains scout-only targets and scouts left by an incomplete plan', () => {
+      const records = [
+        monster(1, 1, 'G', [], ['scout']), monster(2, 2, 'G'),
+        monster(3, 3, 'F', [recipe(named(1), named(2))]),
+      ];
+      const scoutOnly = groupPlanSteps(planSynthesis(records, [], [1], on)[0]);
+      expect(scoutOnly.sections.map(section => section.result.label)).toEqual(['M1']);
+      expect(scoutOnly.sections[0].scouts.map(scout => scout.result.label)).toEqual(['M1']);
+      const blocked = planSynthesis(records, [], [3], on)[0];
+      const grouped = groupPlanSteps(blocked);
+      expect(grouped.sections).toEqual([]);
+      expect(grouped.remainingScouts.map(scout => scout.result.label)).toEqual(['M1']);
+
+      const fixture = TestBed.createComponent(SynthesisPlannerComponent);
+      fixture.componentRef.setInput('monsters', records);
+      fixture.componentInstance.result.set([blocked]);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.textContent).toContain('Scouting for the incomplete plan');
+      expect(fixture.nativeElement.querySelector('.plan-step .step-kind--scout').parentElement.textContent).toContain('M1');
+    });
+
+    it('previews complete grouped sections and expands the rest', () => {
+      const records = [monster(1, 1, 'G', [], ['scout']), monster(2, 2, 'G'), monster(3, 3, 'F', [recipe(named(1), named(2))])];
+      const original = planSynthesis(records, [2], [3], on)[0];
+      const plan = { ...original, steps: Array.from({ length: 31 }, () => original.steps).flat() };
+      const fixture = TestBed.createComponent(SynthesisPlannerComponent);
+      fixture.componentRef.setInput('monsters', records);
+      fixture.componentInstance.result.set([plan]);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelectorAll('ol.plan-steps > li').length).toBe(30);
+      expect(fixture.nativeElement.querySelector('.show-steps').textContent).toContain('Show all 31 steps');
+      (fixture.nativeElement.querySelector('.show-steps') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelectorAll('ol.plan-steps > li').length).toBe(31);
+      expect(fixture.nativeElement.querySelector('.show-steps').getAttribute('aria-expanded')).toBe('true');
+    });
   });
 
   it('scouts missing ingredients only when scouting is allowed', () => {
