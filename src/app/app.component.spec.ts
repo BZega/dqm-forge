@@ -12,6 +12,8 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     await new Promise(resolve => setTimeout(resolve, 0));
     window.history.replaceState(null, '', window.location.pathname);
+    window.localStorage?.removeItem('dqm-forge:dwm2:paddock');
+    window.localStorage?.removeItem('dqm-forge:dqm4:paddock');
   });
 
   it('displays details from the bundled data', async () => {

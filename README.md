@@ -107,6 +107,11 @@ order: a successful target is reserved, and an unsuccessful plan does not
 consume inventory needed by later targets. The planner also flags selected
 family substitutions that are overridden by a more specific recipe.
 
+Both team planners save their paddock automatically in this browser's local
+storage, separately for each game. Add duplicates separately and remove
+monsters as your inventory changes. Targets and generated plans are not saved.
+Clearing browser site data removes the saved paddocks.
+
 The [DWM2 monster dataset](src/app/data/dwm2-monsters.json) was exported from
 the backend seed store. The [Dark Prince max-stat dataset](src/app/data/monsters.json)
 contains all 526 monsters, combining the original seed with stats, families,

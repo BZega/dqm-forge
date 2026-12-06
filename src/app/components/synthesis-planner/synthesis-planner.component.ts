@@ -1,9 +1,10 @@
-import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, input, output, signal } from '@angular/core';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
+import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ModernMonster } from '../../data/dark-prince';
 import { MonsterPickerComponent } from '../monster-picker/monster-picker.component';
 import { planSynthesis, TargetPlan } from './synthesis-planner';
+import { loadPaddock, savePaddock } from '../../shared/paddock-storage';
 
 @Component({
   selector: 'app-synthesis-planner',
@@ -11,7 +12,8 @@ import { planSynthesis, TargetPlan } from './synthesis-planner';
   templateUrl: './synthesis-planner.component.html',
   styleUrls: ['../team-planner/team-planner.component.scss', './synthesis-planner.component.scss'],
 })
-export class SynthesisPlannerComponent {
+export class SynthesisPlannerComponent implements OnInit {
+  private readonly document = inject(DOCUMENT);
   readonly monsters = input.required<ModernMonster[]>();
   readonly game = input<'dqm3' | 'dqm4'>('dqm4');
   readonly lookup = output<number>();
@@ -23,9 +25,17 @@ export class SynthesisPlannerComponent {
   readonly allowScouting = signal(true);
   readonly result = signal<TargetPlan[] | undefined>(undefined);
   readonly error = signal('');
+  readonly paddockError = signal('');
   readonly monstersById = computed(() => new Map(this.monsters().map(monster => [monster.id, monster])));
   readonly expanded = signal<ReadonlySet<number>>(new Set());
   readonly stepPreview = 30;
+
+  ngOnInit(): void {
+    const saved = loadPaddock(this.document, this.paddockKey(),
+      (value): value is number => typeof value === 'number' && this.monstersById().has(value));
+    this.available.set(saved.monsters);
+    this.paddockError.set(saved.error);
+  }
 
   scoutList(plan: TargetPlan): string[] {
     return plan.resources.filter(row => row.scouted).map(row => row.scouted > 1 ? `${row.name} ×${row.scouted}` : row.name);
@@ -57,6 +67,7 @@ export class SynthesisPlannerComponent {
     this.available.update(values => [...values, id]);
     this.pendingAvailable.set(null);
     this.result.set(undefined);
+    this.saveAvailable();
   }
 
   addTarget(): void {
@@ -70,6 +81,7 @@ export class SynthesisPlannerComponent {
   removeAvailable(index: number): void {
     this.available.update(values => values.filter((_, i) => i !== index));
     this.result.set(undefined);
+    this.saveAvailable();
   }
 
   removeTarget(index: number): void {
@@ -91,5 +103,13 @@ export class SynthesisPlannerComponent {
     this.error.set('');
     this.expanded.set(new Set());
     this.result.set(planSynthesis(this.monsters(), this.available(), this.targets(), { allowScouting: this.allowScouting() }));
+  }
+
+  private paddockKey(): string {
+    return `dqm-forge:${this.game()}:paddock`;
+  }
+
+  private saveAvailable(): void {
+    this.paddockError.set(savePaddock(this.document, this.paddockKey(), this.available()));
   }
 }

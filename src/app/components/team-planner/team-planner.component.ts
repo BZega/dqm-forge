@@ -1,8 +1,10 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, EventEmitter, OnInit, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { dwm2Monsters, getMonster, monsterTypes } from '../../dwm2';
 import { BreedingGuide, planBreedingGuide } from './team-planner';
 import { SearchableSelectComponent } from '../searchable-select/searchable-select.component';
+import { loadPaddock, savePaddock } from '../../shared/paddock-storage';
 
 @Component({
   selector: 'app-team-planner',
@@ -10,7 +12,9 @@ import { SearchableSelectComponent } from '../searchable-select/searchable-selec
   templateUrl: './team-planner.component.html',
   styleUrl: './team-planner.component.scss',
 })
-export class TeamPlannerComponent {
+export class TeamPlannerComponent implements OnInit {
+  private readonly document = inject(DOCUMENT);
+  private readonly paddockKey = 'dqm-forge:dwm2:paddock';
   @Output() readonly lookup = new EventEmitter<string>();
   readonly names = dwm2Monsters.map(monster => monster.name).sort((a, b) => a.localeCompare(b));
   readonly monsterOptions = [{ value: '', label: '' }, ...this.names.map(name => ({ value: name, label: name }))];
@@ -21,6 +25,14 @@ export class TeamPlannerComponent {
   direct = false;
   result: BreedingGuide | undefined;
   error = '';
+  paddockError = '';
+
+  ngOnInit(): void {
+    const saved = loadPaddock(this.document, this.paddockKey,
+      (value): value is string => typeof value === 'string' && this.isMonster(value));
+    this.availableMonsters = saved.monsters;
+    this.paddockError = saved.error;
+  }
 
   isMonster(name: string): boolean {
     return !monsterTypes.includes(name) && !!getMonster(name);
@@ -31,6 +43,7 @@ export class TeamPlannerComponent {
     this.availableMonsters.push(this.available);
     this.available = '';
     this.result = undefined;
+    this.saveAvailable();
   }
 
   addTarget(): void {
@@ -43,6 +56,7 @@ export class TeamPlannerComponent {
   removeAvailable(index: number): void {
     this.availableMonsters.splice(index, 1);
     this.result = undefined;
+    this.saveAvailable();
   }
 
   removeTarget(index: number): void {
@@ -58,5 +72,9 @@ export class TeamPlannerComponent {
     }
     this.error = '';
     this.result = planBreedingGuide(this.availableMonsters, this.targetMonsters, this.direct);
+  }
+
+  private saveAvailable(): void {
+    this.paddockError = savePaddock(this.document, this.paddockKey, this.availableMonsters);
   }
 }

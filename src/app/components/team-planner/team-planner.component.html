@@ -5,7 +5,7 @@
   </div>
   <div class="team-grid">
     <div class="selection-card">
-      <div class="selection-heading"><span class="selection-icon">01</span><div><h4>Your monsters</h4><p>Add duplicates separately.</p></div><span class="selection-count">{{ availableMonsters.length }}</span></div>
+      <div class="selection-heading"><span class="selection-icon">01</span><div><h4>Your paddock</h4><p>Add duplicates separately. Saved on this device.</p></div><span class="selection-count">{{ availableMonsters.length }}</span></div>
       <div class="field"><label for="team-available">AVAILABLE MONSTER</label>
         <div class="add-row">
           <app-searchable-select inputId="team-available" [options]="monsterOptions" [emptyValue]="''" [(value)]="available" />
@@ -19,6 +19,7 @@
           }
         </ul>
       } @else { <p class="selection-hint">Your available monsters will appear here.</p> }
+      @if (paddockError) { <p class="alert" role="alert">{{ paddockError }}</p> }
     </div>
 
     <div class="selection-card">
