@@ -49,9 +49,10 @@ describe('team breeding guide', () => {
     fixture.componentInstance.result = planBreedingGuide(['Slime', 'Slime', 'MetalDrak'], ['MetalKing'], true);
     fixture.detectChanges();
     const sections = Array.from(fixture.nativeElement.querySelectorAll('.plan-step')) as HTMLElement[];
-    expect(sections.map(section => section.querySelector('h5')!.textContent!.trim())).toEqual(['1 KingSlime', '2 MetalKing']);
-    expect(sections[0].querySelector('.recipe-row')!.textContent).toContain('Slime + Slime = KingSlime');
-    expect(sections[1].querySelector('.recipe-row')!.textContent).toContain('KingSlime + MetalDrak = MetalKing');
+    expect(sections.map(section => section.querySelector('h5 button')!.textContent!.trim())).toEqual(['KingSlime', 'MetalKing']);
+    expect(sections.map(section => section.querySelector('.recipe-number')!.textContent!.trim())).toEqual(['1', '2']);
+    expect(sections[0].querySelector('.recipe-row')!.textContent!.replace(/\s+/g, '')).toContain('Slime+Slime=KingSlime');
+    expect(sections[1].querySelector('.recipe-row')!.textContent!.replace(/\s+/g, '')).toContain('KingSlime+MetalDrak=MetalKing');
     expect(sections[0].textContent).toContain('1 time(s)');
   });
 

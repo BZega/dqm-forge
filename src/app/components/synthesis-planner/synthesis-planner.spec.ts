@@ -55,7 +55,8 @@ describe('planSynthesis', () => {
       fixture.componentInstance.result.set([plan]);
       fixture.detectChanges();
       const sections = Array.from(fixture.nativeElement.querySelectorAll('.plan-step')) as HTMLElement[];
-      expect(sections.map(section => section.querySelector('h5')!.textContent!.trim())).toEqual(['1 M3', '2 M4']);
+      expect(sections.map(section => section.querySelector('h5 button')!.textContent!.trim())).toEqual(['M3', 'M4']);
+      expect(sections.map(section => section.querySelector('.recipe-number')!.textContent!.trim())).toEqual(['1', '2']);
       expect(sections[0].querySelectorAll('.step-kind--scout').length).toBe(2);
       expect(sections[1].querySelectorAll('.step-kind--scout').length).toBe(1);
       expect(sections[1].textContent).toContain('M1');
