@@ -8,6 +8,8 @@
 .plan-summary span { padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: .74rem; }
 .plan-summary strong { color: var(--heading); }
 .show-steps { margin-top: 10px; }
+.scout-list-button { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 24; box-shadow: var(--shadow); }
+.guide-section:has(.scout-list-button) { padding-bottom: 64px; }
 .table-scroll { max-height: 360px; overflow: auto; }
 .plan-step-heading { flex-wrap: wrap; }
 .switch-synthesis { flex-shrink: 0; margin-left: auto; }

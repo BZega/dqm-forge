@@ -68,6 +68,12 @@
 
 @if (result(); as plans) {
   <section class="guide-section" [attr.aria-labelledby]="game() + '-plan-results-heading'">
+    @if (scoutEntries().length) {
+      <button #scoutListButton class="button button--primary scout-list-button" type="button" aria-haspopup="dialog"
+        [attr.aria-controls]="game() + '-scout-dialog'" (click)="openScoutList(scoutListButton)">
+        Scout list ({{ scoutEntries().length }})
+      </button>
+    }
     <div class="guide-heading"><div><p class="overline">YOUR SYNTHESIS GUIDE</p><h3 [id]="game() + '-plan-results-heading'" tabindex="-1">The plan, step by step</h3></div>
       <span class="tag">{{ allowScouting() ? 'SCOUTING ON' : 'SCOUTING OFF' }}</span></div>
     @for (plan of plans; track $index; let targetIndex = $index) {
@@ -183,6 +189,41 @@
     <p class="guide-note">Plans follow recorded recipes and pick ingredients with a scoring heuristic. Four-grandparent recipes list all four required monsters together; pair them in any order and synthesize their offspring. Check plus values, ranks, and in-game results; an incomplete plan does not prove the target is unobtainable.</p>
   </section>
 }
+
+<dialog #scoutingDialog class="completion-modal" [id]="game() + '-scout-dialog'" aria-modal="true"
+  [attr.aria-labelledby]="game() + '-scout-heading'" [attr.aria-describedby]="game() + '-scout-note'"
+  (keydown.escape)="cancelScouting(); $event.preventDefault(); $event.stopPropagation()"
+  (cancel)="cancelScouting(); $event.preventDefault()" (close)="resetScouting()">
+  @if (scouting(); as pending) {
+    <h3 [id]="game() + '-scout-heading'">Remaining scouts</h3>
+    <div class="completion-content">
+      <p [id]="game() + '-scout-note'">Check the copies you have scouted. Submitting adds only those copies to your paddock and updates the guide. Each duplicate requirement is listed separately.</p>
+      <fieldset class="completion-copies">
+        <legend>Selected {{ selectedScouts().size }}/{{ pending.entries.length }}</legend>
+        <label>
+          <input type="checkbox" [ngModel]="selectedScouts().size === pending.entries.length"
+            [indeterminate]="selectedScouts().size > 0 && selectedScouts().size < pending.entries.length"
+            (ngModelChange)="selectAllScouts($event)">
+          <span>Select all</span>
+        </label>
+        @for (entry of pending.entries; track $index; let index = $index) {
+          <label>
+            <input type="checkbox" [id]="game() + '-scout-copy-' + index"
+              [checked]="selectedScouts().has(index)" (change)="toggleScout(index)">
+            <span>{{ name(entry.monsterId) }} <small>Rank {{ monstersById().get(entry.monsterId)?.rank }} &middot; for {{ entry.target }}</small></span>
+          </label>
+        }
+      </fieldset>
+      @if (scoutingError() || (selectedScouts().size && scoutingValidation())) {
+        <p class="alert" role="alert">{{ scoutingError() || scoutingValidation() }}</p>
+      }
+    </div>
+    <div class="completion-actions">
+      <button class="button button--secondary" type="button" (click)="cancelScouting()">Cancel</button>
+      <button class="button button--primary" type="button" [disabled]="!!scoutingValidation()" (click)="submitScouts()">Submit scouts</button>
+    </div>
+  }
+</dialog>
 
 <dialog #completionDialog class="completion-modal" [id]="game() + '-complete-dialog'" aria-modal="true"
   [attr.aria-labelledby]="game() + '-complete-heading'" [attr.aria-describedby]="game() + '-complete-note'"

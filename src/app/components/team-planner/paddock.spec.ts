@@ -29,7 +29,7 @@ describe('saved paddocks', () => {
     planner.calculate();
     fixture.detectChanges();
     const root = fixture.nativeElement as HTMLElement;
-    const dialog = root.querySelector('dialog')!;
+    const dialog = root.querySelector<HTMLDialogElement>('dialog[id$="-complete-dialog"]')!;
     dialog.showModal = vi.fn(() => { dialog.open = true; });
     dialog.close = vi.fn(() => { dialog.open = false; });
     const open = () => {
@@ -37,6 +37,24 @@ describe('saved paddocks', () => {
       fixture.detectChanges();
     };
     return { fixture, planner, root, dialog, open };
+  };
+
+  const createScoutPlanner = (game: 'dqm3' | 'dqm4') => {
+    const records: ModernMonster[] = monsters.slice(0, 3).map(monster => ({ ...monster, breedingPairs: [], acquisition: [] }));
+    records[0].acquisition = ['scout'];
+    records[2].breedingPairs = [synthesisRecipe(namedParent(records[0].id), namedParent(records[0].id))];
+    const setup = createCompletionPlanner(game, records, [records[1].id], records[2].id);
+    setup.planner.allowScouting.set(true);
+    setup.planner.calculate();
+    setup.fixture.detectChanges();
+    const dialog = setup.root.querySelector<HTMLDialogElement>('dialog[id$="-scout-dialog"]')!;
+    dialog.showModal = vi.fn(() => { dialog.open = true; });
+    dialog.close = vi.fn(() => { dialog.open = false; });
+    const openScouts = () => {
+      setup.root.querySelector<HTMLButtonElement>('.scout-list-button')!.click();
+      setup.fixture.detectChanges();
+    };
+    return { ...setup, records, scoutDialog: dialog, openScouts };
   };
 
   beforeEach(() => {
@@ -55,6 +73,93 @@ describe('saved paddocks', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  it.each(['dqm3', 'dqm4'] as const)('submits only checked scout copies and refreshes remaining duplicate requirements for %s', game => {
+    const { fixture, planner, root, records, scoutDialog, openScouts } = createScoutPlanner(game);
+    const calculate = vi.spyOn(planner, 'calculate');
+    const save = vi.spyOn(window.localStorage, 'setItem');
+    openScouts();
+    expect(scoutDialog.querySelectorAll('input[id*="-scout-copy-"]')).toHaveLength(2);
+    const submit = scoutDialog.querySelector<HTMLButtonElement>('.button--primary')!;
+    expect(submit.disabled).toBe(true);
+    scoutDialog.querySelector<HTMLInputElement>(`#${game}-scout-copy-0`)!.click();
+    fixture.detectChanges();
+    submit.click();
+    fixture.detectChanges();
+    expect(planner.available()).toEqual([records[1].id, records[0].id]);
+    expect(planner.scoutEntries()).toHaveLength(1);
+    expect(calculate).toHaveBeenCalledTimes(1);
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(window.localStorage.getItem(`dqm-forge:${game}:paddock`)!)).toEqual(planner.available());
+    expect(scoutDialog.open).toBe(false);
+    openScouts();
+    scoutDialog.querySelector<HTMLInputElement>('input')!.click();
+    fixture.detectChanges();
+    scoutDialog.querySelector<HTMLButtonElement>('.button--primary')!.click();
+    fixture.detectChanges();
+    expect(planner.available()).toEqual([records[1].id, records[0].id, records[0].id]);
+    expect(root.querySelector('.scout-list-button')).toBeNull();
+    expect(root.querySelector<HTMLButtonElement>('.synthesize-step')!.disabled).toBe(false);
+    expect(document.activeElement).toBe(root.querySelector('.guide-heading h3'));
+  });
+
+  it('supports select all, clearing the selection, and cancelling without adding scouts', () => {
+    const { fixture, planner, root, scoutDialog, openScouts } = createScoutPlanner('dqm4');
+    const inventory = [...planner.available()];
+    const original = planner.result();
+    openScouts();
+    const all = scoutDialog.querySelector<HTMLInputElement>('input')!;
+    all.click();
+    fixture.detectChanges();
+    expect(planner.selectedScouts().size).toBe(2);
+    all.click();
+    fixture.detectChanges();
+    expect(planner.selectedScouts().size).toBe(0);
+    scoutDialog.querySelector<HTMLInputElement>('#dqm4-scout-copy-0')!.click();
+    fixture.detectChanges();
+    expect(all.indeterminate).toBe(true);
+    expect(scoutDialog.querySelector('.completion-actions')!.parentElement).toBe(scoutDialog);
+    scoutDialog.querySelector<HTMLButtonElement>('.button--secondary')!.click();
+    fixture.detectChanges();
+    expect(planner.available()).toEqual(inventory);
+    expect(planner.result()).toBe(original);
+    expect(planner.selectedScouts().size).toBe(0);
+    expect(document.activeElement).toBe(root.querySelector('.scout-list-button'));
+  });
+
+  it.each(['inventory', 'plan'])('rejects a scout checklist when its %s changed', change => {
+    const { fixture, planner, records, scoutDialog, openScouts } = createScoutPlanner('dqm4');
+    openScouts();
+    planner.selectAllScouts(true);
+    if (change === 'inventory') planner.available.update(values => [...values, records[1].id]);
+    else planner.calculate();
+    const inventory = [...planner.available()];
+    const original = planner.result();
+    planner.submitScouts();
+    fixture.detectChanges();
+    expect(planner.scoutingError()).toContain('paddock or plan changed');
+    expect(planner.available()).toEqual(inventory);
+    expect(planner.result()).toBe(original);
+    expect(scoutDialog.open).toBe(true);
+  });
+
+  it('collects scouts across targets and beyond the collapsed guide preview', () => {
+    const records: ModernMonster[] = monsters.slice(0, 37).map(monster => ({ ...monster, breedingPairs: [], acquisition: [] }));
+    records[0].acquisition = ['scout'];
+    for (let index = 1; index < 36; index++) {
+      records[index].breedingPairs = [synthesisRecipe(namedParent(records[index - 1].id), namedParent(records[0].id))];
+    }
+    records[36].breedingPairs = [synthesisRecipe(namedParent(records[0].id), namedParent(records[0].id))];
+    const { fixture, planner, root } = createCompletionPlanner('dqm4', records, [], records[35].id);
+    planner.targets.set([records[35].id, records[36].id]);
+    planner.allowScouting.set(true);
+    planner.calculate();
+    fixture.detectChanges();
+    expect(planner.result()![0].status).toBe('ready');
+    expect(root.querySelectorAll('.plan-step')).toHaveLength(31);
+    expect(planner.scoutEntries()).toHaveLength(38);
+    expect(new Set(planner.scoutEntries().map(entry => entry.target))).toEqual(new Set([records[35].name, records[36].name]));
   });
 
   it.each(['dwm2', 'dqm3', 'dqm4'] as const)('turns setup into editable side curtains after creating a plan for %s', game => {

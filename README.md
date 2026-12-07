@@ -140,7 +140,12 @@ removing paddock monsters automatically recalculates it, removing scouts and
 breeding/synthesis steps that are no longer needed. Duplicate requirements and
 target reservations still apply; inventory changes may also change the chosen route.
 In DQM3 and DQM4, **Scout** adds one copy directly to the paddock and updates the
-guide. Each synthesis step has a **Synthesize** button, disabled until the
+guide. A floating **Scout list** button opens a checklist of all remaining scouts
+across targets, including steps beyond the guide preview. Check individual copies
+or **Select all**, then **Submit scouts** to add them to the paddock in one batch.
+Duplicate requirements are listed separately. Cancel leaves the paddock unchanged;
+the checklist and guide update after submission.
+Each synthesis step has a **Synthesize** button, disabled until the
 paddock contains a recipe-valid set of ingredients, including duplicate copies.
 Its confirmation
 dialog lets you check individual paddock copies, including alternative monsters

@@ -13,6 +13,11 @@ interface PlanSection {
   synthesis?: PlanStep;
 }
 
+interface ScoutEntry {
+  monsterId: number;
+  target: string;
+}
+
 export function groupPlanSteps(plan: TargetPlan): { sections: PlanSection[]; remainingScouts: PlanStep[] } {
   const sections: PlanSection[] = [];
   const pending: { step: PlanStep; index: number }[] = [];
@@ -48,6 +53,8 @@ export class SynthesisPlannerComponent implements OnInit {
   private readonly changeDetector = inject(ChangeDetectorRef);
   private readonly completionDialog = viewChild<ElementRef<HTMLDialogElement>>('completionDialog');
   private completionOpener: HTMLElement | undefined;
+  private readonly scoutingDialog = viewChild<ElementRef<HTMLDialogElement>>('scoutingDialog');
+  private scoutingOpener: HTMLElement | undefined;
   readonly monsters = input.required<ModernMonster[]>();
   readonly game = input<'dqm3' | 'dqm4'>('dqm4');
   readonly lookup = output<number>();
@@ -66,6 +73,39 @@ export class SynthesisPlannerComponent implements OnInit {
   readonly stepPreview = 30;
   readonly maxTargets = maxSynthesisTargets;
   readonly pairPreferences = signal<readonly SynthesisPreference[]>([]);
+  readonly scoutEntries = computed(() => {
+    const entries: ScoutEntry[] = [];
+    for (const plan of this.result() ?? []) {
+      for (const step of plan.steps) {
+        if (step.kind === 'scout' && step.result.monsterId !== null) {
+          entries.push({ monsterId: step.result.monsterId, target: plan.target.name });
+        }
+      }
+    }
+    return entries.sort((a, b) => this.name(a.monsterId).localeCompare(this.name(b.monsterId)));
+  });
+  readonly scouting = signal<{
+    plans: readonly TargetPlan[];
+    inventory: readonly number[];
+    entries: readonly ScoutEntry[];
+  } | null>(null);
+  readonly selectedScouts = signal<ReadonlySet<number>>(new Set());
+  readonly scoutingError = signal('');
+  readonly scoutingValidation = computed(() => {
+    const pending = this.scouting();
+    if (!pending) return '';
+    if (pending.plans !== this.result() || pending.inventory.length !== this.available().length ||
+      pending.inventory.some((id, index) => id !== this.available()[index])) {
+      return 'The paddock or plan changed. Cancel and reopen the scout list before submitting.';
+    }
+    const selected = [...this.selectedScouts()];
+    if (!selected.length) return 'Select at least one scouted monster.';
+    if (selected.some(index => !Number.isInteger(index) || index < 0 || index >= pending.entries.length ||
+      !this.monstersById().get(pending.entries[index].monsterId)?.acquisition.includes('scout'))) {
+      return 'Select valid monsters from the scout list.';
+    }
+    return '';
+  });
   readonly stepPairs = computed(() => {
     const pairs = new Map<PlanStep, number[][]>();
     this.groupedPlans()?.forEach((plan, index) => {
@@ -236,6 +276,69 @@ export class SynthesisPlannerComponent implements OnInit {
       return;
     }
     this.addAvailable(id);
+  }
+
+  openScoutList(opener: HTMLButtonElement): void {
+    const plans = this.result();
+    const entries = this.scoutEntries();
+    if (!plans || !entries.length) {
+      this.error.set('There are no remaining scouts in this plan.');
+      return;
+    }
+    this.scoutingOpener = opener;
+    this.scouting.set({ plans, inventory: [...this.available()], entries });
+    this.selectedScouts.set(new Set());
+    this.scoutingError.set('');
+    this.changeDetector.detectChanges();
+    this.scoutingDialog()!.nativeElement.showModal();
+  }
+
+  toggleScout(index: number): void {
+    this.selectedScouts.update(values => {
+      const next = new Set(values);
+      if (!next.delete(index)) next.add(index);
+      return next;
+    });
+    this.scoutingError.set('');
+  }
+
+  selectAllScouts(selected: boolean): void {
+    this.selectedScouts.set(new Set(selected ? this.scouting()?.entries.map((_, index) => index) : []));
+    this.scoutingError.set('');
+  }
+
+  submitScouts(): void {
+    const pending = this.scouting();
+    if (!pending) return;
+    const error = this.scoutingValidation();
+    if (error) {
+      this.scoutingError.set(error);
+      return;
+    }
+    const ids = [...this.selectedScouts()].map(index => pending.entries[index].monsterId);
+    this.available.set([...pending.inventory, ...ids]);
+    this.saveAvailable();
+    this.calculate();
+    this.changeDetector.detectChanges();
+    this.cancelScouting();
+  }
+
+  @HostListener('window:hashchange')
+  cancelScouting(): void {
+    const dialog = this.scoutingDialog()?.nativeElement;
+    if (dialog?.open) dialog.close();
+    this.resetScouting();
+  }
+
+  resetScouting(): void {
+    if (this.scoutingDialog()?.nativeElement.open) return;
+    this.scouting.set(null);
+    this.selectedScouts.set(new Set());
+    this.scoutingError.set('');
+    const opener = this.scoutingOpener;
+    this.scoutingOpener = undefined;
+    if (opener?.isConnected) opener.focus();
+    else if (opener) this.document.getElementById(`${this.game()}-plan-results-heading`)?.focus();
   }
 
   @HostListener('window:hashchange')
