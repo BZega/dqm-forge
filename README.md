@@ -140,13 +140,42 @@ removing paddock monsters automatically recalculates it, removing scouts and
 breeding/synthesis steps that are no longer needed. Duplicate requirements and
 target reservations still apply; inventory changes may also change the chosen route.
 In DQM3 and DQM4, **Scout** adds one copy directly to the paddock and updates the
-guide. A floating **Scout list** button opens a checklist of all remaining scouts
+guide. A scout row also offers **Synthesize** with a recorded recipe whenever its
+ingredients are already in the paddock. Choose either scouting or synthesis;
+the synthesis confirmation consumes the checked ingredients and adds the result.
+No synthesis alternative is offered when its ingredients would require more
+scouting or synthesis. Recipe overrides, duplicate copies, ranks, plus-value
+notes, and four-grandparent requirements still apply.
+Suggestions reserve individual paddock copies: ingredients already suggested
+for a plan step, another scout synthesis, or an owned target cannot be reused.
+**Switch Synthesis** also lets you change a scout alternative's suggested pair
+without consuming inventory. Its inline helper notes are omitted to keep the
+guide compact; recipe notes remain in the confirmation dialog.
+With **Allow scouting** checked, DQM3/DQM4 also offer **Mole Hole** for the DLC.
+Enabling it scouts previously obtained species and replaces repeated synthesis
+trees with Mole Hole scouts after the first successful synthesis in the plan.
+The per-game **Obtained** history stores unique monster names in local storage,
+backfills existing paddocks, and retains names after monsters are consumed or
+removed. Planned results are only **CouldObtain** candidates, not permanent
+history: their Scout buttons/checklist entries unlock when the first copy is
+actually added to the paddock. Failed recipe branches do not unlock species.
+Turning off Allow scouting disables Mole Hole and hides its checkbox.
+
+The **Scout list** button stays at the top right while scrolling the planner,
+beside a **Back to top** button on its left that returns to the page top instantly.
+Scout list opens a checklist of all remaining scouts
 across targets, including steps beyond the guide preview. Check individual copies
 or **Select all**, then **Submit scouts** to add them to the paddock in one batch.
 Duplicate requirements are listed separately. Cancel leaves the paddock unchanged;
 the checklist and guide update after submission.
 Each synthesis step has a **Synthesize** button, disabled until the
 paddock contains a recipe-valid set of ingredients, including duplicate copies.
+Click a monster in **Using** to jump to its synthesis ingredient, or in **To scout**
+to jump to its **Scout** row. Only the monster's name is highlighted, not the row
+or step. Duplicate copies have separate links
+pointing to their individual ingredients or scouting requirements.
+Hidden steps expand automatically; click elsewhere to clear
+the highlight. Recalculating the plan also clears it.
 Its confirmation
 dialog lets you check individual paddock copies, including alternative monsters
 that satisfy that step's recipe; unrelated paddock monsters are not listed.

@@ -9,6 +9,7 @@ export interface PlanIngredient {
 
 export interface PlanStep {
   kind: 'scout' | 'synthesize';
+  scoutSource?: 'mole-hole';
   result: PlanIngredient;
   parents: PlanIngredient[];
   recipe: BreedingPair | null;
@@ -43,6 +44,8 @@ export interface TargetPlan {
 
 export interface PlannerOptions {
   allowScouting: boolean;
+  moleHole?: boolean;
+  obtained?: readonly number[];
   game?: 'dqm3' | 'dqm4';
   preferredSynthesis?: readonly SynthesisPreference[];
 }
@@ -61,6 +64,7 @@ type Counts = Map<number, number>;
 type RecipeParents = readonly [BreedingParent, BreedingParent];
 
 interface Context {
+  couldObtain: Set<number>;
   pool: Counts;
   scouted: Counts;
   produced: Counts;
@@ -82,13 +86,13 @@ const take = (counts: Counts, id: number): boolean => {
   return true;
 };
 
-function newContext(pool: Counts): Context {
-  return { pool: new Map(pool), scouted: new Map(), produced: new Map(), consumed: new Map(), steps: [],
+function newContext(pool: Counts, couldObtain: ReadonlySet<number>): Context {
+  return { couldObtain: new Set(couldObtain), pool: new Map(pool), scouted: new Map(), produced: new Map(), consumed: new Map(), steps: [],
     missing: new Map(), conflicts: [], active: new Set() };
 }
 
 function cloneContext(context: Context): Context {
-  return { pool: new Map(context.pool), scouted: new Map(context.scouted), produced: new Map(context.produced),
+  return { couldObtain: new Set(context.couldObtain), pool: new Map(context.pool), scouted: new Map(context.scouted), produced: new Map(context.produced),
     consumed: new Map(context.consumed), steps: [...context.steps], missing: new Map(context.missing),
     conflicts: [...context.conflicts], active: new Set(context.active) };
 }
@@ -263,6 +267,104 @@ export function availableSynthesisPairs(
   return pairs;
 }
 
+export function availableScoutSynthesis(
+  monsters: readonly ModernMonster[], monsterId: number, inventory: readonly number[], game: 'dqm3' | 'dqm4',
+  preferred?: Pick<SynthesisPreference, 'recipeId' | 'monsterIds'>,
+): PlanStep | null {
+  if (inventory.length < 2) return null;
+  const byId = new Map(monsters.map(monster => [monster.id, monster]));
+  const result = byId.get(monsterId);
+  if (!result) return null;
+  const ingredients = inventory.filter(id => id !== monsterId && byId.has(id)).sort((a, b) =>
+    ranks.indexOf(byId.get(a)!.rank) - ranks.indexOf(byId.get(b)!.rank) || a - b);
+  const recipes = preferred ? [...result.breedingPairs].sort((a, b) =>
+    Number(b.id === preferred.recipeId) - Number(a.id === preferred.recipeId)) : result.breedingPairs;
+  for (const recipe of recipes) {
+    const grandparents = [...recipe.parent1.grandparents, ...recipe.parent2.grandparents];
+    if (grandparents.length !== 0 && grandparents.length !== 4) continue;
+    const requirements = grandparents.length === 4 ? grandparents : [recipe.parent1, recipe.parent2];
+    if (requirements.some(parent => parent.monsterId === monsterId)) continue;
+    const step: PlanStep = {
+      kind: 'synthesize', result: { monsterId, label: result.name }, recipe,
+      parents: requirements.map(parent => ({ monsterId: parent.monsterId, label: '' })), notes: [],
+    };
+    if (preferred?.recipeId === recipe.id) {
+      step.parents = preferred.monsterIds.map(id => ({ monsterId: id, label: byId.get(id)?.name ?? `Monster #${id}` }));
+    }
+    const pair = availableSynthesisPairs(monsters, step, ingredients, game)[0];
+    if (!pair) continue;
+    step.parents = pair.map(index => {
+      const monster = byId.get(ingredients[index])!;
+      return { monsterId: monster.id, label: monster.name };
+    });
+    step.notes = [
+      ...synthesisRecipeNotes(recipe, byId, game),
+      ...higherRankSynthesisNotes(recipe, step.parents, byId, game, new Set([monsterId])),
+    ];
+    return step;
+  }
+  return null;
+}
+
+function synthesisFamilyLabel(ingredient: BreedingIngredient, game?: 'dqm3' | 'dqm4'): string {
+  const family = modernFamilies[ingredient.familyId ?? 0] || `Unknown #${ingredient.familyId}`;
+  const rank = game === 'dqm4' && ingredient.rank === 'B' ? 'B or higher' : ingredient.rank;
+  return `${family} family monster${rank ? ` (rank ${rank})` : ''}`;
+}
+
+function synthesisIngredientLabel(parent: BreedingParent, byId: ReadonlyMap<number, ModernMonster>, game?: 'dqm3' | 'dqm4'): string {
+  if (parent.grandparents.length) return `offspring of ${parent.grandparents.map(item =>
+    synthesisIngredientLabel({ ...item, grandparents: [] }, byId, game)).join(' + ')}`;
+  if (parent.monsterId !== null) return byId.get(parent.monsterId)?.name ?? `Monster #${parent.monsterId}`;
+  return synthesisFamilyLabel(parent, game);
+}
+
+function synthesisRecipeNotes(recipe: BreedingPair, byId: ReadonlyMap<number, ModernMonster>, game?: 'dqm3' | 'dqm4'): string[] {
+  if (recipe.parent1.grandparents.length + recipe.parent2.grandparents.length === 4) {
+    return ['All four monsters must be grandparents. Pair them in any order, then synthesize their offspring; the intermediate species do not matter.',
+      ...recipe.minPlusTotal ? [`Final parents need a combined plus value of at least ${recipe.minPlusTotal}.`] : []];
+  }
+  const notes: string[] = [];
+  const parents = [recipe.parent1, recipe.parent2];
+  const eitherRanked = parentPairs(recipe, game).length > 1;
+  if (parents.some(parent => parent.monsterId === null)) {
+    notes.push(`Recipe: ${parents.map(parent =>
+      synthesisIngredientLabel(eitherRanked ? { ...parent, rank: null } : parent, byId, game)).join(' + ')}`);
+  }
+  if (eitherRanked) {
+    const rank = recipe.parent1.rank;
+    notes.push(`At least one parent must be rank ${rank === 'B' ? 'B or higher' : rank}; the other can be any rank in its required family.`);
+  }
+  if (recipe.minPlusTotal) notes.push(`Parents need a combined plus value of at least ${recipe.minPlusTotal}.`);
+  return notes;
+}
+
+function higherRankSynthesisNotes(
+  recipe: BreedingPair, resolved: PlanIngredient[], byId: ReadonlyMap<number, ModernMonster>,
+  game: 'dqm3' | 'dqm4' | undefined, active: ReadonlySet<number>,
+): string[] {
+  if (game !== 'dqm4') return [];
+  const eitherRanked = parentPairs(recipe, game).length > 1;
+  if (eitherRanked && resolved.some(parent => parent.monsterId !== null && byId.get(parent.monsterId)?.rank === 'B')) return [];
+  const notes: string[] = [];
+  for (const [index, parent] of [recipe.parent1, recipe.parent2].entries()) {
+    if (parent.monsterId !== null || parent.rank !== 'B' || parent.grandparents.length) continue;
+    const id = resolved[index].monsterId;
+    const chosen = id === null ? undefined : byId.get(id);
+    if (!chosen || ranks.indexOf(chosen.rank) <= ranks.indexOf('B')) continue;
+    const alternatives = [...byId.values()].filter(monster =>
+      matchesIngredient(parent, monster, game) && monster.rank === 'B' && !active.has(monster.id)).sort((a, b) => a.id - b.id);
+    const replacement = alternatives.find(monster => monster.acquisition.includes('scout')) ??
+      alternatives.find(monster => monster.breedingPairs.length);
+    const suggestion = replacement
+      ? `${replacement.acquisition.includes('scout') ? 'scout' : 'synthesize'} ${replacement.name} (rank B)`
+      : `synthesize or scout a rank B ${synthesisFamilyLabel({ ...parent, rank: null }, game)}`;
+    notes.push(`Can use ${chosen.name} (rank ${chosen.rank}), but you should try to ${suggestion} instead to preserve your higher-rank monster.`);
+    if (eitherRanked) break;
+  }
+  return notes;
+}
+
 class Planner {
   private readonly byId: Map<number, ModernMonster>;
   private readonly allRecipes: { result: ModernMonster; recipe: BreedingPair }[];
@@ -270,12 +372,14 @@ class Planner {
   /** Estimated steps (scouts plus syntheses) to obtain each monster from nothing. */
   private readonly cost = new Map<number, number>();
   private inventory: Counts = new Map();
+  private couldObtain: Set<number>;
   private attempts = 0;
   private targetId = 0;
 
   constructor(private readonly monsters: ModernMonster[], available: number[], private readonly options: PlannerOptions) {
     this.byId = new Map(monsters.map(monster => [monster.id, monster]));
     this.allRecipes = monsters.flatMap(result => result.breedingPairs.map(recipe => ({ result, recipe })));
+    this.couldObtain = new Set([...available, ...(options.obtained ?? [])]);
     for (const id of available) add(this.inventory, id);
     this.estimateCosts();
   }
@@ -283,7 +387,7 @@ class Planner {
   /** Relaxes recipe costs until stable, like a shortest-path search over the recipe graph. */
   private estimateCosts(): void {
     for (const monster of this.monsters) {
-      this.cost.set(monster.id, this.options.allowScouting && monster.acquisition.includes('scout') ? 1 : Infinity);
+      this.cost.set(monster.id, this.canScout(monster, this.couldObtain) ? 1 : Infinity);
     }
     for (let changed = true, round = 0; changed && round < 100; round++) {
       changed = false;
@@ -300,20 +404,22 @@ class Planner {
     }
   }
 
-  private ingredientCost(ingredient: BreedingIngredient, pool: Counts): number {
-    if (ingredient.monsterId !== null) return count(pool, ingredient.monsterId) > 0 ? 0 : this.cost.get(ingredient.monsterId) ?? Infinity;
-    return Math.min(...this.familyMembers(ingredient).map(monster => count(pool, monster.id) > 0 ? 0 : this.cost.get(monster.id)!));
+  private ingredientCost(ingredient: BreedingIngredient, pool: Counts, couldObtain = this.couldObtain): number {
+    const cost = (id: number): number => count(pool, id) > 0 ? 0 :
+      this.canMoleScout(id, couldObtain) ? 1 : this.cost.get(id) ?? Infinity;
+    if (ingredient.monsterId !== null) return cost(ingredient.monsterId);
+    return Math.min(...this.familyMembers(ingredient).map(monster => cost(monster.id)));
   }
 
-  private parentCost(parent: BreedingParent, pool: Counts): number {
+  private parentCost(parent: BreedingParent, pool: Counts, couldObtain = this.couldObtain): number {
     return parent.grandparents.length
-      ? 1 + parent.grandparents.reduce((total, grandparent) => total + this.ingredientCost(grandparent, pool), 0)
-      : this.ingredientCost(parent, pool);
+      ? 1 + parent.grandparents.reduce((total, grandparent) => total + this.ingredientCost(grandparent, pool, couldObtain), 0)
+      : this.ingredientCost(parent, pool, couldObtain);
   }
 
-  private recipeCost(recipe: BreedingPair, pool: Counts): number {
+  private recipeCost(recipe: BreedingPair, pool: Counts, couldObtain = this.couldObtain): number {
     return Math.min(...parentPairs(recipe, this.options.game).map(parents =>
-      this.parentCost(parents[0], pool) + this.parentCost(parents[1], pool)));
+      this.parentCost(parents[0], pool, couldObtain) + this.parentCost(parents[1], pool, couldObtain)));
   }
 
   plan(target: ModernMonster): TargetPlan {
@@ -323,7 +429,7 @@ class Planner {
       return { target, status: 'owned', steps: [], fromInventory: [target.name], missing: [], conflicts: [], resources: [] };
     }
     this.attempts = 0;
-    const context = newContext(this.inventory);
+    const context = newContext(this.inventory, this.couldObtain);
     const obtained = this.obtain(target.id, context, true);
     if (obtained) add(context.consumed, target.id, -1);
     if (!obtained && !context.missing.size) {
@@ -331,7 +437,10 @@ class Planner {
     }
     const status = obtained && !context.missing.size && !context.conflicts.length ? 'ready' : 'blocked';
     // Only completed plans use up monsters; each completed target is reserved for the team.
-    if (status === 'ready') this.inventory = context.pool;
+    if (status === 'ready') {
+      this.inventory = context.pool;
+      this.couldObtain = context.couldObtain;
+    }
     return {
       target, status, steps: context.steps, missing: [...context.missing.values()], conflicts: context.conflicts,
       fromInventory: this.used(starting, context.pool), resources: this.resources(starting, context),
@@ -350,6 +459,10 @@ class Planner {
       return false;
     }
     if (context.active.has(id)) return false;
+    if (this.canMoleScout(id, context.couldObtain)) {
+      this.scout(monster, context, 'mole-hole');
+      return true;
+    }
     const canScout = this.options.allowScouting && monster.acquisition.includes('scout');
     // Ingredients are scouted when possible; the target itself prefers a synthesis route.
     if (canScout && !isTarget) {
@@ -375,14 +488,14 @@ class Planner {
     if (preferred) return { ok: true, context: preferred };
     const recipes = monster.breedingPairs.filter(recipe => !this.usesMonster(recipe, monster.id));
     if (!recipes.length) return null;
-    const ranked = recipes.map(recipe => ({ recipe, cost: this.recipeCost(recipe, context.pool) }))
+    const ranked = recipes.map(recipe => ({ recipe, cost: this.recipeCost(recipe, context.pool, context.couldObtain) }))
       .sort((a, b) => a.cost - b.cost).map(item => item.recipe);
     let conflicted: Context | undefined;
     let fallback: Context | undefined;
     for (const recipe of ranked.slice(0, this.attempts > maxAttempts ? 1 : recipesToTry)) {
       const pairs = parentPairs(recipe, this.options.game).sort((a, b) =>
-        this.parentCost(a[0], context.pool) + this.parentCost(a[1], context.pool) -
-        this.parentCost(b[0], context.pool) - this.parentCost(b[1], context.pool));
+        this.parentCost(a[0], context.pool, context.couldObtain) + this.parentCost(a[1], context.pool, context.couldObtain) -
+        this.parentCost(b[0], context.pool, context.couldObtain) - this.parentCost(b[1], context.pool, context.couldObtain));
       for (const parents of pairs) {
         let attempt = this.attemptRecipe(monster, recipe, parents, context);
         // A family pick can pair into a more specific recipe; retry once without the first pick.
@@ -393,7 +506,10 @@ class Planner {
         if (attempt.ok) {
           add(attempt.context.produced, monster.id);
           add(attempt.context.consumed, monster.id);
-          if (!attempt.conflicted) return { ok: true, context: attempt.context };
+          if (!attempt.conflicted) {
+            attempt.context.couldObtain.add(monster.id);
+            return { ok: true, context: attempt.context };
+          }
           conflicted ??= attempt.context;
         }
         fallback ??= attempt.context;
@@ -419,6 +535,7 @@ class Planner {
     trial.active.delete(monster.id);
     add(trial.produced, monster.id);
     add(trial.consumed, monster.id);
+    trial.couldObtain.add(monster.id);
     return trial;
   }
 
@@ -496,13 +613,13 @@ class Planner {
       add(context.consumed, owned.id);
       return { monsterId: owned.id, label: owned.name };
     }
-    const cheapest = [...preferred].filter(monster => Number.isFinite(this.cost.get(monster.id)))
-      .sort((a, b) => this.cost.get(a.id)! - this.cost.get(b.id)!);
-    const scoutable = this.options.allowScouting ? cheapest.find(monster => monster.acquisition.includes('scout')) : undefined;
+    const scoutable = preferred.find(monster => this.canScout(monster, context.couldObtain));
     if (scoutable) {
-      this.scout(scoutable, context);
+      this.scout(scoutable, context, this.canMoleScout(scoutable.id, context.couldObtain) ? 'mole-hole' : undefined);
       return { monsterId: scoutable.id, label: scoutable.name };
     }
+    const cheapest = [...preferred].filter(monster => Number.isFinite(this.cost.get(monster.id)))
+      .sort((a, b) => this.cost.get(a.id)! - this.cost.get(b.id)!);
     for (const candidate of cheapest.filter(monster => monster.breedingPairs.length).slice(0, 2)) {
       if (this.attempts > maxAttempts) break;
       const trial = cloneContext(context);
@@ -515,10 +632,20 @@ class Planner {
     return null;
   }
 
-  private scout(monster: ModernMonster, context: Context): void {
+  private canMoleScout(id: number, couldObtain: ReadonlySet<number>): boolean {
+    return !!this.options.allowScouting && !!this.options.moleHole && couldObtain.has(id);
+  }
+
+  private canScout(monster: ModernMonster, couldObtain: ReadonlySet<number>): boolean {
+    return this.canMoleScout(monster.id, couldObtain) || this.options.allowScouting && monster.acquisition.includes('scout');
+  }
+
+  private scout(monster: ModernMonster, context: Context, source?: PlanStep['scoutSource']): void {
     add(context.scouted, monster.id);
     add(context.consumed, monster.id);
-    context.steps.push({ kind: 'scout', result: { monsterId: monster.id, label: monster.name }, parents: [], recipe: null, notes: [] });
+    const step: PlanStep = { kind: 'scout', result: { monsterId: monster.id, label: monster.name }, parents: [], recipe: null, notes: [] };
+    if (source && !monster.acquisition.includes('scout')) step.scoutSource = source;
+    context.steps.push(step);
   }
 
   private familyMembers(ingredient: BreedingIngredient): ModernMonster[] {
@@ -548,58 +675,19 @@ class Planner {
   }
 
   private notes(recipe: BreedingPair): string[] {
-    if (recipe.parent1.grandparents.length + recipe.parent2.grandparents.length === 4) {
-      return ['All four monsters must be grandparents. Pair them in any order, then synthesize their offspring; the intermediate species do not matter.',
-        ...recipe.minPlusTotal ? [`Final parents need a combined plus value of at least ${recipe.minPlusTotal}.`] : []];
-    }
-    const notes: string[] = [];
-    const parents = [recipe.parent1, recipe.parent2];
-    const eitherRanked = parentPairs(recipe, this.options.game).length > 1;
-    if (parents.some(parent => parent.monsterId === null)) {
-      notes.push(`Recipe: ${parents.map(parent => this.ingredientLabel(eitherRanked ? { ...parent, rank: null } : parent)).join(' + ')}`);
-    }
-    if (eitherRanked) {
-      const rank = recipe.parent1.rank;
-      notes.push(`At least one parent must be rank ${rank === 'B' ? 'B or higher' : rank}; the other can be any rank in its required family.`);
-    }
-    if (recipe.minPlusTotal) notes.push(`Parents need a combined plus value of at least ${recipe.minPlusTotal}.`);
-    return notes;
+    return synthesisRecipeNotes(recipe, this.byId, this.options.game);
   }
 
   private higherRankNotes(recipe: BreedingPair, resolved: PlanIngredient[], context: Context): string[] {
-    if (this.options.game !== 'dqm4') return [];
-    const eitherRanked = parentPairs(recipe, this.options.game).length > 1;
-    if (eitherRanked && resolved.some(parent =>
-      parent.monsterId !== null && this.byId.get(parent.monsterId)?.rank === 'B')) return [];
-    const notes: string[] = [];
-    for (const [index, parent] of [recipe.parent1, recipe.parent2].entries()) {
-      if (parent.monsterId !== null || parent.rank !== 'B' || parent.grandparents.length) continue;
-      const id = resolved[index].monsterId;
-      const chosen = id === null ? undefined : this.byId.get(id);
-      if (!chosen || ranks.indexOf(chosen.rank) <= ranks.indexOf('B')) continue;
-      const alternatives = this.familyMembers(parent).filter(monster =>
-        monster.rank === 'B' && !context.active.has(monster.id));
-      const replacement = alternatives.find(monster => monster.acquisition.includes('scout')) ??
-        alternatives.find(monster => monster.breedingPairs.length);
-      const suggestion = replacement
-        ? `${replacement.acquisition.includes('scout') ? 'scout' : 'synthesize'} ${replacement.name} (rank B)`
-        : `synthesize or scout a rank B ${this.familyLabel({ ...parent, rank: null })}`;
-      notes.push(`Can use ${chosen.name} (rank ${chosen.rank}), but you should try to ${suggestion} instead to preserve your higher-rank monster.`);
-      if (eitherRanked) break;
-    }
-    return notes;
+    return higherRankSynthesisNotes(recipe, resolved, this.byId, this.options.game, context.active);
   }
 
   private ingredientLabel(parent: BreedingParent): string {
-    if (parent.grandparents.length) return `offspring of ${parent.grandparents.map(item => this.ingredientLabel({ ...item, grandparents: [] })).join(' + ')}`;
-    if (parent.monsterId !== null) return this.byId.get(parent.monsterId)?.name ?? `Monster #${parent.monsterId}`;
-    return this.familyLabel(parent);
+    return synthesisIngredientLabel(parent, this.byId, this.options.game);
   }
 
   private familyLabel(ingredient: BreedingIngredient): string {
-    const family = modernFamilies[ingredient.familyId ?? 0] || `Unknown #${ingredient.familyId}`;
-    const rank = this.options.game === 'dqm4' && ingredient.rank === 'B' ? 'B or higher' : ingredient.rank;
-    return `${family} family monster${rank ? ` (rank ${rank})` : ''}`;
+    return synthesisFamilyLabel(ingredient, this.options.game);
   }
 
   private suggestions(monster: ModernMonster): string[] {
@@ -648,7 +736,7 @@ class Planner {
 export function planSynthesis(monsters: ModernMonster[], available: number[], targets: number[], options: PlannerOptions): TargetPlan[] {
   if (!targets.length || targets.length > maxSynthesisTargets) throw new Error('Select between one and eight target monsters.');
   const byId = new Map(monsters.map(monster => [monster.id, monster]));
-  const unknown = [...available, ...targets].find(id => !byId.has(id));
+  const unknown = [...available, ...targets, ...(options.obtained ?? [])].find(id => !byId.has(id));
   if (unknown !== undefined) throw new Error(`Monster #${unknown} was not found.`);
   const planner = new Planner(monsters, available, options);
   return targets.map(id => planner.plan(byId.get(id)!));

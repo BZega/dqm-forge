@@ -1,3 +1,15 @@
+@if (result()) {
+  <div class="planner-shortcuts" role="group" aria-label="Planner shortcuts">
+    <button class="button button--secondary back-to-top" type="button" (click)="scrollToTop()">Back to top <span aria-hidden="true">&uarr;</span></button>
+    @if (scoutEntries().length) {
+      <button #scoutListButton class="button button--primary scout-list-button" type="button" aria-haspopup="dialog"
+        [attr.aria-controls]="game() + '-scout-dialog'" (click)="openScoutList(scoutListButton)">
+        Scout list ({{ scoutEntries().length }})
+      </button>
+    }
+  </div>
+}
+
 <section appPlannerCurtains #curtains="plannerCurtains" class="surface surface-pad" [attr.aria-labelledby]="game() + '-planner-heading'">
   <div class="surface-header">
     <div><h3 [id]="game() + '-planner-heading'">Build your team plan</h3><p>Add the monsters you have and up to {{ maxTargets }} targets. Targets are planned in order.</p></div>
@@ -57,10 +69,19 @@
     </div>
   </div>
   <div class="plan-actions">
-    <label class="mode-control">
-      <input type="checkbox" [ngModel]="allowScouting()" (ngModelChange)="setScouting($event)">
-      <span><strong>Allow scouting</strong><small>Ingredients that can be scouted in the field are scouted instead of synthesized.</small></span>
-    </label>
+    <div class="scouting-controls">
+      <label class="mode-control">
+        <input type="checkbox" [ngModel]="allowScouting()" (ngModelChange)="setScouting($event)">
+        <span><strong>Allow scouting</strong><small>Ingredients that can be scouted in the field are scouted instead of synthesized.</small></span>
+      </label>
+      @if (allowScouting()) {
+        <label class="mode-control">
+          <input type="checkbox" [ngModel]="moleHole()" (ngModelChange)="setMoleHole($event)">
+          <span><strong>Mole Hole</strong><small>DLC: scout obtained monsters and synthesize new species only once to reduce duplicate trees.</small></span>
+        </label>
+      }
+      @if (obtainedError()) { <p class="alert" role="alert">{{ obtainedError() }}</p> }
+    </div>
     <button class="button button--primary" type="button" (click)="calculate(); curtains.activate(!!result(), game() + '-plan-results-heading')">Create team plan <span aria-hidden="true">&rarr;</span></button>
   </div>
   @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
@@ -68,12 +89,6 @@
 
 @if (result(); as plans) {
   <section class="guide-section" [attr.aria-labelledby]="game() + '-plan-results-heading'">
-    @if (scoutEntries().length) {
-      <button #scoutListButton class="button button--primary scout-list-button" type="button" aria-haspopup="dialog"
-        [attr.aria-controls]="game() + '-scout-dialog'" (click)="openScoutList(scoutListButton)">
-        Scout list ({{ scoutEntries().length }})
-      </button>
-    }
     <div class="guide-heading"><div><p class="overline">YOUR SYNTHESIS GUIDE</p><h3 [id]="game() + '-plan-results-heading'" tabindex="-1">The plan, step by step</h3></div>
       <span class="tag">{{ allowScouting() ? 'SCOUTING ON' : 'SCOUTING OFF' }}</span></div>
     @for (plan of plans; track $index; let targetIndex = $index) {
@@ -89,8 +104,15 @@
         } @else if (plan.status === 'blocked') {
           <p class="alert" role="alert">This plan can't be completed yet, so none of your monsters were reserved for it.</p>
         }
-        @if (plan.fromInventory.length && plan.status !== 'owned') {
-          <p class="used-monsters"><strong>{{ plan.status === 'ready' ? 'Using' : 'Would use' }}:</strong> {{ plan.fromInventory.join(', ') }}</p>
+        @if (summaryMonsters(plan, 'inventory').length && plan.status !== 'owned') {
+          <p class="used-monsters"><strong>{{ plan.status === 'ready' ? 'Using' : 'Would use' }}:</strong>
+            @for (monster of summaryMonsters(plan, 'inventory'); track $index; let first = $first) {
+              @if (!first) { , }
+              <button class="monster-link ingredient-jump inventory-jump" type="button"
+                [title]="'Jump to this scout requirement for ' + name(monster.monsterId)"
+                (click)="jumpToIngredient(targetIndex, monster)">{{ monster.label }}</button>
+            }
+          </p>
         }
         @if (groupedPlans()?.[targetIndex]; as grouped) {
         @if (plan.steps.length) {
@@ -99,8 +121,17 @@
             <span><strong>{{ plan.steps.length - synthesisCount(plan) }}</strong> scouts</span>
             <span><strong>{{ synthesisCount(plan) }}</strong> syntheses</span>
           </p>
-          @if (scoutList(plan); as scouts) {
-            @if (scouts.length) { <p class="used-monsters"><strong>To scout:</strong> {{ scouts.join(', ') }}</p> }
+          @if (summaryMonsters(plan, 'scout'); as scouts) {
+            @if (scouts.length) {
+              <p class="used-monsters"><strong>To Scout: </strong>
+                @for (monster of scouts; track $index; let first = $first) {
+                  @if (!first) { , }
+                  <button class="monster-link ingredient-jump scout-jump" type="button"
+                    [title]="'Jump to where this copy of ' + name(monster.monsterId) + ' is used'"
+                    (click)="jumpToIngredient(targetIndex, monster)">{{ monster.label }}</button>
+                }
+              </p>
+            }
           }
           <ol class="plan-steps">
             @for (section of visibleSections(grouped.sections, targetIndex); track $index; let i = $index) {
@@ -117,10 +148,11 @@
                   }
                 </h5>
                 <ul class="recipe-list">
-                  @for (scout of section.scouts; track $index) {
-                    <li class="recipe-row"><button class="step-kind step-kind--scout" type="button"
-                      [attr.aria-label]="'Scout ' + scout.result.label" (click)="addScoutedMonster(scout)">Scout</button>
-                      <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: scout.result }" /></li>
+                  @for (scout of section.scouts; track $index; let scoutIndex = $index) {
+                    <li class="recipe-row">
+                      <ng-container *ngTemplateOutlet="scoutRow; context: { $implicit: scout,
+                        jumpId: ingredientId(targetIndex, i, -(scoutIndex + 1)),
+                        highlighted: highlightsIngredient(targetIndex, i, -(scoutIndex + 1)) }" /></li>
                   }
                   @if (section.synthesis; as step) {
                     <li class="recipe-row">
@@ -132,9 +164,11 @@
                           (click)="openCompletion(step, synthesizeButton)">Synthesize</button>
                       } @else { <span class="step-kind">Synthesize</span> }
                       @if (step.parents.length === 4) { <span class="step-kind">Four grandparents</span> }
-                      @for (parent of step.parents; track $index; let first = $first) {
+                      @for (parent of step.parents; track $index; let first = $first; let parentIndex = $index) {
                         @if (!first) { <span class="arrow">+</span> }
-                        <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: parent }" />
+                        <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: parent,
+                          jumpId: ingredientId(targetIndex, i, parentIndex),
+                          highlighted: highlightsIngredient(targetIndex, i, parentIndex) }" />
                       }
                       <span class="arrow">=</span>
                       <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.result }" />
@@ -149,10 +183,11 @@
             <div class="plan-step">
               <h5 class="plan-step-heading">Scouting for the incomplete plan</h5>
               <ul class="recipe-list">
-                @for (scout of grouped.remainingScouts; track $index) {
-                  <li class="recipe-row"><button class="step-kind step-kind--scout" type="button"
-                    [attr.aria-label]="'Scout ' + scout.result.label" (click)="addScoutedMonster(scout)">Scout</button>
-                    <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: scout.result }" /></li>
+                @for (scout of grouped.remainingScouts; track $index; let scoutIndex = $index) {
+                  <li class="recipe-row">
+                    <ng-container *ngTemplateOutlet="scoutRow; context: { $implicit: scout,
+                      jumpId: ingredientId(targetIndex, -1, scoutIndex),
+                      highlighted: highlightsIngredient(targetIndex, -1, scoutIndex) }" /></li>
                 }
               </ul>
             </div>
@@ -201,16 +236,18 @@
       <fieldset class="completion-copies">
         <legend>Selected {{ selectedScouts().size }}/{{ pending.entries.length }}</legend>
         <label>
-          <input type="checkbox" [ngModel]="selectedScouts().size === pending.entries.length"
-            [indeterminate]="selectedScouts().size > 0 && selectedScouts().size < pending.entries.length"
+          <input type="checkbox" [ngModel]="allScoutsSelected()" [disabled]="!scoutableScoutIndices().length"
+            [indeterminate]="selectedScouts().size > 0 && !allScoutsSelected()"
             (ngModelChange)="selectAllScouts($event)">
           <span>Select all</span>
         </label>
         @for (entry of pending.entries; track $index; let index = $index) {
           <label>
             <input type="checkbox" [id]="game() + '-scout-copy-' + index"
-              [checked]="selectedScouts().has(index)" (change)="toggleScout(index)">
-            <span>{{ name(entry.monsterId) }} <small>Rank {{ monstersById().get(entry.monsterId)?.rank }} &middot; for {{ entry.target }}</small></span>
+              [disabled]="!canScoutStep(entry.step)" [checked]="selectedScouts().has(index)" (change)="toggleScout(index)">
+            <span>{{ name(entry.monsterId) }} <small>Rank {{ monstersById().get(entry.monsterId)?.rank }} &middot; for {{ entry.target }}
+              @if (entry.step.scoutSource === 'mole-hole') { &middot; Mole Hole @if (!canScoutStep(entry.step)) { &middot; synthesize once first } }
+            </small></span>
           </label>
         }
       </fieldset>
@@ -233,7 +270,10 @@
     <h3 [id]="game() + '-complete-heading'">{{ pending.mode === 'suggest' ? 'Switch synthesis for' : 'Synthesize' }} {{ pending.step.result.label }}</h3>
     <div class="completion-content">
       <p [id]="game() + '-complete-note'">
-        @if (pending.mode === 'suggest') { Choose ingredients for this step. Applying the pair updates the guide and resource usage without changing the paddock. }
+        @if (pending.mode === 'suggest') {
+          @if (pending.origin.kind === 'scout') { Choose ingredients for this optional synthesis. Applying the pair updates its suggestion without changing the paddock. }
+          @else { Choose ingredients for this step. Applying the pair updates the guide and resource usage without changing the paddock. }
+        }
         @else { Check the paddock copies actually used. Confirming removes only those copies, adds {{ pending.step.result.label }}, and updates your plan. }
       </p>
       @if (pending.step.parents.length === 4 && pending.mode === 'complete') {
@@ -279,8 +319,36 @@
   </label>
 </ng-template>
 
-<ng-template #ingredient let-item>
+<ng-template #scoutRow let-scout let-jumpId="jumpId" let-highlighted="highlighted">
+  <button class="step-kind step-kind--scout" type="button"
+    [disabled]="!canScoutStep(scout)" [attr.aria-label]="'Scout ' + scout.result.label" (click)="addScoutedMonster(scout)">Scout</button>
+  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: scout.result, jumpId, highlighted }" />
+  @if (scout.scoutSource === 'mole-hole') {
+    <small>Mole Hole @if (!canScoutStep(scout)) { &middot; synthesize once first }</small>
+  }
+  @if (scoutAlternatives().get(scout); as alternative) {
+    <span class="arrow">or</span>
+    <button #scoutSynthesizeButton class="step-kind synthesize-step scout-synthesis" type="button" aria-haspopup="dialog"
+      [attr.aria-controls]="game() + '-complete-dialog'"
+      [attr.aria-label]="'Synthesize ' + scout.result.label + ' instead of scouting'"
+      (click)="openCompletion(scout, scoutSynthesizeButton)">Synthesize</button>
+    @if (alternative.parents.length === 4) { <span class="step-kind">Four grandparents</span> }
+    @for (parent of alternative.parents; track $index; let first = $first) {
+      @if (!first) { <span class="arrow">+</span> }
+      <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: parent }" />
+    }
+    @if ((stepPairs().get(scout)?.length ?? 0) > 1) {
+      <button #scoutSwitchButton class="button button--secondary switch-synthesis scout-switch" type="button"
+        aria-haspopup="dialog" [attr.aria-controls]="game() + '-complete-dialog'"
+        [attr.aria-label]="'Switch synthesis for ' + scout.result.label + ' instead of scouting'"
+        (click)="openCompletion(scout, scoutSwitchButton, 'suggest')">Switch Synthesis</button>
+    }
+  }
+</ng-template>
+
+<ng-template #ingredient let-item let-jumpId="jumpId" let-highlighted="highlighted">
   @if (item.monsterId !== null) {
-    <button class="monster-link" type="button" (click)="lookup.emit(item.monsterId)">{{ item.label }}</button>
+    <button class="monster-link" type="button" [id]="jumpId" [class.ingredient-highlight]="highlighted"
+      (click)="lookup.emit(item.monsterId)">{{ item.label }}</button>
   } @else { <span class="intermediate">{{ item.label }}</span> }
 </ng-template>

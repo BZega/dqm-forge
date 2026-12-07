@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { AcquisitionType, BreedingIngredient, BreedingPair, BreedingParent, ModernMonster } from '../../data/dark-prince';
-import { availableSynthesisPairs, canUseSynthesisSelection, planSynthesis, validateSynthesisCompletion } from './synthesis-planner';
+import { availableScoutSynthesis, availableSynthesisPairs, canUseSynthesisSelection, planSynthesis, validateSynthesisCompletion } from './synthesis-planner';
 import { groupPlanSteps, SynthesisPlannerComponent } from './synthesis-planner.component';
 
 let recipeId = 1;
@@ -24,6 +24,117 @@ const describeSteps = (plan: ReturnType<typeof planSynthesis>[number]) => plan.s
   ? `scout ${step.result.label}` : `${step.parents.map(item => item.label).join(' + ')} -> ${step.result.label}`);
 
 describe('planSynthesis', () => {
+  it.each(['dqm3', 'dqm4'] as const)('scouts obtained species through Mole Hole only when both options are enabled for %s', game => {
+    const records = [monster(1, 1, 'G')];
+    const options = { allowScouting: true, moleHole: true, obtained: [1], game };
+    const [plan] = planSynthesis(records, [], [1], options);
+    expect(plan.status).toBe('ready');
+    expect(plan.steps).toHaveLength(1);
+    expect(plan.steps[0]).toMatchObject({ kind: 'scout', scoutSource: 'mole-hole' });
+    expect(planSynthesis(records, [], [1], { ...options, moleHole: false })[0].status).toBe('blocked');
+    expect(planSynthesis(records, [], [1], { ...options, allowScouting: false })[0].status).toBe('blocked');
+    expect(planSynthesis(records, [], [1], { ...options, obtained: [] })[0].status).toBe('blocked');
+  });
+
+  it('synthesizes a new species once, then scouts repeated copies and reuses it across targets', () => {
+    const records = [
+      monster(1, 1, 'G'), monster(2, 2, 'G'),
+      monster(3, 3, 'F', [recipe(named(1), named(2))]),
+      monster(4, 4, 'E', [recipe(named(3), named(3))]),
+      monster(5, 5, 'D', [recipe(named(3), named(2))]),
+    ];
+    const plans = planSynthesis(records, [1, 2], [4, 5], { ...on, moleHole: true });
+    expect(plans.map(plan => plan.status)).toEqual(['ready', 'ready']);
+    expect(describeSteps(plans[0])).toEqual(['M1 + M2 -> M3', 'scout M3', 'M3 + M3 -> M4']);
+    expect(describeSteps(plans[1])).toEqual(['scout M3', 'scout M2', 'M3 + M2 -> M5']);
+    expect(plans[0].resources.find(row => row.monsterId === 3)).toMatchObject({ produced: 1, scouted: 1, consumed: 2 });
+    const normal = planSynthesis(records, [1, 2, 1, 2], [4], on)[0];
+    expect(normal.steps.filter(step => step.kind === 'synthesize' && step.result.monsterId === 3)).toHaveLength(2);
+  });
+
+  it('uses newly synthesized Mole Hole candidates in family slots', () => {
+    const records = [
+      monster(1, 1, 'G'), monster(2, 2, 'G'),
+      monster(3, 3, 'F', [recipe(named(1), named(2))]),
+      monster(4, 4, 'E', [recipe(named(3), family(3, 'F'))]),
+    ];
+    const [plan] = planSynthesis(records, [1, 2], [4], { ...on, moleHole: true });
+    expect(plan.status).toBe('ready');
+    expect(describeSteps(plan)).toEqual(['M1 + M2 -> M3', 'scout M3', 'M3 + M3 -> M4']);
+  });
+
+  it('does not unlock species from a blocked target for later targets', () => {
+    const records = [
+      monster(1, 1, 'G'), monster(2, 2, 'G'),
+      monster(3, 3, 'F', [recipe(named(1), named(2))]), monster(4, 4, 'G'),
+      monster(5, 5, 'E', [recipe(named(3), named(4))]),
+    ];
+    const plans = planSynthesis(records, [1, 2], [5, 3], { ...on, moleHole: true });
+    expect(plans[0].status).toBe('blocked');
+    expect(plans[1].status).toBe('ready');
+    expect(describeSteps(plans[1])).toEqual(['M1 + M2 -> M3']);
+  });
+
+  it('keeps ordinary field scouts available even when they also qualify as future Mole Hole candidates', () => {
+    const records = [
+      monster(1, 1, 'G', [], ['scout']), monster(2, 2, 'G', [], ['scout']),
+      monster(3, 3, 'F', [recipe(named(1), named(2))], ['scout']),
+      monster(4, 4, 'E', [recipe(named(3), named(2))]),
+    ];
+    const plans = planSynthesis(records, [], [3, 4], { ...on, moleHole: true });
+    const scout = plans[1].steps.find(step => step.kind === 'scout' && step.result.monsterId === 3)!;
+    expect(scout).toBeDefined();
+    expect(scout.scoutSource).toBeUndefined();
+  });
+
+  it('offers a scout synthesis only when all physical duplicate ingredients are owned and retains plus requirements', () => {
+    const pair = { ...recipe(named(1), named(1)), minPlusTotal: 3 };
+    const records = [monster(1, 1, 'G'), monster(2, 1, 'F', [pair], ['scout'])];
+    expect(availableScoutSynthesis(records, 2, [1], 'dqm4')).toBeNull();
+    const alternative = availableScoutSynthesis(records, 2, [1, 1], 'dqm4')!;
+    expect(alternative.parents.map(parent => parent.monsterId)).toEqual([1, 1]);
+    expect(alternative.notes).toContain('Parents need a combined plus value of at least 3.');
+    expect(validateSynthesisCompletion(records, alternative, [1, 1], 'dqm4')).toBe('');
+  });
+
+  it('uses DQM4 B-or-higher family rules for scout alternatives and conserves higher-rank parents when possible', () => {
+    const pair = recipe(family(1, 'B'), family(2, 'B'));
+    const records = [
+      monster(1, 1, 'A'), monster(2, 2, 'F'), monster(3, 3, 'S', [pair], ['scout']),
+      monster(4, 1, 'B', [], ['scout']),
+    ];
+    const higher = availableScoutSynthesis(records, 3, [1, 2], 'dqm4')!;
+    expect(higher.notes.some(note => note.includes('scout M4 (rank B)'))).toBe(true);
+    expect(availableScoutSynthesis(records, 3, [1, 2], 'dqm3')).toBeNull();
+    const lower = availableScoutSynthesis(records, 3, [1, 2, 4], 'dqm4')!;
+    expect(new Set(lower.parents.map(parent => parent.monsterId))).toEqual(new Set([2, 4]));
+  });
+
+  it('avoids scout alternatives whose paddock pair produces a different monster through a specific recipe', () => {
+    const records = [
+      monster(1, 1, 'G'), monster(2, 2, 'G'),
+      monster(3, 3, 'F', [recipe(family(1, 'G'), family(2, 'G'))], ['scout']),
+      monster(4, 4, 'F', [recipe(named(1), named(2))]), monster(5, 2, 'F'),
+    ];
+    expect(availableScoutSynthesis(records, 3, [1, 2], 'dqm4')).toBeNull();
+    const alternative = availableScoutSynthesis(records, 3, [1, 2, 5], 'dqm4')!;
+    expect(new Set(alternative.parents.map(parent => parent.monsterId))).toEqual(new Set([1, 5]));
+  });
+
+  it('offers four-grandparent scout alternatives only when all four copies are in the paddock', () => {
+    const pair = recipe(parent(ingredient(null), [ingredient(1), ingredient(1)]),
+      parent(ingredient(null), [ingredient(2), ingredient(3)]));
+    const records = [
+      monster(1, 1, 'G'), monster(2, 2, 'G'), monster(3, 3, 'G'),
+      monster(4, 4, 'S', [pair], ['scout']),
+    ];
+    expect(availableScoutSynthesis(records, 4, [1, 2, 3], 'dqm4')).toBeNull();
+    const alternative = availableScoutSynthesis(records, 4, [1, 1, 2, 3], 'dqm4')!;
+    expect(alternative.parents).toHaveLength(4);
+    expect(validateSynthesisCompletion(records, alternative, [3, 1, 2, 1], 'dqm4')).toBe('');
+    expect(alternative.notes[0]).toContain('All four monsters must be grandparents');
+  });
+
   it('chains synthesis steps from owned monsters and reports usage', () => {
     const records = [
       monster(1, 1, 'G'), monster(2, 2, 'G'), monster(3, 3, 'G'),

@@ -83,7 +83,7 @@
         } @else {
           <p class="alert" role="alert">This plan cannot be completed with the available resources; its resources were not consumed.</p>
         }
-        @if (plan.monstersUsed.length) { <p class="used-monsters"><strong>Using:</strong> {{ plan.monstersUsed.join(', ') }}</p> }
+        @if (plan.monstersUsed.length) { <p class="used-monsters"><strong>Using: </strong> {{ plan.monstersUsed.join(', ') }}</p> }
         @if (plan.steps.length) {
           <ol class="plan-steps">
             @for (step of plan.steps; track $index; let i = $index) {

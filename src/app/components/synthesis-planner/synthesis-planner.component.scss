@@ -1,5 +1,6 @@
 .add-row { align-items: end; }
 .add-row app-monster-picker { flex: 1; }
+.scouting-controls { display: grid; flex: 1; gap: 8px; }
 .step-kind { padding: 2px 8px; border-radius: 6px; background: var(--surface-3); color: var(--muted); font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .step-kind--scout { background: #1d3140; color: #8cc8ef; }
 .step-note { flex-basis: 100%; padding-left: 31px; color: var(--muted); font-size: .7rem; }
@@ -8,10 +9,11 @@
 .plan-summary span { padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: .74rem; }
 .plan-summary strong { color: var(--heading); }
 .show-steps { margin-top: 10px; }
-.scout-list-button { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 24; box-shadow: var(--shadow); }
-.guide-section:has(.scout-list-button) { padding-bottom: 64px; }
+.planner-shortcuts { position: sticky; top: 120px; z-index: 24; display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+.planner-shortcuts .button { box-shadow: var(--shadow); }
 .table-scroll { max-height: 360px; overflow: auto; }
 .plan-step-heading { flex-wrap: wrap; }
+.ingredient-highlight { border-radius: 4px; background: var(--accent-soft); color: var(--accent-strong); outline: 2px solid var(--accent); outline-offset: 3px; }
 .switch-synthesis { flex-shrink: 0; margin-left: auto; }
 .synthesize-step, button.step-kind--scout { border: 1px solid var(--border-strong); }
 .synthesize-step { color: var(--link); }

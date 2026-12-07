@@ -17,6 +17,8 @@ const synthesisRecipe = (parent1: BreedingParent, parent2: BreedingParent): Bree
   ({ id: 1, parent1, parent2, areBothRankSpecific: null });
 
 describe('saved paddocks', () => {
+  const scrollIntoView = vi.fn();
+  const originalScrollIntoView = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
   const createCompletionPlanner = (game: 'dqm3' | 'dqm4', records: ModernMonster[], available: number[], target: number) => {
     const fixture = TestBed.createComponent(SynthesisPlannerComponent);
     fixture.componentRef.setInput('monsters', records);
@@ -57,7 +59,21 @@ describe('saved paddocks', () => {
     return { ...setup, records, scoutDialog: dialog, openScouts };
   };
 
+  const createScoutAlternativePlanner = (game: 'dqm3' | 'dqm4') => {
+    const records: ModernMonster[] = monsters.slice(0, 5).map(monster => ({ ...monster, breedingPairs: [], acquisition: [] }));
+    records[2].acquisition = ['scout'];
+    records[2].breedingPairs = [synthesisRecipe(namedParent(records[0].id), namedParent(records[1].id))];
+    records[3].breedingPairs = [synthesisRecipe(namedParent(records[2].id), namedParent(records[4].id))];
+    const setup = createCompletionPlanner(game, records, [records[0].id, records[1].id, records[4].id], records[3].id);
+    setup.planner.allowScouting.set(true);
+    setup.planner.calculate();
+    setup.fixture.detectChanges();
+    return { ...setup, records };
+  };
+
   beforeEach(() => {
+    scrollIntoView.mockClear();
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: scrollIntoView });
     const values = new Map<string, string>();
     const storage: Storage = {
       get length() { return values.size; },
@@ -71,8 +87,390 @@ describe('saved paddocks', () => {
   });
 
   afterEach(() => {
+    if (originalScrollIntoView) Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', originalScrollIntoView);
+    else Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView');
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  it.each(['dqm3', 'dqm4'] as const)('offers Scout or an owned synthesis pair and consumes only confirmed parents for %s', game => {
+    const { fixture, planner, root, dialog, records } = createScoutAlternativePlanner(game);
+    const scout = root.querySelector<HTMLButtonElement>('button.step-kind--scout')!;
+    const synthesis = root.querySelector<HTMLButtonElement>('.scout-synthesis')!;
+    expect(scout.closest('.recipe-row')!.textContent).toContain('or');
+    expect(synthesis.closest('.recipe-row')!.textContent).toContain(records[0].name);
+    expect(synthesis.closest('.recipe-row')!.textContent).toContain(records[1].name);
+    synthesis.click();
+    fixture.detectChanges();
+    expect(planner.completionValidation()).toBe('');
+    expect([...planner.selectedCopies()]).toEqual([0, 1]);
+    expect(planner.completion()!.origin.kind).toBe('scout');
+    dialog.querySelector<HTMLButtonElement>('.button--primary')!.click();
+    fixture.detectChanges();
+    expect(planner.available()).toEqual([records[4].id, records[2].id]);
+    expect(JSON.parse(window.localStorage.getItem(`dqm-forge:${game}:paddock`)!)).toEqual(planner.available());
+    expect(planner.scoutEntries()).toHaveLength(0);
+    expect(planner.result()![0].steps).toHaveLength(1);
+    expect(root.querySelector<HTMLButtonElement>('.synthesize-step')!.disabled).toBe(false);
+  });
+
+  it.each(['dqm3', 'dqm4'] as const)('backfills and retains the per-game Obtained names for %s', game => {
+    const key = `dqm-forge:${game}:obtained`;
+    window.localStorage.setItem(`dqm-forge:${game}:paddock`, JSON.stringify([monsters[0].id, monsters[0].id]));
+    const fixture = TestBed.createComponent(SynthesisPlannerComponent);
+    fixture.componentRef.setInput('monsters', monsters);
+    fixture.componentRef.setInput('game', game);
+    fixture.detectChanges();
+    const planner = fixture.componentInstance;
+    expect(JSON.parse(window.localStorage.getItem(key)!)).toEqual([monsters[0].name]);
+    planner.addAvailable(monsters[1].id);
+    planner.removeAvailable(0);
+    planner.removeAvailable(0);
+    expect(JSON.parse(window.localStorage.getItem(key)!)).toEqual([monsters[0].name, monsters[1].name]);
+    fixture.destroy();
+    const reopened = TestBed.createComponent(SynthesisPlannerComponent);
+    reopened.componentRef.setInput('monsters', monsters);
+    reopened.componentRef.setInput('game', game);
+    reopened.detectChanges();
+    expect(reopened.componentInstance.obtained()).toEqual([monsters[0].name, monsters[1].name]);
+    expect(window.localStorage.getItem(`dqm-forge:${game === 'dqm3' ? 'dqm4' : 'dqm3'}:obtained`)).toBeNull();
+  });
+
+  it('shows Mole Hole only with scouting enabled and locks planned scouts until the first synthesis is completed', async () => {
+    const records: ModernMonster[] = monsters.slice(0, 4).map(monster => ({ ...monster, breedingPairs: [], acquisition: [] }));
+    records[2].breedingPairs = [synthesisRecipe(namedParent(records[0].id), namedParent(records[1].id))];
+    records[3].breedingPairs = [synthesisRecipe(namedParent(records[2].id), namedParent(records[2].id))];
+    const { fixture, planner, root, dialog } = createCompletionPlanner('dqm4', records, [records[0].id, records[1].id], records[3].id);
+    expect(root.querySelectorAll('.scouting-controls input')).toHaveLength(1);
+    planner.setScouting(true);
+    planner.calculate();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const controls = root.querySelectorAll<HTMLInputElement>('.scouting-controls input');
+    expect(controls).toHaveLength(2);
+    controls[1].click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(planner.moleHole()).toBe(true);
+    expect(planner.result()![0].status).toBe('ready');
+    expect(planner.result()![0].steps.filter(step => step.kind === 'synthesize' && step.result.monsterId === records[2].id)).toHaveLength(1);
+    const scout = planner.result()![0].steps.find(step => step.kind === 'scout')!;
+    expect(root.querySelector<HTMLButtonElement>('button.step-kind--scout')!.disabled).toBe(true);
+    expect(planner.obtained()).not.toContain(records[2].name);
+    planner.addScoutedMonster(scout);
+    expect(planner.error()).toContain('no longer available');
+    const scoutDialog = root.querySelector<HTMLDialogElement>('dialog[id$="-scout-dialog"]')!;
+    scoutDialog.showModal = vi.fn(() => { scoutDialog.open = true; });
+    scoutDialog.close = vi.fn(() => { scoutDialog.open = false; });
+    root.querySelector<HTMLButtonElement>('.scout-list-button')!.click();
+    fixture.detectChanges();
+    expect(scoutDialog.querySelector<HTMLInputElement>('input[id*="-scout-copy-"]')!.disabled).toBe(true);
+    planner.selectAllScouts(true);
+    expect(planner.selectedScouts().size).toBe(0);
+    planner.cancelScouting();
+    root.querySelector<HTMLButtonElement>('.synthesize-step')!.click();
+    fixture.detectChanges();
+    dialog.querySelector<HTMLButtonElement>('.button--primary')!.click();
+    fixture.detectChanges();
+    expect(planner.obtained()).toContain(records[2].name);
+    expect(root.querySelector<HTMLButtonElement>('button.step-kind--scout')!.disabled).toBe(false);
+    root.querySelector<HTMLButtonElement>('button.step-kind--scout')!.click();
+    fixture.detectChanges();
+    expect(planner.available()).toEqual([records[2].id, records[2].id]);
+    expect(JSON.parse(window.localStorage.getItem('dqm-forge:dqm4:obtained')!)).toEqual([records[2].name]);
+    planner.setScouting(false);
+    fixture.detectChanges();
+    expect(root.querySelectorAll('.scouting-controls input')).toHaveLength(1);
+  });
+
+  it('reports corrupted Obtained storage and does not overwrite the historical list', () => {
+    const key = 'dqm-forge:dqm4:obtained';
+    window.localStorage.setItem(key, 'not json');
+    const { fixture, planner, root } = createCompletionPlanner('dqm4', monsters, [], monsters[0].id);
+    planner.addAvailable(monsters[0].id);
+    fixture.detectChanges();
+    expect(planner.obtainedError()).toContain('Unable to load your saved Obtained list');
+    expect(root.textContent).toContain('Unable to load your saved Obtained list');
+    expect(window.localStorage.getItem(key)).toBe('not json');
+  });
+
+  it('reports Obtained save failures and retries without duplicating historical names', () => {
+    const key = 'dqm-forge:dqm4:obtained';
+    const { fixture, planner, root } = createCompletionPlanner('dqm4', monsters, [], monsters[0].id);
+    const storage = window.localStorage;
+    const original = storage.setItem.bind(storage);
+    const save = vi.spyOn(storage, 'setItem').mockImplementation((savedKey, value) => {
+      if (savedKey === key) throw new Error('Storage full');
+      original(savedKey, value);
+    });
+    planner.addAvailable(monsters[0].id);
+    fixture.detectChanges();
+    expect(planner.obtainedError()).toContain('Storage full');
+    expect(root.textContent).toContain('Unable to save your Obtained list');
+    save.mockRestore();
+    planner.addAvailable(monsters[0].id);
+    fixture.detectChanges();
+    expect(planner.obtainedError()).toBe('');
+    expect(JSON.parse(storage.getItem(key)!)).toEqual([monsters[0].name]);
+  });
+
+  it('keeps Scout available without consuming synthesis parents and hides alternatives when a parent is missing', () => {
+    const { fixture, planner, root, records } = createScoutAlternativePlanner('dqm4');
+    planner.removeAvailable(1);
+    fixture.detectChanges();
+    expect(root.querySelector('.scout-synthesis')).toBeNull();
+    planner.addAvailable(records[1].id);
+    fixture.detectChanges();
+    expect(root.querySelector('.scout-synthesis')).not.toBeNull();
+    const inventory = [...planner.available()];
+    root.querySelector<HTMLButtonElement>('button.step-kind--scout')!.click();
+    fixture.detectChanges();
+    expect(planner.available()).toEqual([...inventory, records[2].id]);
+    expect(planner.scoutEntries()).toHaveLength(0);
+  });
+
+  it('places Back to top to the left of Scout list and returns to the page top without animation', () => {
+    const { root } = createScoutPlanner('dqm4');
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const top = root.querySelector<HTMLButtonElement>('.back-to-top')!;
+    expect(root.querySelector('.scout-list-button')!.previousElementSibling).toBe(top);
+    top.click();
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
+  });
+
+  it('does not offer scout synthesis using an ingredient suggested for a later synthesis step', () => {
+    const { fixture, planner, root, records } = createScoutAlternativePlanner('dqm4');
+    records[3].breedingPairs = [synthesisRecipe(namedParent(records[2].id), namedParent(records[0].id))];
+    planner.calculate();
+    fixture.detectChanges();
+    expect(planner.scoutEntries()).toHaveLength(1);
+    expect(root.querySelector('.scout-synthesis')).toBeNull();
+    expect(planner.paddockSuggestions().allocated.get(planner.result()![0].steps.at(-1)!)).toEqual([0]);
+  });
+
+  it('reserves separate physical copies for repeated scout alternatives', () => {
+    const { fixture, planner, root, records } = createScoutAlternativePlanner('dqm4');
+    records[3].breedingPairs = [synthesisRecipe(namedParent(records[2].id), namedParent(records[2].id))];
+    planner.calculate();
+    fixture.detectChanges();
+    expect(planner.scoutEntries()).toHaveLength(2);
+    expect(root.querySelectorAll('.scout-synthesis')).toHaveLength(1);
+    planner.addAvailable(records[0].id);
+    planner.addAvailable(records[1].id);
+    fixture.detectChanges();
+    expect(root.querySelectorAll('.scout-synthesis')).toHaveLength(2);
+    const scouts = planner.result()![0].steps.filter(step => step.kind === 'scout');
+    const allocated = scouts.map(step => planner.paddockSuggestions().allocated.get(step)!);
+    expect(allocated).toEqual([[0, 1], [3, 4]]);
+    root.querySelector<HTMLButtonElement>('.scout-synthesis')!.click();
+    fixture.detectChanges();
+    planner.selectedCopies.set(new Set());
+    fixture.detectChanges();
+    expect(planner.completionCopies().map(copy => copy.index)).toEqual([0, 1]);
+    planner.selectedCopies.set(new Set(allocated[1]));
+    planner.confirmCompletion();
+    expect(planner.completionError()).toContain('another suggested synthesis');
+    expect(planner.available()).toEqual([records[0].id, records[1].id, records[4].id, records[0].id, records[1].id]);
+  });
+
+  it('does not spend an owned team target on a scout synthesis suggestion', () => {
+    const { fixture, planner, root, records } = createScoutAlternativePlanner('dqm4');
+    planner.targets.set([records[0].id, records[3].id]);
+    planner.calculate();
+    fixture.detectChanges();
+    expect(planner.result()![0].status).toBe('owned');
+    expect(planner.scoutEntries()).toHaveLength(1);
+    expect(root.querySelector('.scout-synthesis')).toBeNull();
+  });
+
+  it('switches a scout suggestion without consuming inventory or changing other choices and keeps notes in the dialog', () => {
+    const records: ModernMonster[] = monsters.slice(0, 8).map((monster, index) => ({
+      ...monster, type: [1, 2, 1, 2, 3, 4, 5, 6][index],
+      rank: ['B', 'F', 'A', 'G', 'B', 'F', 'G', 'G'][index], breedingPairs: [], acquisition: [],
+    }));
+    records[4].acquisition = ['scout'];
+    records[4].breedingPairs = [{ ...synthesisRecipe(
+      { ...namedParent(null), familyId: 1, rank: 'B' },
+      { ...namedParent(null), familyId: 2, rank: 'B' }), minPlusTotal: 5 }];
+    for (const target of [records[5], records[7]]) {
+      target.breedingPairs = [synthesisRecipe(namedParent(records[4].id), namedParent(records[6].id))];
+    }
+    const inventory = [0, 1, 2, 3, 6, 0, 3, 6].map(index => records[index].id);
+    const { fixture, planner, root, dialog } = createCompletionPlanner('dqm4', records, inventory, records[5].id);
+    planner.targets.set([records[5].id, records[7].id]);
+    planner.allowScouting.set(true);
+    planner.calculate();
+    fixture.detectChanges();
+    const original = planner.result();
+    const scouts = original!.map(plan => plan.steps.find(step => step.kind === 'scout')!);
+    const otherParents = planner.scoutAlternatives().get(scouts[1])!.parents;
+    const saved = window.localStorage.getItem(dqm4Key);
+    expect(root.querySelector('.scout-synthesis')!.closest('.recipe-row')!.querySelector('.step-note')).toBeNull();
+    root.querySelector<HTMLButtonElement>('.scout-switch')!.click();
+    fixture.detectChanges();
+    expect(dialog.textContent).toContain('5');
+    expect(planner.completion()!.mode).toBe('suggest');
+    planner.selectedCopies.set(new Set());
+    fixture.detectChanges();
+    expect(planner.completionCopies().map(copy => copy.index)).toEqual([0, 1, 2, 3]);
+    planner.selectedCopies.set(new Set([2, 1]));
+    fixture.detectChanges();
+    dialog.querySelector<HTMLButtonElement>('.button--primary')!.click();
+    fixture.detectChanges();
+    expect(dialog.open).toBe(false);
+    expect(planner.available()).toEqual(inventory);
+    expect(window.localStorage.getItem(dqm4Key)).toBe(saved);
+    expect(planner.result()).toBe(original);
+    expect(planner.scoutAlternatives().get(scouts[0])!.parents.map(parent => parent.monsterId)).toEqual([records[2].id, records[1].id]);
+    expect(planner.scoutAlternatives().get(scouts[1])!.parents).toEqual(otherParents);
+    const firstCopies = planner.paddockSuggestions().allocated.get(scouts[0])!;
+    const secondCopies = planner.paddockSuggestions().allocated.get(scouts[1])!;
+    expect(firstCopies.some(index => secondCopies.includes(index))).toBe(false);
+    planner.addAvailable(records[6].id);
+    fixture.detectChanges();
+    const refreshedScout = planner.result()![0].steps.find(step => step.kind === 'scout')!;
+    expect(planner.scoutAlternatives().get(refreshedScout)!.parents.map(parent => parent.monsterId)).toEqual([records[2].id, records[1].id]);
+  });
+
+  it('cancels scout synthesis without consuming inventory and rejects confirmation after the source plan changes', () => {
+    const { fixture, planner, root, dialog } = createScoutAlternativePlanner('dqm4');
+    const inventory = [...planner.available()];
+    root.querySelector<HTMLButtonElement>('.scout-synthesis')!.click();
+    fixture.detectChanges();
+    dialog.querySelector<HTMLButtonElement>('.button--secondary')!.click();
+    fixture.detectChanges();
+    expect(planner.available()).toEqual(inventory);
+    root.querySelector<HTMLButtonElement>('.scout-synthesis')!.click();
+    fixture.detectChanges();
+    planner.calculate();
+    planner.confirmCompletion();
+    fixture.detectChanges();
+    expect(planner.completionError()).toContain('paddock or plan changed');
+    expect(planner.available()).toEqual(inventory);
+    expect(dialog.open).toBe(true);
+  });
+
+  it.each(['dqm3', 'dqm4'] as const)('jumps from using summaries to the correct duplicate ingredients and clears highlighting on page clicks for %s', game => {
+    const records: ModernMonster[] = monsters.slice(0, 3).map(monster => ({ ...monster, breedingPairs: [] }));
+    records[2].breedingPairs = [synthesisRecipe(namedParent(records[0].id), namedParent(records[0].id))];
+    const { fixture, planner, root } = createCompletionPlanner(game, records, [records[0].id, records[0].id], records[2].id);
+    const lookup = vi.spyOn(planner.lookup, 'emit');
+    const summaries = root.querySelectorAll<HTMLButtonElement>('.inventory-jump');
+    expect(summaries).toHaveLength(2);
+    expect(summaries[0].textContent).toContain(`${records[0].name} (copy 1)`);
+    expect(summaries[1].textContent).toContain(`${records[0].name} (copy 2)`);
+    summaries[0].click();
+    fixture.detectChanges();
+    expect(root.querySelectorAll('.ingredient-highlight')).toHaveLength(1);
+    expect(root.querySelector('.ingredient-highlight')!.id).toBe(`${game}-ingredient-0-0-0`);
+    expect(root.querySelector('.step-highlighted')).toBeNull();
+    expect(document.activeElement).toBe(root.querySelector('.ingredient-highlight'));
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center', behavior: 'instant' });
+    expect(lookup).not.toHaveBeenCalled();
+    summaries[1].click();
+    fixture.detectChanges();
+    expect(root.querySelectorAll('.ingredient-highlight')).toHaveLength(1);
+    expect(root.querySelector('.ingredient-highlight')!.id).toBe(`${game}-ingredient-0-0-1`);
+    root.querySelector<HTMLElement>('.guide-heading')!.click();
+    fixture.detectChanges();
+    expect(root.querySelector('.ingredient-highlight')).toBeNull();
+    expect(root.querySelector('.step-highlighted')).toBeNull();
+  });
+
+  it('links each scouted copy to its own Scout row within the selected target', () => {
+    const records: ModernMonster[] = monsters.slice(0, 4).map(monster => ({ ...monster, breedingPairs: [], acquisition: [] }));
+    records[0].acquisition = ['scout'];
+    records[1].breedingPairs = [synthesisRecipe(namedParent(records[0].id), namedParent(records[0].id))];
+    records[2].breedingPairs = [synthesisRecipe(namedParent(records[1].id), namedParent(records[0].id))];
+    records[3].breedingPairs = [synthesisRecipe(namedParent(records[0].id), namedParent(records[0].id))];
+    const { fixture, planner, root } = createCompletionPlanner('dqm4', records, [], records[2].id);
+    planner.targets.set([records[2].id, records[3].id]);
+    planner.allowScouting.set(true);
+    planner.calculate();
+    fixture.detectChanges();
+    const summaries = root.querySelectorAll<HTMLButtonElement>('.scout-jump');
+    expect(summaries).toHaveLength(5);
+    summaries[0].click();
+    fixture.detectChanges();
+    expect(planner.activeIngredientHighlight()?.sectionIndex).toBe(0);
+    expect(planner.activeIngredientHighlight()?.parentIndex).toBe(-1);
+    expect(root.querySelector('.ingredient-highlight')!.closest('.recipe-row')!.textContent).toContain('Scout');
+    expect(root.querySelector('.scout-highlighted')).toBeNull();
+    summaries[1].click();
+    fixture.detectChanges();
+    expect(planner.activeIngredientHighlight()?.sectionIndex).toBe(0);
+    expect(planner.activeIngredientHighlight()?.parentIndex).toBe(-2);
+    summaries[2].click();
+    fixture.detectChanges();
+    expect(planner.activeIngredientHighlight()?.sectionIndex).toBe(1);
+    summaries[3].click();
+    fixture.detectChanges();
+    expect(planner.activeIngredientHighlight()?.targetIndex).toBe(1);
+    expect(planner.activeIngredientHighlight()?.sectionIndex).toBe(0);
+    expect(root.querySelectorAll('.ingredient-highlight')).toHaveLength(1);
+    expect(root.querySelector('.step-highlighted')).toBeNull();
+    planner.calculate();
+    fixture.detectChanges();
+    expect(root.querySelector('.ingredient-highlight')).toBeNull();
+  });
+
+  it('expands the guide when an inventory summary ingredient is used beyond the preview', () => {
+    const records: ModernMonster[] = monsters.slice(0, 37).map(monster => ({ ...monster, breedingPairs: [], acquisition: [] }));
+    records[0].acquisition = ['scout'];
+    for (let index = 1; index < 35; index++) {
+      records[index].breedingPairs = [synthesisRecipe(namedParent(records[index - 1].id), namedParent(records[0].id))];
+    }
+    records[35].breedingPairs = [synthesisRecipe(namedParent(records[34].id), namedParent(records[36].id))];
+    const { fixture, planner, root } = createCompletionPlanner('dqm4', records, [records[36].id], records[35].id);
+    planner.allowScouting.set(true);
+    planner.calculate();
+    fixture.detectChanges();
+    expect(root.querySelectorAll('.plan-step')).toHaveLength(30);
+    root.querySelector<HTMLButtonElement>('.inventory-jump')!.click();
+    fixture.detectChanges();
+    expect(planner.expanded().has(0)).toBe(true);
+    expect(root.querySelectorAll('.plan-step')).toHaveLength(35);
+    expect(planner.activeIngredientHighlight()?.sectionIndex).toBe(34);
+    expect(root.querySelector('.ingredient-highlight')!.textContent).toBe(records[36].name);
+  });
+
+  it.each([1, 3])('maps %i owned copies and any scouted copies of the same monster to distinct uses', owned => {
+    const records: ModernMonster[] = monsters.slice(0, 3).map(monster => ({ ...monster, breedingPairs: [], acquisition: [] }));
+    records[0].acquisition = ['scout'];
+    records[1].breedingPairs = [synthesisRecipe(namedParent(records[0].id), namedParent(records[0].id))];
+    records[2].breedingPairs = [synthesisRecipe(namedParent(records[1].id), namedParent(records[0].id))];
+    const { fixture, planner, root } = createCompletionPlanner('dqm4', records, Array(owned).fill(records[0].id), records[2].id);
+    planner.allowScouting.set(true);
+    planner.calculate();
+    fixture.detectChanges();
+    const inventory = root.querySelectorAll<HTMLButtonElement>('.inventory-jump');
+    const scouts = root.querySelectorAll<HTMLButtonElement>('.scout-jump');
+    expect(inventory).toHaveLength(owned);
+    expect(scouts).toHaveLength(3 - owned);
+    const destinations: string[] = [];
+    for (const summary of [...inventory, ...scouts]) {
+      summary.click();
+      fixture.detectChanges();
+      destinations.push(root.querySelector('.ingredient-highlight')!.id);
+    }
+    expect(destinations).toEqual(owned === 3
+      ? ['dqm4-ingredient-0-0-0', 'dqm4-ingredient-0-0-1', 'dqm4-ingredient-0-1-1']
+      : ['dqm4-ingredient-0-0-0', 'dqm4-ingredient-0-0--1', 'dqm4-ingredient-0-1--1']);
+  });
+
+  it('jumps to a remaining scout in an incomplete plan when no synthesis step exists', () => {
+    const records: ModernMonster[] = monsters.slice(0, 3).map(monster => ({ ...monster, breedingPairs: [], acquisition: [] }));
+    records[0].acquisition = ['scout'];
+    records[2].breedingPairs = [synthesisRecipe(namedParent(records[0].id), namedParent(records[1].id))];
+    const { fixture, planner, root } = createCompletionPlanner('dqm4', records, [], records[2].id);
+    planner.allowScouting.set(true);
+    planner.calculate();
+    fixture.detectChanges();
+    root.querySelector<HTMLButtonElement>('.scout-jump')!.click();
+    fixture.detectChanges();
+    expect(planner.activeIngredientHighlight()?.sectionIndex).toBe(-1);
+    expect(root.querySelector('.ingredient-highlight')!.textContent).toBe(records[0].name);
   });
 
   it.each(['dqm3', 'dqm4'] as const)('submits only checked scout copies and refreshes remaining duplicate requirements for %s', game => {
@@ -90,7 +488,8 @@ describe('saved paddocks', () => {
     expect(planner.available()).toEqual([records[1].id, records[0].id]);
     expect(planner.scoutEntries()).toHaveLength(1);
     expect(calculate).toHaveBeenCalledTimes(1);
-    expect(save).toHaveBeenCalledTimes(1);
+    expect(save.mock.calls.filter(([key]) => key === `dqm-forge:${game}:paddock`)).toHaveLength(1);
+    expect(save.mock.calls.filter(([key]) => key === `dqm-forge:${game}:obtained`)).toHaveLength(1);
     expect(JSON.parse(window.localStorage.getItem(`dqm-forge:${game}:paddock`)!)).toEqual(planner.available());
     expect(scoutDialog.open).toBe(false);
     openScouts();
@@ -533,7 +932,7 @@ describe('saved paddocks', () => {
     expect(planner.result()![0].status).toBe('owned');
   });
 
-  it('rejects a suggested pair needed by an earlier target instead of silently retaining a different pair', () => {
+  it('hides conflicting switches and rejects ingredients reserved for an earlier target', () => {
     const records: ModernMonster[] = monsters.slice(0, 6).map((monster, i) => ({
       ...monster, type: [1, 2, 1, 2, 3, 4][i], rank: ['B', 'F', 'A', 'G', 'A', 'S'][i], breedingPairs: [],
     }));
@@ -546,11 +945,17 @@ describe('saved paddocks', () => {
     planner.calculate();
     fixture.detectChanges();
     const original = planner.result();
-    root.querySelector<HTMLButtonElement>('.switch-synthesis')!.click();
+    expect(root.querySelector('.switch-synthesis')).toBeNull();
+    root.querySelectorAll<HTMLButtonElement>('.synthesize-step')[1].click();
+    fixture.detectChanges();
+    planner.selectedCopies.set(new Set());
+    fixture.detectChanges();
+    expect(planner.completionCopies().map(copy => copy.index)).toEqual([1, 2]);
     fixture.detectChanges();
     planner.selectedCopies.set(new Set([0, 1]));
     fixture.detectChanges();
-    dialog.querySelector<HTMLButtonElement>('.button--primary')!.click();
+    expect(dialog.querySelector<HTMLButtonElement>('.button--primary')!.disabled).toBe(true);
+    planner.confirmCompletion();
     fixture.detectChanges();
     expect(planner.completionError()).toContain('earlier step or target');
     expect(planner.result()).toBe(original);
