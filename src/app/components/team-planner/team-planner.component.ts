@@ -5,12 +5,13 @@ import { dwm2Monsters, getMonster, monsterTypes } from '../../dwm2';
 import { BreedingGuide, planBreedingGuide } from './team-planner';
 import { SearchableSelectComponent } from '../searchable-select/searchable-select.component';
 import { loadPaddock, savePaddock } from '../../shared/paddock-storage';
+import { PlannerCurtainsDirective } from './planner-curtains.directive';
 
 @Component({
   selector: 'app-team-planner',
-  imports: [FormsModule, SearchableSelectComponent],
+  imports: [FormsModule, SearchableSelectComponent, PlannerCurtainsDirective],
   templateUrl: './team-planner.component.html',
-  styleUrl: './team-planner.component.scss',
+  styleUrls: ['./team-planner.component.scss', './planner-curtains.scss'],
 })
 export class TeamPlannerComponent implements OnInit {
   private readonly document = inject(DOCUMENT);
@@ -38,24 +39,35 @@ export class TeamPlannerComponent implements OnInit {
     return !monsterTypes.includes(name) && !!getMonster(name);
   }
 
-  addAvailable(): void {
-    if (!this.available) return;
-    this.availableMonsters.push(this.available);
+  addAvailable(name = this.available): void {
+    if (!name) return;
+    if (!this.isMonster(name)) {
+      this.error = 'Select a valid monster from the list.';
+      return;
+    }
+    this.error = '';
+    this.availableMonsters.push(name);
     this.available = '';
-    this.result = undefined;
+    if (this.result) this.calculate();
     this.saveAvailable();
   }
 
-  addTarget(): void {
-    if (!this.target || this.targetMonsters.length >= 3 || this.targetMonsters.includes(this.target)) return;
-    this.targetMonsters.push(this.target);
+  addTarget(name = this.target): void {
+    if (!name) return;
+    if (!this.isMonster(name)) {
+      this.error = 'Select a valid monster from the list.';
+      return;
+    }
+    this.error = '';
     this.target = '';
+    if (this.targetMonsters.length >= 3 || this.targetMonsters.includes(name)) return;
+    this.targetMonsters.push(name);
     this.result = undefined;
   }
 
   removeAvailable(index: number): void {
     this.availableMonsters.splice(index, 1);
-    this.result = undefined;
+    if (this.result) this.calculate();
     this.saveAvailable();
   }
 

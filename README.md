@@ -8,7 +8,7 @@ a dark theme whose colors are CSS custom properties defined in
 below it groups that game's pages into **Resources** and **Tools**:
 
 - **The Dark Prince (DQM3):** Monsters, Skills, Traits, and Talents resources;
-  max-stat calculator and recorded synthesis paths.
+  max-stat calculator, recorded synthesis paths, and team planner.
 - **Dragon Warrior Monsters 2 (DWM2):** Monsters and Skills resources; breeding
   paths and team planner.
 - **Dragon Warrior Monsters (DWM):** Monsters and Skills resources.
@@ -31,7 +31,12 @@ uses `++` for +200, `+` for +100, and `−` for −100 to the stat cap.
 DWM and DQM4 data, and the DQM3 talent, trait, and skill catalogs, are loaded
 as local application chunks when selected. The
 interface uses in-page navigation and retains selections when switching tools.
+The modern team planners load when first opened and retain their state afterward.
 Existing DWM2 fragment links continue to open the corresponding tool.
+Scrollbar tracks are hidden throughout the app; mouse-wheel, touch, and keyboard
+scrolling remain available.
+Page-edge overscroll and sideways page scrolling are disabled. Tables and other
+inner scroll areas retain their normal scrolling.
 
 Long dropdowns use searchable controls: type any part of a monster, talent,
 personality, or attribute name, use the arrow keys to move through matching
@@ -86,14 +91,20 @@ See the [family bonus worked example](https://gamewith.ai/dragon-quest-monsters-
 [plus value limits](https://meowdb.com/db/dragon-quest-monsters-withered-world/mechanics/plus-values),
 and [personality table](https://meowdb.com/db/dragon-quest-monsters-withered-world/mechanics/personalities).
 
-The DQM4 team planner turns the monsters you have into a step-by-step plan for
-up to three targets. It chooses recipes and family ingredients with the fewest
-estimated scouts and syntheses, uses your monsters first, and (with
-**Allow scouting** on) scouts ingredients that have recorded field locations;
-the target itself is synthesized when possible. Family ingredients must match
-the recorded rank exactly, which is stricter than the DQM3 "at least one
-parent" rule but always valid. Grandparent recipes add a synthesis of the two
-grandparents whose offspring (any species) becomes a parent. Pairs that also
+The DQM3 and DQM4 team planners turn the monsters you have into a step-by-step plan for
+up to eight targets. They choose recipes and family ingredients with the fewest
+estimated scouts and syntheses, use your monsters first, and (with
+**Allow scouting** on) scout ingredients that have recorded field locations;
+the target itself is synthesized when possible. In DQM4 recipes listing the same
+rank for both families, only one parent must qualify; the other may be any rank
+from G to X in its required family. B requirements accept B, A, S, or X; lower
+rank requirements need an exact-rank parent, not a higher-rank substitute.
+When a higher-rank parent fills a B requirement, the step suggests a recorded
+rank-B monster to scout or synthesize instead, to conserve the higher-rank monster.
+DQM3 recipes honor their recorded one-parent or both-parent rank requirement.
+Four-grandparent recipes list all four required monsters together in the final
+step. Pair them in any order and then synthesize their offspring; the intermediate
+species do not matter. Pairs that also
 match a more specific recipe for another monster are avoided when possible and
 otherwise flagged. Completed and already-owned targets reserve their monsters
 for later targets; incomplete plans reserve nothing. Each numbered step groups
@@ -109,10 +120,44 @@ consume inventory needed by later targets. The planner also flags selected
 family substitutions that are overridden by a more specific recipe.
 Each numbered breeding step is headed by its resulting monster.
 
-Both team planners save their paddock automatically in this browser's local
+All team planners save their paddock automatically in this browser's local
 storage, separately for each game. Add duplicates separately and remove
 monsters as your inventory changes. Targets and generated plans are not saved.
+Large paddocks use a height-limited, keyboard-accessible scroll area so the monster
+list does not keep pushing **Create team plan** farther down the page.
+On desktop, creating a plan collapses the paddock and targets into left and right
+edge tabs. Open either tab to slide out its editable drawer; close it with its
+close button, the same tab, **Escape**, or a click outside the drawer. The guide stays in the center and
+**Create team plan** remains accessible. Narrow screens keep the stacked layout.
 Clearing browser site data removes the saved paddocks.
+Select a monster from the dropdown to add it immediately to the paddock or
+targets, or type part of its name and press **Enter** to confirm the highlighted
+match (the first result by default). Arrow keys change the highlighted option.
+If the dropdown has no matches, **Enter** does not add anything.
+Confirmed selections clear the entry so you can immediately enter another monster.
+The **+ Add** buttons remain available. Once you create a plan, adding or
+removing paddock monsters automatically recalculates it, removing scouts and
+breeding/synthesis steps that are no longer needed. Duplicate requirements and
+target reservations still apply; inventory changes may also change the chosen route.
+In DQM3 and DQM4, **Scout** adds one copy directly to the paddock and updates the
+guide. Each synthesis step has a **Synthesize** button, disabled until the
+paddock contains a recipe-valid set of ingredients, including duplicate copies.
+Its confirmation
+dialog lets you check individual paddock copies, including alternative monsters
+that satisfy that step's recipe; unrelated paddock monsters are not listed.
+The suggested ingredients appear checked at the top. Uncheck a copy to reveal
+alternatives compatible with the remaining selections; a fully selected set
+hides unchecked options again.
+Cancel and Confirm stay in a fixed footer while the ingredient list scrolls.
+Confirm only after completing the synthesis in-game.
+The app checks the ingredients and recipe overrides, removes just the selected
+copies, adds the result, saves the paddock, and updates the remaining steps.
+For four-grandparent recipes, select the four original grandparents, not their
+intermediate offspring. Cancel leaves the paddock unchanged.
+When multiple different paddock pairs satisfy a step, **Switch Synthesis** lets
+you choose its suggested ingredients. Applying a pair updates the guide and
+resource usage without consuming monsters. The choice is retained while the
+ingredients remain available; earlier steps and target reservations still apply.
 
 The [DWM2 monster dataset](src/app/data/dwm2-monsters.json) was exported from
 the backend seed store. The [Dark Prince max-stat dataset](src/app/data/monsters.json)

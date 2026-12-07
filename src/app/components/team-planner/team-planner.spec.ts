@@ -44,6 +44,40 @@ describe('team breeding guide', () => {
     ]);
   });
 
+  it('refreshes an existing breeding guide as ingredients and intermediate results enter the paddock', () => {
+    const fixture = TestBed.createComponent(TeamPlannerComponent);
+    fixture.detectChanges();
+    const planner = fixture.componentInstance;
+    planner.availableMonsters = [];
+    planner.direct = true;
+    const enterMonster = (inputId: string, name: string) => {
+      const input = fixture.nativeElement.querySelector(`#${inputId}`) as HTMLInputElement;
+      input.value = name;
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+      fixture.detectChanges();
+    };
+    const addAvailable = (name: string) => enterMonster('team-available', name);
+    enterMonster('team-target', 'MetalKing');
+    fixture.nativeElement.querySelector('.button--primary').click();
+    fixture.detectChanges();
+    expect(planner.result!.targets[0].canBreed).toBe(false);
+    addAvailable('Slime');
+    addAvailable('Slime');
+    addAvailable('MetalDrak');
+    expect(planner.result!.targets[0].canBreed).toBe(true);
+    expect(planner.result!.targets[0].steps.map(step => step.offspringMonster)).toEqual(['KingSlime', 'MetalKing']);
+    addAvailable('KingSlime');
+    expect(planner.result!.targets[0].steps.map(step => step.offspringMonster)).toEqual(['MetalKing']);
+    addAvailable('MetalKing');
+    expect(planner.result!.targets[0].steps).toEqual([]);
+    fixture.nativeElement.querySelector('[aria-label="Remove available MetalKing"]').click();
+    fixture.detectChanges();
+    expect(planner.result!.targets[0].steps.map(step => step.offspringMonster)).toEqual(['MetalKing']);
+    expect(fixture.nativeElement.querySelectorAll('.plan-step').length).toBe(1);
+  });
+
   it('displays each breeding result in its own numbered section', () => {
     const fixture = TestBed.createComponent(TeamPlannerComponent);
     fixture.componentInstance.result = planBreedingGuide(['Slime', 'Slime', 'MetalDrak'], ['MetalKing'], true);

@@ -1,3 +1,4 @@
 <label [for]="inputId()">{{ label() }}</label>
 <app-searchable-select [options]="options()" [inputId]="inputId()" [placeholder]="placeholder()"
-  [disabled]="disabled()" [emptyValue]="null" [(value)]="value" />
+  [disabled]="disabled()" [emptyValue]="null" [(value)]="value"
+  [clearOnSelect]="clearOnSelect()" (selected)="selected.emit($event)" />

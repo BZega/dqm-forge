@@ -13,7 +13,7 @@ main { flex: 1; outline: none; }
 .game-selector label { color: var(--muted); font-size: .64rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .game-selector select { min-height: 36px; max-width: 250px; padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-2); color: var(--heading); font-size: .8rem; cursor: pointer; }
 .site-nav { border-top: 1px solid var(--border); }
-.nav-inner { display: flex; gap: 6px 22px; overflow-x: auto; scrollbar-width: thin; }
+.nav-inner { display: flex; gap: 6px 22px; overflow-x: auto; }
 .nav-group { display: flex; flex-shrink: 0; align-items: center; gap: 2px; }
 .nav-group + .nav-group { padding-left: 22px; border-left: 1px solid var(--border); }
 .nav-group-label { padding-right: 8px; color: var(--subtle); font-size: .58rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }

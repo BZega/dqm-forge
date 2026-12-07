@@ -14,6 +14,8 @@
 .chips li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 7px 5px 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); color: var(--text); font-size: .73rem; font-weight: 700; }
 .chips button { display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 5px; background: var(--surface-3); color: var(--muted); font-size: .95rem; }
 .chips button:hover { color: var(--heading); }
+.paddock-scroll { max-height: min(16rem, 30vh); margin-top: 15px; overflow-y: auto; overscroll-behavior: contain; }
+.paddock-scroll .chips { margin: 0; padding: 5px; }
 .target-number { color: var(--accent); }
 .selection-hint { margin: 15px 0 0; color: var(--subtle); font-size: .73rem; }
 .plan-actions { display: flex; align-items: stretch; justify-content: space-between; gap: 16px; margin-top: 20px; }

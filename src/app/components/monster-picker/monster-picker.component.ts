@@ -1,4 +1,4 @@
-import { Component, computed, input, model } from '@angular/core';
+import { Component, computed, input, model, output } from '@angular/core';
 import { SearchableSelectComponent, SearchOption } from '../searchable-select/searchable-select.component';
 
 export interface PickableMonster {
@@ -19,6 +19,8 @@ export class MonsterPickerComponent {
   readonly placeholder = input('Type a monster name...');
   readonly disabled = input(false);
   readonly value = model<number | null>(null);
+  readonly clearOnSelect = input(false);
+  readonly selected = output<number | null>();
 
   readonly options = computed<SearchOption<number | null>[]>(() => [
     { value: null, label: '' },

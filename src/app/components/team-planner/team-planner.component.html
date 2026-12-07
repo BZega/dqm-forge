@@ -1,33 +1,51 @@
-<section class="surface surface-pad" aria-labelledby="team-setup-heading">
+<section appPlannerCurtains #curtains="plannerCurtains" class="surface surface-pad" aria-labelledby="team-setup-heading">
   <div class="surface-header">
     <div><h3 id="team-setup-heading">Build your breeding plan</h3><p>Add your available monsters and up to three targets. Targets are planned in order.</p></div>
     <span class="tag">UP TO 3 TARGETS</span>
   </div>
+  <div class="curtain-tabs">
+    <button #paddockTab type="button" class="curtain-tab curtain-tab--left" aria-controls="team-paddock-curtain"
+      [class.curtain-tab--open]="curtains.open() === 'paddock'"
+      [attr.aria-expanded]="curtains.open() === 'paddock'" (click)="curtains.toggle('paddock', paddockTab, paddockPanel)">Paddock</button>
+    <button #targetsTab type="button" class="curtain-tab curtain-tab--right" aria-controls="team-targets-curtain"
+      [class.curtain-tab--open]="curtains.open() === 'targets'"
+      [attr.aria-expanded]="curtains.open() === 'targets'" (click)="curtains.toggle('targets', targetsTab, targetsPanel)">Targets</button>
+  </div>
   <div class="team-grid">
-    <div class="selection-card">
-      <div class="selection-heading"><span class="selection-icon">01</span><div><h4>Your paddock</h4><p>Add duplicates separately. Saved on this device.</p></div><span class="selection-count">{{ availableMonsters.length }}</span></div>
+    <div #paddockPanel id="team-paddock-curtain" class="selection-card curtain-panel--left" tabindex="-1"
+      [class.curtain-open]="curtains.open() === 'paddock'"
+      [attr.inert]="curtains.isLayout() && curtains.open() !== 'paddock' ? '' : null">
+      <div class="selection-heading"><span class="selection-icon">01</span><div><h4>Your paddock</h4><p>Add duplicates separately. Saved on this device.</p></div><span class="selection-count">{{ availableMonsters.length }}</span>
+        <button class="curtain-close" type="button" aria-label="Close paddock" (click)="curtains.close()">&#215;</button></div>
       <div class="field"><label for="team-available">AVAILABLE MONSTER</label>
         <div class="add-row">
-          <app-searchable-select inputId="team-available" [options]="monsterOptions" [emptyValue]="''" [(value)]="available" />
+          <app-searchable-select inputId="team-available" [options]="monsterOptions" [emptyValue]="''" [(value)]="available"
+            [clearOnSelect]="true" (selected)="addAvailable($event)" />
           <button class="button button--secondary" type="button" (click)="addAvailable()" [disabled]="!available" aria-label="Add available monster">+ Add</button>
         </div>
       </div>
       @if (availableMonsters.length) {
-        <ul class="chips">
-          @for (name of availableMonsters; track $index; let i = $index) {
-            <li>{{ name }} <button type="button" (click)="removeAvailable(i)" [attr.aria-label]="'Remove available ' + name">&#215;</button></li>
-          }
-        </ul>
+        <div class="paddock-scroll" role="region" aria-label="Paddock monsters" tabindex="0">
+          <ul class="chips">
+            @for (name of availableMonsters; track $index; let i = $index) {
+              <li>{{ name }} <button type="button" (click)="removeAvailable(i)" [attr.aria-label]="'Remove available ' + name">&#215;</button></li>
+            }
+          </ul>
+        </div>
       } @else { <p class="selection-hint">Your available monsters will appear here.</p> }
       @if (paddockError) { <p class="alert" role="alert">{{ paddockError }}</p> }
     </div>
 
-    <div class="selection-card">
-      <div class="selection-heading"><span class="selection-icon">02</span><div><h4>Your targets</h4><p>Choose the monsters you want.</p></div><span class="selection-count">{{ targetMonsters.length }}/3</span></div>
+    <div #targetsPanel id="team-targets-curtain" class="selection-card curtain-panel--right" tabindex="-1"
+      [class.curtain-open]="curtains.open() === 'targets'"
+      [attr.inert]="curtains.isLayout() && curtains.open() !== 'targets' ? '' : null">
+      <div class="selection-heading"><span class="selection-icon">02</span><div><h4>Your targets</h4><p>Choose the monsters you want.</p></div><span class="selection-count">{{ targetMonsters.length }}/3</span>
+        <button class="curtain-close" type="button" aria-label="Close targets" (click)="curtains.close()">&#215;</button></div>
       <div class="field"><label for="team-target">TARGET MONSTER</label>
         <div class="add-row">
           <app-searchable-select inputId="team-target" [options]="monsterOptions" [emptyValue]="''"
-            [(value)]="target" [disabled]="targetMonsters.length >= 3" />
+            [(value)]="target" [disabled]="targetMonsters.length >= 3"
+            [clearOnSelect]="true" (selected)="addTarget($event)" />
           <button class="button button--secondary" type="button" (click)="addTarget()" [disabled]="!target || targetMonsters.length >= 3 || targetMonsters.includes(target)" aria-label="Add target monster">+ Add</button>
         </div>
       </div>
@@ -45,14 +63,14 @@
       <input type="checkbox" [(ngModel)]="direct" (ngModelChange)="result = undefined">
       <span><strong>Direct recipes only</strong><small>Use exact names instead of family types.</small></span>
     </label>
-    <button class="button button--primary" type="button" (click)="calculate()">Create team plan <span aria-hidden="true">&rarr;</span></button>
+    <button class="button button--primary" type="button" (click)="calculate(); curtains.activate(!!result, 'team-results-heading')">Create team plan <span aria-hidden="true">&rarr;</span></button>
   </div>
   @if (error) { <p class="alert" role="alert">{{ error }}</p> }
 </section>
 
 @if (result; as guide) {
   <section class="guide-section" aria-labelledby="team-results-heading">
-    <div class="guide-heading"><div><p class="overline">YOUR BREEDING GUIDE</p><h3 id="team-results-heading">The plan, step by step</h3></div><span class="tag">{{ guide.mode === 'Direct' ? 'DIRECT' : 'FAMILY-AWARE' }}</span></div>
+    <div class="guide-heading"><div><p class="overline">YOUR BREEDING GUIDE</p><h3 id="team-results-heading" tabindex="-1">The plan, step by step</h3></div><span class="tag">{{ guide.mode === 'Direct' ? 'DIRECT' : 'FAMILY-AWARE' }}</span></div>
     @for (warning of guide.warnings; track $index) { <p class="alert" role="alert">{{ warning }}</p> }
     @for (plan of guide.targets; track $index; let targetIndex = $index) {
       <article class="surface surface-pad plan-card">

@@ -23,7 +23,7 @@ import { ResourceKind, ResourceLink } from './shared/resource';
 
 type GameId = 'dqm3' | 'dwm2' | 'dwm1' | 'dqm4';
 type ViewGroup = 'Resources' | 'Tools';
-type ViewId = 'dark-prince-library' | 'dqm3-skills' | 'dqm3-traits' | 'dqm3-talents' | 'monster-finder' | 'dark-prince-path' |
+type ViewId = 'dark-prince-library' | 'dqm3-skills' | 'dqm3-traits' | 'dqm3-talents' | 'monster-finder' | 'dark-prince-path' | 'dqm3-team' |
   'dwm2-lookup' | 'dwm2-skills' | 'breeding-plan' | 'team-plan' | 'dwm-lookup' | 'dwm-skills' |
   'dqm4-lookup' | 'dqm4-skills' | 'dqm4-traits' | 'dqm4-talents' | 'dqm4-personalities' | 'dqm4-max-stats' | 'dqm4-paths' | 'dqm4-team';
 
@@ -82,6 +82,7 @@ export class AppComponent implements OnInit {
     { id: 'dqm3-talents', game: 'dqm3', group: 'Resources', label: 'Talents', description: 'See the skills and traits each talent unlocks, in talent-point order.' },
     { id: 'monster-finder', game: 'dqm3', group: 'Tools', label: 'Max stats', description: 'Explore base stats and see how your breeding choices shape their potential.' },
     { id: 'dark-prince-path', game: 'dqm3', group: 'Tools', label: 'Synthesis paths', description: 'Find a route between two monsters, every recipe for a target, or everything a monster can lead to.' },
+    { id: 'dqm3-team', game: 'dqm3', group: 'Tools', label: 'Team planner', description: 'Turn the monsters you have into a step-by-step synthesis plan for up to eight targets.' },
     { id: 'dwm2-lookup', game: 'dwm2', group: 'Resources', label: 'Monsters', description: 'Filter by family and breeding availability, and search by monster or skill.' },
     { id: 'dwm2-skills', game: 'dwm2', group: 'Resources', label: 'Skills', description: 'See which monsters learn each skill.' },
     { id: 'breeding-plan', game: 'dwm2', group: 'Tools', label: 'Breeding paths', description: 'Trace a path, find a recipe, or discover where one monster can lead.' },
@@ -95,9 +96,9 @@ export class AppComponent implements OnInit {
     { id: 'dqm4-personalities', game: 'dqm4', group: 'Resources', label: 'Personalities', description: 'Compare how each personality raises or lowers stat caps.' },
     { id: 'dqm4-max-stats', game: 'dqm4', group: 'Tools', label: 'Max stats', description: 'Estimate stat caps using ancestry, plus value, size, and personality.' },
     { id: 'dqm4-paths', game: 'dqm4', group: 'Tools', label: 'Synthesis paths', description: 'Find a route between two monsters, every recipe for a target, or everything a monster can lead to.' },
-    { id: 'dqm4-team', game: 'dqm4', group: 'Tools', label: 'Team planner', description: 'Turn the monsters you have into a step-by-step synthesis plan for up to three targets.' },
+    { id: 'dqm4-team', game: 'dqm4', group: 'Tools', label: 'Team planner', description: 'Turn the monsters you have into a step-by-step synthesis plan for up to eight targets.' },
   ];
-  private readonly dqm3DataViews: ViewId[] = ['dark-prince-library', 'dqm3-skills', 'dqm3-traits', 'dqm3-talents'];
+  private readonly dqm3DataViews: ViewId[] = ['dark-prince-library', 'dqm3-skills', 'dqm3-traits', 'dqm3-talents', 'dqm3-team'];
   activeView: ViewId = this.viewFromHash();
   game: GameId = this.views.find(view => view.id === this.activeView)!.game;
   dwmMonsters: Dwm2Monster[] | undefined;

@@ -115,4 +115,32 @@ describe('SearchableSelectComponent', () => {
     expect(fixture.componentInstance.value()).toBe(1);
     expect(input.value).toBe('King Slime');
   });
+
+  it('clears the visible text and value when confirming a partial search in planner mode', () => {
+    fixture.componentRef.setInput('clearOnSelect', true);
+    const selections: (string | number | null)[] = [];
+    fixture.componentInstance.selected.subscribe(value => selections.push(value));
+    fixture.detectChanges();
+    type('king sli');
+    key('Enter');
+    expect(selections).toEqual([1]);
+    expect(fixture.componentInstance.value()).toBeNull();
+    expect(input.value).toBe('');
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    key('Enter');
+    expect(selections).toEqual([1]);
+    type('king slime typo');
+    key('Enter');
+    expect(selections).toEqual([1]);
+    type('KING SLIME');
+    key('Enter');
+    expect(selections).toEqual([1, 1]);
+    expect(input.value).toBe('');
+    type('bubble');
+    fixture.nativeElement.querySelector('[role="option"]').click();
+    fixture.detectChanges();
+    expect(selections).toEqual([1, 1, 2]);
+    expect(fixture.componentInstance.value()).toBeNull();
+    expect(input.value).toBe('');
+  });
 });

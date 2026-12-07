@@ -1,33 +1,51 @@
-<section class="surface surface-pad" [attr.aria-labelledby]="game() + '-planner-heading'">
+<section appPlannerCurtains #curtains="plannerCurtains" class="surface surface-pad" [attr.aria-labelledby]="game() + '-planner-heading'">
   <div class="surface-header">
-    <div><h3 [id]="game() + '-planner-heading'">Build your team plan</h3><p>Add the monsters you have and up to three targets. Targets are planned in order.</p></div>
-    <span class="tag">UP TO 3 TARGETS</span>
+    <div><h3 [id]="game() + '-planner-heading'">Build your team plan</h3><p>Add the monsters you have and up to {{ maxTargets }} targets. Targets are planned in order.</p></div>
+    <span class="tag">UP TO {{ maxTargets }} TARGETS</span>
+  </div>
+  <div class="curtain-tabs">
+    <button #paddockTab type="button" class="curtain-tab curtain-tab--left" [attr.aria-controls]="game() + '-paddock-curtain'"
+      [class.curtain-tab--open]="curtains.open() === 'paddock'"
+      [attr.aria-expanded]="curtains.open() === 'paddock'" (click)="curtains.toggle('paddock', paddockTab, paddockPanel)">Paddock</button>
+    <button #targetsTab type="button" class="curtain-tab curtain-tab--right" [attr.aria-controls]="game() + '-targets-curtain'"
+      [class.curtain-tab--open]="curtains.open() === 'targets'"
+      [attr.aria-expanded]="curtains.open() === 'targets'" (click)="curtains.toggle('targets', targetsTab, targetsPanel)">Targets</button>
   </div>
   <div class="team-grid">
-    <div class="selection-card">
-      <div class="selection-heading"><span class="selection-icon">01</span><div><h4>Your paddock</h4><p>Add duplicates separately. Saved on this device.</p></div><span class="selection-count">{{ available().length }}</span></div>
+    <div #paddockPanel [id]="game() + '-paddock-curtain'" class="selection-card curtain-panel--left" tabindex="-1"
+      [class.curtain-open]="curtains.open() === 'paddock'"
+      [attr.inert]="curtains.isLayout() && curtains.open() !== 'paddock' ? '' : null">
+      <div class="selection-heading"><span class="selection-icon">01</span><div><h4>Your paddock</h4><p>Add duplicates separately. Saved on this device.</p></div><span class="selection-count">{{ available().length }}</span>
+        <button class="curtain-close" type="button" aria-label="Close paddock" (click)="curtains.close()">&#215;</button></div>
       <div class="add-row">
         <app-monster-picker [monsters]="monsters()" [inputId]="game() + '-planner-available'" label="Monster you have"
-          [value]="pendingAvailable()" (valueChange)="pendingAvailable.set($event)" />
+          [value]="pendingAvailable()" (valueChange)="pendingAvailable.set($event)"
+          [clearOnSelect]="true" (selected)="addAvailable($event)" />
         <button class="button button--secondary" type="button" (click)="addAvailable()" [disabled]="pendingAvailable() === null" aria-label="Add monster you have">+ Add</button>
       </div>
       @if (available().length) {
-        <ul class="chips">
-          @for (id of available(); track $index; let i = $index) {
-            <li>{{ name(id) }} <button type="button" (click)="removeAvailable(i)" [attr.aria-label]="'Remove ' + name(id)">&#215;</button></li>
-          }
-        </ul>
+        <div class="paddock-scroll" role="region" aria-label="Paddock monsters" tabindex="0">
+          <ul class="chips">
+            @for (id of available(); track $index; let i = $index) {
+              <li>{{ name(id) }} <button type="button" (click)="removeAvailable(i)" [attr.aria-label]="'Remove ' + name(id)">&#215;</button></li>
+            }
+          </ul>
+        </div>
       } @else { <p class="selection-hint">Monsters you add will appear here.</p> }
       @if (paddockError()) { <p class="alert" role="alert">{{ paddockError() }}</p> }
     </div>
 
-    <div class="selection-card">
-      <div class="selection-heading"><span class="selection-icon">02</span><div><h4>Your targets</h4><p>The monsters you want on your team.</p></div><span class="selection-count">{{ targets().length }}/3</span></div>
+    <div #targetsPanel [id]="game() + '-targets-curtain'" class="selection-card curtain-panel--right" tabindex="-1"
+      [class.curtain-open]="curtains.open() === 'targets'"
+      [attr.inert]="curtains.isLayout() && curtains.open() !== 'targets' ? '' : null">
+      <div class="selection-heading"><span class="selection-icon">02</span><div><h4>Your targets</h4><p>The monsters you want on your team.</p></div><span class="selection-count">{{ targets().length }}/{{ maxTargets }}</span>
+        <button class="curtain-close" type="button" aria-label="Close targets" (click)="curtains.close()">&#215;</button></div>
       <div class="add-row">
         <app-monster-picker [monsters]="monsters()" [inputId]="game() + '-planner-target'" label="Target monster"
-          [disabled]="targets().length >= 3" [value]="pendingTarget()" (valueChange)="pendingTarget.set($event)" />
+          [disabled]="targets().length >= maxTargets" [value]="pendingTarget()" (valueChange)="pendingTarget.set($event)"
+          [clearOnSelect]="true" (selected)="addTarget($event)" />
         <button class="button button--secondary" type="button" (click)="addTarget()" aria-label="Add target monster"
-          [disabled]="pendingTarget() === null || targets().length >= 3 || targets().includes(pendingTarget()!)">+ Add</button>
+          [disabled]="pendingTarget() === null || targets().length >= maxTargets || targets().includes(pendingTarget()!)">+ Add</button>
       </div>
       @if (targets().length) {
         <ol class="chips">
@@ -43,14 +61,14 @@
       <input type="checkbox" [ngModel]="allowScouting()" (ngModelChange)="setScouting($event)">
       <span><strong>Allow scouting</strong><small>Ingredients that can be scouted in the field are scouted instead of synthesized.</small></span>
     </label>
-    <button class="button button--primary" type="button" (click)="calculate()">Create team plan <span aria-hidden="true">&rarr;</span></button>
+    <button class="button button--primary" type="button" (click)="calculate(); curtains.activate(!!result(), game() + '-plan-results-heading')">Create team plan <span aria-hidden="true">&rarr;</span></button>
   </div>
   @if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
 </section>
 
 @if (result(); as plans) {
   <section class="guide-section" [attr.aria-labelledby]="game() + '-plan-results-heading'">
-    <div class="guide-heading"><div><p class="overline">YOUR SYNTHESIS GUIDE</p><h3 [id]="game() + '-plan-results-heading'">The plan, step by step</h3></div>
+    <div class="guide-heading"><div><p class="overline">YOUR SYNTHESIS GUIDE</p><h3 [id]="game() + '-plan-results-heading'" tabindex="-1">The plan, step by step</h3></div>
       <span class="tag">{{ allowScouting() ? 'SCOUTING ON' : 'SCOUTING OFF' }}</span></div>
     @for (plan of plans; track $index; let targetIndex = $index) {
       <article class="surface surface-pad plan-card">
@@ -82,18 +100,36 @@
             @for (section of visibleSections(grouped.sections, targetIndex); track $index; let i = $index) {
               <li class="plan-step">
                 <h5 class="plan-step-heading"><span class="recipe-number">{{ i + 1 }}</span>
-                  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: section.result }" /></h5>
+                  <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: section.result }" />
+                  @if (section.synthesis; as step) {
+                    @if ((stepPairs().get(step)?.length ?? 0) > 1) {
+                      <button #switchButton class="button button--secondary switch-synthesis" type="button"
+                        aria-haspopup="dialog" [attr.aria-controls]="game() + '-complete-dialog'"
+                        [attr.aria-label]="'Switch synthesis for ' + step.result.label"
+                        (click)="openCompletion(step, switchButton, 'suggest')">Switch Synthesis</button>
+                    }
+                  }
+                </h5>
                 <ul class="recipe-list">
                   @for (scout of section.scouts; track $index) {
-                    <li class="recipe-row"><span class="step-kind step-kind--scout">Scout</span>
+                    <li class="recipe-row"><button class="step-kind step-kind--scout" type="button"
+                      [attr.aria-label]="'Scout ' + scout.result.label" (click)="addScoutedMonster(scout)">Scout</button>
                       <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: scout.result }" /></li>
                   }
                   @if (section.synthesis; as step) {
                     <li class="recipe-row">
-                      <span class="step-kind">Synthesize</span>
-                      <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.parents[0] }" />
-                      <span class="arrow">+</span>
-                      <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.parents[1] }" />
+                      @if (step.result.monsterId !== null) {
+                        <button #synthesizeButton class="step-kind synthesize-step" type="button" aria-haspopup="dialog"
+                          [attr.aria-controls]="game() + '-complete-dialog'" [attr.aria-label]="'Synthesize ' + step.result.label"
+                          [disabled]="!stepPairs().get(step)?.length"
+                          [title]="stepPairs().get(step)?.length ? 'Confirm this synthesis' : 'Add valid ingredients to the paddock first'"
+                          (click)="openCompletion(step, synthesizeButton)">Synthesize</button>
+                      } @else { <span class="step-kind">Synthesize</span> }
+                      @if (step.parents.length === 4) { <span class="step-kind">Four grandparents</span> }
+                      @for (parent of step.parents; track $index; let first = $first) {
+                        @if (!first) { <span class="arrow">+</span> }
+                        <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: parent }" />
+                      }
                       <span class="arrow">=</span>
                       <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: step.result }" />
                       @for (note of step.notes; track $index) { <small class="step-note">{{ note }}</small> }
@@ -108,7 +144,8 @@
               <h5 class="plan-step-heading">Scouting for the incomplete plan</h5>
               <ul class="recipe-list">
                 @for (scout of grouped.remainingScouts; track $index) {
-                  <li class="recipe-row"><span class="step-kind step-kind--scout">Scout</span>
+                  <li class="recipe-row"><button class="step-kind step-kind--scout" type="button"
+                    [attr.aria-label]="'Scout ' + scout.result.label" (click)="addScoutedMonster(scout)">Scout</button>
                     <ng-container *ngTemplateOutlet="ingredient; context: { $implicit: scout.result }" /></li>
                 }
               </ul>
@@ -143,9 +180,63 @@
         }
       </article>
     }
-    <p class="guide-note">Plans follow recorded recipes and pick ingredients with a scoring heuristic. Family ingredients use the recorded rank exactly, and grandparent recipes need intermediate offspring. Check plus values, ranks, and in-game results; an incomplete plan does not prove the target is unobtainable.</p>
+    <p class="guide-note">Plans follow recorded recipes and pick ingredients with a scoring heuristic. Four-grandparent recipes list all four required monsters together; pair them in any order and synthesize their offspring. Check plus values, ranks, and in-game results; an incomplete plan does not prove the target is unobtainable.</p>
   </section>
 }
+
+<dialog #completionDialog class="completion-modal" [id]="game() + '-complete-dialog'" aria-modal="true"
+  [attr.aria-labelledby]="game() + '-complete-heading'" [attr.aria-describedby]="game() + '-complete-note'"
+  (keydown.escape)="cancelCompletion(); $event.preventDefault(); $event.stopPropagation()"
+  (cancel)="cancelCompletion(); $event.preventDefault()" (close)="resetCompletion()">
+  @if (completion(); as pending) {
+    <h3 [id]="game() + '-complete-heading'">{{ pending.mode === 'suggest' ? 'Switch synthesis for' : 'Synthesize' }} {{ pending.step.result.label }}</h3>
+    <div class="completion-content">
+      <p [id]="game() + '-complete-note'">
+        @if (pending.mode === 'suggest') { Choose ingredients for this step. Applying the pair updates the guide and resource usage without changing the paddock. }
+        @else { Check the paddock copies actually used. Confirming removes only those copies, adds {{ pending.step.result.label }}, and updates your plan. }
+      </p>
+      @if (pending.step.parents.length === 4 && pending.mode === 'complete') {
+        <p class="muted">Select the four original grandparents, in any order, after completing their two-generation synthesis in-game.</p>
+      }
+      @for (note of pending.step.notes; track $index) { <p class="muted">{{ note }}</p> }
+      <p class="muted">Selected {{ selectedCopies().size }}/{{ pending.step.parents.length }}. Uncheck a monster to see compatible alternatives.</p>
+      @if (suggestedCompletionCopies().length) {
+        <fieldset class="completion-copies">
+          <legend>{{ pending.step.parents.length === 4 ? 'Suggested grandparents' : 'Suggested pair' }}</legend>
+          @for (copy of suggestedCompletionCopies(); track copy.index) {
+            <ng-container *ngTemplateOutlet="completionCopy; context: { $implicit: copy }" />
+          }
+        </fieldset>
+      }
+      @if (alternativeCompletionCopies().length) {
+        <fieldset class="completion-copies">
+          <legend>{{ selectedCopies().size === pending.step.parents.length ? 'Selected ingredients' : 'Other compatible ingredients' }}</legend>
+          @for (copy of alternativeCompletionCopies(); track copy.index) {
+            <ng-container *ngTemplateOutlet="completionCopy; context: { $implicit: copy }" />
+          }
+        </fieldset>
+      }
+      @if (!completionCopies().length) { <p class="muted">Add the ingredients to your paddock before completing this step.</p> }
+      @if (completionError() || completionValidation()) {
+        <p class="alert" role="alert">{{ completionError() || completionValidation() }}</p>
+      }
+    </div>
+    <div class="completion-actions">
+      <button class="button button--secondary" type="button" (click)="cancelCompletion()">Cancel</button>
+      <button class="button button--primary" type="button" [disabled]="!!completionValidation()" (click)="confirmCompletion()">
+        {{ pending.mode === 'suggest' ? 'Use suggested pair' : 'Confirm completion' }}
+      </button>
+    </div>
+  }
+</dialog>
+
+<ng-template #completionCopy let-copy>
+  <label>
+    <input type="checkbox" [id]="game() + '-complete-copy-' + copy.index" [checked]="selectedCopies().has(copy.index)"
+      (change)="toggleCompletionMonster(copy.index)">
+    <span>{{ name(copy.id) }} <small>Rank {{ monstersById().get(copy.id)?.rank }} &middot; paddock copy {{ copy.index + 1 }}</small></span>
+  </label>
+</ng-template>
 
 <ng-template #ingredient let-item>
   @if (item.monsterId !== null) {

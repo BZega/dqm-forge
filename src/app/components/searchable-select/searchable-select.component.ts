@@ -1,4 +1,4 @@
-import { Component, computed, effect, ElementRef, input, model, signal, untracked, viewChildren } from '@angular/core';
+import { Component, computed, effect, ElementRef, input, model, output, signal, untracked, viewChildren } from '@angular/core';
 
 export interface SearchOption<T> {
   value: T;
@@ -17,6 +17,8 @@ export class SearchableSelectComponent<T extends string | number | null> {
   readonly disabled = input(false);
   readonly emptyValue = input<T>();
   readonly value = model.required<T>();
+  readonly clearOnSelect = input(false);
+  readonly selected = output<T>();
 
   readonly text = signal('');
   readonly query = signal('');
@@ -69,6 +71,12 @@ export class SearchableSelectComponent<T extends string | number | null> {
   choose(option: SearchOption<T>): void {
     this.value.set(option.value);
     this.close();
+    const empty = this.emptyValue();
+    if (this.clearOnSelect() && empty !== undefined) {
+      this.value.set(empty);
+      this.text.set('');
+    }
+    this.selected.emit(option.value);
   }
 
   close(): void {

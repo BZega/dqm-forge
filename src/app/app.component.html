@@ -58,6 +58,14 @@
     <app-max-stats id="monster-finder" [hidden]="activeView !== 'monster-finder'" />
     <app-synthesis-path id="dark-prince-path" [hidden]="activeView !== 'dark-prince-path'" [monsters]="monsters" game="dqm3"
       (lookup)="openResource('dqm3', { kind: 'monster', id: $event })" />
+    @defer (when activeView === 'dqm3-team') {
+      <app-synthesis-planner id="dqm3-team" [hidden]="activeView !== 'dqm3-team' || !dqm3Loaded" [monsters]="monsters" game="dqm3"
+        (lookup)="openResource('dqm3', { kind: 'monster', id: $event })" />
+    } @placeholder {
+      @if (activeView === 'dqm3-team') { <p class="data-note" role="status">Loading team planner...</p> }
+    } @error {
+      @if (activeView === 'dqm3-team') { <p class="alert" role="alert">Unable to load the team planner. Reload the page to try again.</p> }
+    }
 
     <app-monster-lookup id="dwm2-lookup" [hidden]="activeView !== 'dwm2-lookup'" (navigate)="openResource('dwm2', $event)" />
     <app-classic-skill-library id="dwm2-skills" [hidden]="activeView !== 'dwm2-skills'" [monsters]="dwm2Monsters" idPrefix="dwm2"
@@ -94,8 +102,14 @@
           [talents]="data.talents" [traits]="data.traits" [talentProgressions]="data.talentProgressions" />
         <app-synthesis-path id="dqm4-paths" [hidden]="activeView !== 'dqm4-paths'" [monsters]="data.monsters" game="dqm4"
           (lookup)="openResource('dqm4', { kind: 'monster', id: $event })" />
-        <app-synthesis-planner id="dqm4-team" [hidden]="activeView !== 'dqm4-team'" [monsters]="data.monsters" game="dqm4"
-          (lookup)="openResource('dqm4', { kind: 'monster', id: $event })" />
+        @defer (when activeView === 'dqm4-team') {
+          <app-synthesis-planner id="dqm4-team" [hidden]="activeView !== 'dqm4-team'" [monsters]="data.monsters" game="dqm4"
+            (lookup)="openResource('dqm4', { kind: 'monster', id: $event })" />
+        } @placeholder {
+          @if (activeView === 'dqm4-team') { <p class="data-note" role="status">Loading team planner...</p> }
+        } @error {
+          @if (activeView === 'dqm4-team') { <p class="alert" role="alert">Unable to load the team planner. Reload the page to try again.</p> }
+        }
       }
       <app-personality-chart id="dqm4-personalities" [hidden]="activeView !== 'dqm4-personalities'" />
     </div>

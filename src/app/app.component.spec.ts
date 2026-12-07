@@ -13,6 +13,7 @@ describe('AppComponent', () => {
     await new Promise(resolve => setTimeout(resolve, 0));
     window.history.replaceState(null, '', window.location.pathname);
     window.localStorage?.removeItem('dqm-forge:dwm2:paddock');
+    window.localStorage?.removeItem('dqm-forge:dqm3:paddock');
     window.localStorage?.removeItem('dqm-forge:dqm4:paddock');
   });
 
@@ -52,6 +53,37 @@ describe('AppComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     expect(team.availableMonsters).toEqual(['Slime']);
+  });
+
+  it('opens the DQM3 team planner from navigation and retains its targets when switching tools', async () => {
+    window.history.replaceState(null, '', '#dqm3-team');
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(fixture.componentInstance.dqm3Loaded).toBe(true));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const page = fixture.nativeElement.querySelector('#dqm3-team') as HTMLElement;
+    expect(page.hidden).toBe(false);
+    expect(page.textContent).toContain('UP TO 8 TARGETS');
+    expect(fixture.nativeElement.querySelector('a[href="#dqm3-team"][aria-current="page"]')).not.toBeNull();
+    const target = page.querySelector('#dqm3-planner-target') as HTMLInputElement;
+    const name = fixture.componentInstance.monsters[0].name;
+    target.value = name;
+    target.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    expect(page.querySelector('.chips')!.textContent).toContain(name);
+    fixture.nativeElement.querySelector('a[href="#dark-prince-path"]').click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(page.hidden).toBe(true);
+    fixture.nativeElement.querySelector('a[href="#dqm3-team"]').click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(page.hidden).toBe(false);
+    expect(page.querySelector('.chips')!.textContent).toContain(name);
   });
 
   it('switches games, loads their libraries, and retains DWM2 state', async () => {
@@ -197,6 +229,8 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     await vi.waitFor(() => expect(fixture.componentInstance.dqm4Data).toBeDefined());
+    fixture.detectChanges();
+    await fixture.whenStable();
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     const monsters = fixture.componentInstance.dqm4Data!.monsters;

@@ -1,0 +1,17 @@
+.curtain-tabs, .curtain-close { display: none; }
+.curtain-layout .team-grid { margin-top: 0; }
+.curtain-layout .curtain-tabs { display: block; }
+.curtain-tab { position: fixed; top: 45%; z-index: 25; padding: 16px 10px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--accent); font-weight: 800; writing-mode: vertical-rl; }
+.curtain-tab--left { left: 0; border-radius: 0 10px 10px 0; }
+.curtain-tab--right { right: 0; border-radius: 10px 0 0 10px; }
+.curtain-tab--left.curtain-tab--open { left: min(360px, calc(100vw - 60px)); }
+.curtain-tab--right.curtain-tab--open { right: min(360px, calc(100vw - 60px)); }
+.curtain-layout .selection-card { position: fixed; top: 0; bottom: 0; z-index: 30; display: flex; flex-direction: column; width: min(360px, calc(100vw - 60px)); border-radius: 0; box-shadow: 0 0 35px #0006; visibility: hidden; transition: transform .22s ease, visibility .22s; }
+.curtain-layout .curtain-panel--left { left: 0; transform: translateX(-100%); }
+.curtain-layout .curtain-panel--right { right: 0; transform: translateX(100%); }
+.curtain-layout .selection-card.curtain-open { transform: translateX(0); visibility: visible; }
+.curtain-layout .selection-heading, .curtain-layout .add-row, .curtain-layout .field { flex-shrink: 0; }
+.curtain-layout .paddock-scroll { flex: 1; min-height: 0; max-height: none; }
+.curtain-layout .curtain-panel--right > .chips { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.curtain-layout .curtain-close { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; padding: 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-3); color: var(--text); font-size: 1.1rem; }
+@media (prefers-reduced-motion: reduce) { .curtain-layout .selection-card { transition: none; } }
