@@ -77,6 +77,11 @@
             <button class="row-button" type="button">{{ talent.name }}</button>
             @if (talent.isEggOnly) { <span class="pill">Egg only</span> }
             <span class="cell-description">{{ preview(talent) || 'No unlocks recorded.' }}</span>
+            @if (evolutionResults().get(talent.id); as results) {
+              <span class="cell-description">Evolves into:
+                @for (result of results; track result.id; let last = $last) { {{ result.name }}@if (!last) {,} }
+              </span>
+            }
           </td>
           <td class="numeric">{{ count(talent, false) }}</td>
           <td class="numeric">{{ count(talent, true) }}</td>
@@ -97,6 +102,30 @@
       <span class="pill">{{ count(talent, true) }} traits</span>
       @if (talent.isEggOnly) { <span class="pill">Egg only</span> }
     </div>
+    <section class="drawer-section talent-evolution">
+      <h4>Talent evolution</h4>
+      @if (evolvesFrom().length || evolvesInto().length) {
+        <p class="muted">Invest the listed TP in each required talent, in total across the two parents. Then synthesize and choose the evolved talent for the offspring. Leveling alone does not evolve it.</p>
+        @for (section of evolutionSections(); track section.heading) {
+          @if (section.recipes.length) {
+            <h5>{{ section.heading }}</h5>
+            <ul class="link-list">
+              @for (recipe of section.recipes; track $index) {
+                <li>
+                  @for (required of recipe.requirements; track required.id; let first = $first) {
+                    @if (!first) { <span class="meta"> + </span> }
+                    <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'talent', id: required.id })">{{ required.name }}</button>
+                    <span class="meta"> ({{ maxTp(required) }} TP)</span>
+                  }
+                  <span class="meta"> &rarr; </span>
+                  <button class="monster-link" type="button" (click)="navigate.emit({ kind: 'talent', id: recipe.result.id })">{{ recipe.result.name }}</button>
+                </li>
+              }
+            </ul>
+          }
+        }
+      } @else { <p class="muted">No evolution recipes recorded for this talent.</p> }
+    </section>
     <section class="drawer-section">
       <h4>Unlocks by talent points <span class="count">{{ talent.unlocks.length }}</span></h4>
       <ul class="link-list">

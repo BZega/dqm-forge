@@ -50,6 +50,40 @@ describe('DQM4 plus-value input', () => {
     fixture.detectChanges();
   };
 
+  it('shows family boosts and signed personality effects before selection and keeps their original values', async () => {
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    for (const id of ['dqm4-parent-0', 'dqm4-grandparent-0']) {
+      const select = root.querySelector<HTMLSelectElement>(`#${id}`)!;
+      expect(select.options[0].textContent).toBe('Unknown / none');
+      expect(select.options[1].textContent).toBe('Slime (HP, AGI, WIS)');
+      expect(select.options[8].textContent).toBe('??? (HP, ATK, WIS)');
+      select.value = select.options[8].value;
+      select.dispatchEvent(new Event('change'));
+    }
+    const input = root.querySelector<HTMLInputElement>('#dqm4-personality')!;
+    expect(input.value).toBe('Professional (No change)');
+    input.dispatchEvent(new Event('focus'));
+    fixture.detectChanges();
+    const labels = Array.from(root.querySelectorAll('[role="option"]')).map(option => option.textContent);
+    expect(labels).toContain('Drudge (++HP, -MP, -AGI)');
+    expect(labels).toContain('Daredevil (+ATK, -DEF, +AGI, -WIS)');
+    input.value = 'Drudge';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    fixture.detectChanges();
+    expect(input.value).toBe('Drudge (++HP, -MP, -AGI)');
+    const component = fixture.componentInstance;
+    expect(component.options.personality).toBe('Drudge');
+    expect(component.options.parents).toEqual([8, 0]);
+    expect(component.options.grandparents).toEqual([8, 0, 0, 0]);
+    expect(component.personalityChanges.map(change => change.value)).toEqual([200, -100, 0, 0, -100, 0]);
+    component.calculate();
+    expect(component.result).toEqual(calculateDqm4MaxStats(find('Slime'), component.options));
+  });
+
   it('defaults to the selected rank maximum and resets it when choosing another monster', () => {
     expect(plus.value).toBe('3');
     expect(plus.max).toBe('3');
@@ -137,6 +171,43 @@ describe('DQM4 plus-value input', () => {
     expect(fixture.componentInstance.preview).toBeUndefined();
     expect(fixture.nativeElement.querySelector('.alert').textContent).toContain('0 to 85');
     expect(fixture.nativeElement.querySelector('.stat-grid')).toBeNull();
+  });
+
+  it('previews cumulative max-point talent bonuses in options and preserves point-dependent calculation', async () => {
+    await fixture.whenStable();
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const input = root.querySelector<HTMLInputElement>('#dqm4-talent-0')!;
+    input.dispatchEvent(new Event('focus'));
+    fixture.detectChanges();
+    const labels = Array.from(root.querySelectorAll('[role="option"]')).map(option => option.textContent);
+    expect(labels).toContain('Agility Booster I (+12 HP, +32 AGI)');
+    expect(labels).toContain('Wisdom Booster IV (+400 WIS)');
+    expect(labels).toContain('None');
+    expect(labels.some(label => label?.includes('(No stat boosts)'))).toBe(true);
+    input.value = 'Agility Booster I';
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    fixture.detectChanges();
+    expect(input.value).toBe('Agility Booster I (+12 HP, +32 AGI)');
+    const component = fixture.componentInstance;
+    expect(component.talentSlots[0]).toEqual({ talentId: 64, points: 85 });
+    expect(component.preview!.talentBonuses).toMatchObject({ hp: 12, agility: 32 });
+    const points = root.querySelector<HTMLInputElement>('#dqm4-talent-points-0')!;
+    points.value = '10';
+    points.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(component.preview!.talentBonuses).toMatchObject({ hp: 4, agility: 4 });
+    expect(input.value).toBe('Agility Booster I (+12 HP, +32 AGI)');
+  });
+
+  it('reports unresolved talent bonus data rather than advertising zero boosts', () => {
+    fixture.componentRef.setInput('traits', []);
+    fixture.detectChanges();
+    expect(fixture.componentInstance.talentOptionsError).toContain('Missing trait');
+    expect(fixture.nativeElement.querySelector('[role="alert"]').textContent).toContain('Missing trait');
+    expect(fixture.componentInstance.talentOptions).toEqual([{ value: null, label: 'None' }]);
   });
 
   it('opens a read-only modal with a family map and percentage multipliers, and closes on navigation', () => {

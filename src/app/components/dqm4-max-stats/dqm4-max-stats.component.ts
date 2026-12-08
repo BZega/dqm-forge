@@ -2,7 +2,7 @@ import { Component, ElementRef, HostListener, Input, OnChanges, viewChild } from
 import { DecimalPipe, PercentPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ModernMonster, Talent, Trait } from '../../data/dark-prince';
-import { familyStatBonuses, StatName, statNames } from '../max-stats/max-stats';
+import { familyStatBonuses, familyStatLabels, StatName, statLabels, statNames } from '../max-stats/max-stats';
 import { SearchableSelectComponent, SearchOption } from '../searchable-select/searchable-select.component';
 import { calculateDqm4StatBreakdown, calculateTalentBonuses, Dqm4StatBreakdown, Dqm4StatOptions, personalities,
   Personality, rankPlusCaps, StatCaps, StatValues, TalentSelection, TalentStatProgression } from './dqm4-max-stats';
@@ -42,14 +42,24 @@ export class Dqm4MaxStatsComponent implements OnChanges {
   @Input({ required: true }) talentProgressions: TalentStatProgression[] = [];
   readonly statNames = statNames;
   readonly families = ['Unknown / none', 'Slime', 'Dragon', 'Nature', 'Beast', 'Material', 'Demon', 'Undead', '???'];
+  readonly familyOptions = this.families.map((name, value) => ({
+    value, label: familyStatLabels[value] ? `${name} (${familyStatLabels[value]})` : name,
+  }));
   readonly personalities = Object.keys(personalities) as Personality[];
-  readonly personalityOptions = this.personalities.map(personality => ({ value: personality, label: personality }));
-  readonly statLabels: Record<StatName, string> = { hp: 'HP', mp: 'MP', attack: 'ATK', defense: 'DEF', agility: 'AGI', wisdom: 'WIS' };
+  readonly statLabels = statLabels;
+  readonly personalityOptions = this.personalities.map(personality => {
+    const changes = statNames.flatMap((stat, index) => {
+      const value = personalities[personality][index];
+      return value === 0 ? [] : [`${(value > 0 ? '+' : '-').repeat(Math.abs(value))}${statLabels[stat]}`];
+    });
+    return { value: personality, label: `${personality} (${changes.join(', ') || 'No change'})` };
+  });
   readonly familyBoostMap = familyStatBonuses.map((stats, family) => ({
     family, name: this.families[family], stats: stats.map(stat => this.statLabels[stat]),
   }));
   monsterOptions: SearchOption<number | null>[] = [];
   talentOptions: SearchOption<number | null>[] = [];
+  talentOptionsError = '';
   talentSlots: [TalentSelection, TalentSelection, TalentSelection] = [
     { talentId: null, points: 0 }, { talentId: null, points: 0 }, { talentId: null, points: 0 },
   ];
@@ -81,10 +91,21 @@ export class Dqm4MaxStatsComponent implements OnChanges {
       { value: null, label: '' },
       ...[...this.monsters].sort((a, b) => a.name.localeCompare(b.name)).map(monster => ({ value: monster.id, label: monster.name })),
     ];
-    this.talentOptions = [
-      { value: null, label: 'None' },
-      ...[...this.talents].sort((a, b) => a.name.localeCompare(b.name)).map(talent => ({ value: talent.id, label: talent.name })),
-    ];
+    this.talentOptions = [{ value: null, label: 'None' }];
+    this.talentOptionsError = '';
+    try {
+      const options = [...this.talents].sort((a, b) => a.name.localeCompare(b.name)).map(talent => {
+        const points = this.talentMaxPoints(talent.id);
+        if (points === undefined) throw new Error(`No point data for talent #${talent.id}.`);
+        const bonuses = calculateTalentBonuses([{ talentId: talent.id, points }], this.talentProgressions, this.traits);
+        const changes = statNames.filter(stat => bonuses[stat] !== 0)
+          .map(stat => `${bonuses[stat] > 0 ? '+' : ''}${bonuses[stat]} ${statLabels[stat]}`);
+        return { value: talent.id, label: `${talent.name} (${changes.join(', ') || 'No stat boosts'})` };
+      });
+      this.talentOptions.push(...options);
+    } catch (error) {
+      this.talentOptionsError = error instanceof Error ? error.message : 'Unable to load talent stat bonuses.';
+    }
     this.clearResult();
   }
 

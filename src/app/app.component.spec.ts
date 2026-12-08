@@ -292,6 +292,41 @@ describe('AppComponent', () => {
     window.history.replaceState(null, '', window.location.pathname);
   });
 
+  it.each(['dqm3', 'dqm4'] as const)('looks up %s talent evolutions, requirements, combinations, and panel history', async game => {
+    window.history.replaceState(null, '', `#${game}-talents`);
+    await TestBed.configureTestingModule({ imports: [AppComponent] }).compileComponents();
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    await vi.waitFor(() => expect(game === 'dqm3' ? fixture.componentInstance.dqm3Loaded : fixture.componentInstance.dqm4Data).toBeTruthy());
+    fixture.detectChanges();
+    const page = fixture.nativeElement.querySelector(`#${game}-talents`) as HTMLElement;
+    const search = page.querySelector<HTMLInputElement>('input[type="search"]')!;
+    search.value = 'Sizz Afficionado';
+    search.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(page.querySelector('tbody')!.textContent).toContain('Evolves into:');
+    expect(page.querySelector('tbody')!.textContent).toContain('Sizz Virtuoso');
+    page.querySelector<HTMLButtonElement>('.row-button')!.click();
+    fixture.detectChanges();
+    const evolution = () => document.querySelector<HTMLElement>('.talent-evolution')!;
+    expect(evolution().textContent).toContain('100 TP');
+    expect(evolution().textContent).toContain('Then synthesize');
+    expect(evolution().textContent).toContain('Evolves into');
+    Array.from(evolution().querySelectorAll<HTMLButtonElement>('button')).find(button => button.textContent === 'Sizz Virtuoso')!.click();
+    fixture.detectChanges();
+    expect(document.querySelector('app-detail-drawer h3')!.textContent).toContain('Sizz Virtuoso');
+    expect(evolution().textContent).toContain('Evolves from');
+    expect(evolution().textContent).toContain('Sizz Afficionado');
+    const combinations = Array.from(evolution().querySelectorAll('li')).filter(row => row.textContent?.includes('Polariser'));
+    expect(combinations).toHaveLength(4);
+    expect(combinations.every(row => (row.textContent?.match(/150 TP/g) ?? []).length === 2)).toBe(true);
+    document.querySelector<HTMLButtonElement>('.drawer-back')!.click();
+    fixture.detectChanges();
+    expect(document.querySelector('app-detail-drawer h3')!.textContent).toContain('Sizz Afficionado');
+    expect(fixture.componentInstance.activeView).toBe(`${game}-talents`);
+    window.history.replaceState(null, '', window.location.pathname);
+  });
+
   it.each([['dqm3', '#dqm3-talents'], ['dqm4', '#dqm4-talents']] as const)(
     'opens %s talent unlocks, swaps to a linked skill in place, and goes back', async (game, talentsPage) => {
       window.history.replaceState(null, '', talentsPage);

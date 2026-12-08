@@ -1,8 +1,33 @@
+import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import { calculateMaxStats, monsters, statNames } from './max-stats';
+import { MaxStatsComponent } from './max-stats.component';
 
 describe('max stats', () => {
   const slime = monsters[0];
+  it('previews family boosts in parent and grandparent choices without changing calculation values', async () => {
+    const fixture = TestBed.createComponent(MaxStatsComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const root: HTMLElement = fixture.nativeElement;
+    for (const id of ['parent-0', 'grandparent-0']) {
+      const select = root.querySelector<HTMLSelectElement>(`#${id}`)!;
+      expect(select.options[0].textContent).toBe('None');
+      expect(select.options[1].textContent).toBe('Slime (HP, AGI, WIS)');
+      expect(select.options[8].textContent).toBe('Boss (HP, ATK, WIS)');
+      select.value = select.options[1].value;
+      select.dispatchEvent(new Event('change'));
+    }
+    fixture.detectChanges();
+    const component = fixture.componentInstance;
+    expect(component.parents).toEqual([1, 0]);
+    expect(component.grandparents).toEqual([1, 0, 0, 0]);
+    component.calculate();
+    expect(component.result!.maxStat).toEqual(
+      calculateMaxStats(slime, [1, 0], [10, 10], [1, 0, 0, 0], 50).maxStat);
+    expect(root.querySelector('.profile-name .tag')!.textContent).toBe('Slime');
+  });
+
   it('includes the full Dark Prince roster with unique IDs and complete stats', () => {
     expect(monsters).toHaveLength(526);
     expect(new Set(monsters.map(monster => monster.id)).size).toBe(monsters.length);

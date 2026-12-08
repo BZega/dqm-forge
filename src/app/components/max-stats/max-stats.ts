@@ -18,6 +18,8 @@ export const familyStatBonuses: StatName[][] = [
   ['mp', 'defense', 'agility'], ['attack', 'defense', 'wisdom'], ['mp', 'attack', 'defense'],
   ['hp', 'mp', 'agility'], ['hp', 'attack', 'wisdom'],
 ];
+export const statLabels: Record<StatName, string> = { hp: 'HP', mp: 'MP', attack: 'ATK', defense: 'DEF', agility: 'AGI', wisdom: 'WIS' };
+export const familyStatLabels = familyStatBonuses.map(stats => stats.map(stat => statLabels[stat]).join(', '));
 
 export function calculateMaxStats(
   monster: Monster,

@@ -12,6 +12,11 @@ type UnlockKind = 'skill' | 'stat' | 'trait';
 const statNames = ['hp', 'mp', 'attack', 'defense', 'agility', 'wisdom'] as const;
 const statLabels = { hp: 'HP', mp: 'MP', attack: 'ATK', defense: 'DEF', agility: 'AGI', wisdom: 'WIS' } as const;
 
+interface TalentEvolution {
+  result: Talent;
+  requirements: Talent[];
+}
+
 @Component({
   selector: 'app-talent-library',
   imports: [FormsModule, DetailDrawerComponent, SearchableSelectComponent],
@@ -82,6 +87,30 @@ export class TalentLibraryComponent {
   });
 
   readonly selected = computed(() => this.talents().find(talent => talent.id === this.selectedId()));
+  readonly evolutionRecipes = computed<TalentEvolution[]>(() => {
+    const byId = new Map(this.talents().map(talent => [talent.id, talent]));
+    return this.talents().flatMap(result => (result.evolvesFrom ?? []).map(ids => ({
+      result, requirements: ids.map(id => byId.get(id)!),
+    })));
+  });
+  readonly evolvesFrom = computed(() => this.evolutionRecipes().filter(recipe => recipe.result.id === this.selectedId()));
+  readonly evolvesInto = computed(() => this.evolutionRecipes().filter(recipe =>
+    recipe.requirements.some(talent => talent.id === this.selectedId())));
+  readonly evolutionSections = computed(() => [
+    { heading: 'Evolves from', recipes: this.evolvesFrom() },
+    { heading: 'Evolves into', recipes: this.evolvesInto() },
+  ]);
+  readonly evolutionResults = computed(() => {
+    const results = new Map<number, Talent[]>();
+    for (const recipe of this.evolutionRecipes()) {
+      for (const requirement of recipe.requirements) {
+        const entries = results.get(requirement.id) ?? [];
+        if (!entries.some(talent => talent.id === recipe.result.id)) entries.push(recipe.result);
+        results.set(requirement.id, entries);
+      }
+    }
+    return results;
+  });
 
   open(id: number | string): boolean {
     if (!this.talents().some(talent => talent.id === Number(id))) return false;

@@ -17,7 +17,7 @@
         <div class="field">
           <label [for]="'parent-' + index">Parent {{ index + 1 }} family</label>
           <select class="control" [id]="'parent-' + index" [(ngModel)]="parents[index]" (ngModelChange)="result = undefined">
-            @for (family of families; track $index) { <option [ngValue]="$index">{{ family }}</option> }
+            @for (family of familyOptions; track family.value) { <option [ngValue]="family.value">{{ family.label }}</option> }
           </select>
         </div>
         <div class="field">
@@ -33,7 +33,7 @@
         <div class="field">
           <label [for]="'grandparent-' + index">Grandparent {{ index + 1 }}</label>
           <select class="control" [id]="'grandparent-' + index" [(ngModel)]="grandparents[index]" (ngModelChange)="result = undefined">
-            @for (family of families; track $index) { <option [ngValue]="$index">{{ family }}</option> }
+            @for (family of familyOptions; track family.value) { <option [ngValue]="family.value">{{ family.label }}</option> }
           </select>
         </div>
       }

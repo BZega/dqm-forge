@@ -31,6 +31,7 @@ export interface Talent {
   name: string;
   isEggOnly: boolean;
   unlocks: TalentUnlock[];
+  evolvesFrom?: number[][];
 }
 
 export interface TalentUnlock {

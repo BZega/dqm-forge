@@ -1,10 +1,41 @@
 import { describe, expect, it } from 'vitest';
 import { monsters } from '../components/max-stats/max-stats';
-import { BreedingIngredient } from './dark-prince';
+import { BreedingIngredient, Talent } from './dark-prince';
+import dqm4Talents from './dqm4-talents.json';
 import talents from './talents.json';
 import traits from './traits.json';
 
 describe('Dark Prince data', () => {
+  it.each([
+    ['DQM3', talents, 68], ['DQM4', dqm4Talents, 76],
+  ] as const)('resolves %s evolution recipes with valid per-game TP thresholds', (_game, data, expectedRecipes) => {
+    const records: readonly Talent[] = data;
+    const byId = new Map(records.map(talent => [talent.id, talent]));
+    let recipeCount = 0;
+    for (const result of records) {
+      const seen = new Set<string>();
+      for (const ids of result.evolvesFrom ?? []) {
+        recipeCount++;
+        expect(ids.length).toBeGreaterThan(0);
+        const key = [...ids].sort((a, b) => a - b).join(',');
+        expect(seen.has(key)).toBe(false);
+        seen.add(key);
+        for (const id of ids) {
+          expect(id).not.toBe(result.id);
+          const requirement = byId.get(id);
+          expect(requirement).toBeDefined();
+          expect(Math.max(...requirement!.unlocks.map(unlock => unlock.tpCost))).toBeGreaterThan(0);
+        }
+      }
+    }
+    expect(recipeCount).toBe(expectedRecipes);
+    const sizz = records.find(talent => talent.name === 'Sizz Afficionado')!;
+    expect(records.find(talent => talent.name === 'Sizz Virtuoso')!.evolvesFrom).toEqual([[sizz.id]]);
+    expect(Math.max(...sizz.unlocks.map(unlock => unlock.tpCost))).toBe(100);
+    const minorMage = records.find(talent => talent.name === 'Muddlemage');
+    expect(!!minorMage?.evolvesFrom?.length).toBe(_game === 'DQM4');
+  });
+
   it('resolves all imported monster, talent and trait references', () => {
     const monsterIds = new Set(monsters.map(monster => monster.id));
     const talentIds = new Set(talents.map(talent => talent.id));

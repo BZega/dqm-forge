@@ -91,6 +91,11 @@
         "tpCost": 150,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        1
+      ]
     ]
   },
   {
@@ -185,6 +190,11 @@
         "tpCost": 150,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        3
+      ]
     ]
   },
   {
@@ -279,6 +289,11 @@
         "tpCost": 150,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        5
+      ]
     ]
   },
   {
@@ -373,6 +388,11 @@
         "tpCost": 150,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        7
+      ]
     ]
   },
   {
@@ -467,6 +487,11 @@
         "tpCost": 150,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        9
+      ]
     ]
   },
   {
@@ -561,6 +586,11 @@
         "tpCost": 150,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        11
+      ]
     ]
   },
   {
@@ -655,6 +685,11 @@
         "tpCost": 150,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        13
+      ]
     ]
   },
   {
@@ -749,6 +784,11 @@
         "tpCost": 150,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        15
+      ]
     ]
   },
   {
@@ -843,6 +883,11 @@
         "tpCost": 150,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        17
+      ]
     ]
   },
   {
@@ -994,6 +1039,11 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        20
+      ]
     ]
   },
   {
@@ -2761,6 +2811,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        56
+      ]
     ]
   },
   {
@@ -2860,6 +2915,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        58
+      ]
     ]
   },
   {
@@ -2954,6 +3014,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        60
+      ]
     ]
   },
   {
@@ -3048,6 +3113,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        62
+      ]
     ]
   },
   {
@@ -3142,6 +3212,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        64
+      ]
     ]
   },
   {
@@ -3236,6 +3311,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        66
+      ]
     ]
   },
   {
@@ -4374,6 +4454,12 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        33,
+        34
+      ]
     ]
   },
   {
@@ -4431,6 +4517,48 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        6,
+        12
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        14,
+        16
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        16,
+        4
+      ]
     ]
   },
   {
@@ -4488,6 +4616,32 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        8,
+        10
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        18
+      ],
+      [
+        2,
+        18
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        18,
+        10
+      ]
     ]
   },
   {
@@ -4540,6 +4694,12 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        92,
+        93
+      ]
     ]
   },
   {
@@ -4869,6 +5029,12 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        35,
+        87
+      ]
     ]
   },
   {
@@ -4926,6 +5092,32 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        129,
+        91
+      ],
+      [
+        129,
+        103
+      ],
+      [
+        129,
+        130
+      ],
+      [
+        91,
+        103
+      ],
+      [
+        91,
+        130
+      ],
+      [
+        103,
+        130
+      ]
     ]
   },
   {
@@ -4983,6 +5175,11 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        19
+      ]
     ]
   },
   {
@@ -5426,6 +5623,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        57
+      ]
     ]
   },
   {
@@ -5483,6 +5685,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        114
+      ]
     ]
   },
   {
@@ -5540,6 +5747,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        59
+      ]
     ]
   },
   {
@@ -5597,6 +5809,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        116
+      ]
     ]
   },
   {
@@ -5654,6 +5871,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        61
+      ]
     ]
   },
   {
@@ -5711,6 +5933,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        118
+      ]
     ]
   },
   {
@@ -5768,6 +5995,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        63
+      ]
     ]
   },
   {
@@ -5825,6 +6057,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        120
+      ]
     ]
   },
   {
@@ -5882,6 +6119,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        65
+      ]
     ]
   },
   {
@@ -5939,6 +6181,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        122
+      ]
     ]
   },
   {
@@ -5996,6 +6243,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        67
+      ]
     ]
   },
   {
@@ -6053,6 +6305,11 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        124
+      ]
     ]
   },
   {
@@ -6110,6 +6367,11 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        110
+      ]
     ]
   },
   {
@@ -6167,6 +6429,20 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        21,
+        105
+      ],
+      [
+        21,
+        126
+      ],
+      [
+        105,
+        126
+      ]
     ]
   },
   {
@@ -6214,6 +6490,12 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        33,
+        87
+      ]
     ]
   },
   {
@@ -6261,6 +6543,12 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        35,
+        34
+      ]
     ]
   },
   {
@@ -6318,6 +6606,12 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        74,
+        75
+      ]
     ]
   },
   {
@@ -6375,6 +6669,12 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        71,
+        72
+      ]
     ]
   },
   {
@@ -6432,6 +6732,12 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        76,
+        75
+      ]
     ]
   },
   {
@@ -6489,6 +6795,12 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        70,
+        72
+      ]
     ]
   },
   {
@@ -6546,6 +6858,12 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        71,
+        68
+      ]
     ]
   },
   {
@@ -6603,6 +6921,12 @@
         "tpCost": 200,
         "isTrait": true
       }
+    ],
+    "evolvesFrom": [
+      [
+        73,
+        69
+      ]
     ]
   },
   {
@@ -8704,6 +9028,16 @@
         "tpCost": 200,
         "isTrait": false
       }
+    ],
+    "evolvesFrom": [
+      [
+        154,
+        47
+      ],
+      [
+        154,
+        48
+      ]
     ]
   },
   {

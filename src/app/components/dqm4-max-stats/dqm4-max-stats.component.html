@@ -24,6 +24,7 @@
       <div class="field"><label for="dqm4-personality">Personality</label>
         <app-searchable-select inputId="dqm4-personality" [options]="personalityOptions"
           [(value)]="options.personality" (valueChange)="clearResult()" />
+        <small class="hint">+ = +100, ++ = +200, - = -100 stat cap.</small>
       </div>
     </div>
     <div class="personality-summary bonus-summary" aria-live="polite" aria-atomic="true">
@@ -48,7 +49,7 @@
       @for (index of [0, 1]; track index) {
         <div class="field"><label [for]="'dqm4-parent-' + index">Parent {{ index + 1 }}</label>
           <select class="control" [id]="'dqm4-parent-' + index" [(ngModel)]="options.parents[index]" (ngModelChange)="clearResult()">
-            @for (family of families; track $index) { <option [ngValue]="$index">{{ family }}</option> }
+            @for (family of familyOptions; track family.value) { <option [ngValue]="family.value">{{ family.label }}</option> }
           </select>
         </div>
       }
@@ -58,7 +59,7 @@
       @for (index of [0, 1, 2, 3]; track index) {
         <div class="field"><label [for]="'dqm4-grandparent-' + index">Grandparent {{ index + 1 }}</label>
           <select class="control" [id]="'dqm4-grandparent-' + index" [(ngModel)]="options.grandparents[index]" (ngModelChange)="clearResult()">
-            @for (family of families; track $index) { <option [ngValue]="$index">{{ family }}</option> }
+            @for (family of familyOptions; track family.value) { <option [ngValue]="family.value">{{ family.label }}</option> }
           </select>
         </div>
       }
@@ -66,7 +67,8 @@
     <p class="hint">Unknown families add no bonus. Four different known grandparent families add a bonus to every stat. View the stat breakdown for details.</p>
 
     <div class="group-heading"><span>04</span><h4>Talents</h4><small>UP TO THREE</small></div>
-    <p class="hint">Selected talents start at their maximum points. Adjust points to include only unlocked stat bonuses.</p>
+    <p class="hint">Talent options show total stat boosts at maximum points. Selected talents start at their maximum points. Adjust points to include only unlocked stat bonuses.</p>
+    @if (talentOptionsError) { <p class="alert" role="alert">{{ talentOptionsError }}</p> }
     <div class="talent-list">
       @for (slot of talentSlots; track $index; let index = $index) {
         <div class="talent-row">

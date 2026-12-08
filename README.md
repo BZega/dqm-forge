@@ -64,12 +64,18 @@ allowed, and edits above the maximum are clamped to that limit. Large size multi
 HP and MP by 1.5 and other stats by 1.1; the appropriate tactical action
 trait is selected from the monster's recorded small and large traits.
 Choose up to three talents; each defaults to its maximum points and can be
-adjusted. Stat bonuses from all unlocked talent traits are added automatically,
+adjusted. Talent options preview total bonuses at maximum points, such as
+`Agility Booster I (+12 HP, +32 AGI)`; talents without flat stat boosts are
+labelled accordingly. Stat bonuses from all unlocked talent traits are added automatically,
 including repeated unlocks. Enter equipment and other bonuses separately to
 avoid counting talent bonuses twice. The calculator does not validate whether
 the chosen talent combination is obtainable in-game. Unavailable base stats
 remain unavailable. Calculations are estimates based on currently
 documented mechanics and do not account for unverified global stat clamps.
+Both calculators' parent and grandparent family options list the boosted stats
+before selection, such as `Slime (HP, AGI, WIS)`. The DQM4 personality selector
+also previews cap changes, such as `Drudge (++HP, -MP, -AGI)`:
+`+` means +100, `++` means +200, and `-` means -100; unchanged stats are omitted.
 The selected personality's increases and decreases are shown immediately
 below the settings, with signed cap changes for all six stats (+100, +200,
 -100, or 0 for unchanged).
@@ -247,6 +253,22 @@ represent damage or healing and may depend on stats or other conditions;
 null means unavailable, not zero. Each source also has 24 attribute links to
 placeholder skill ID 0, which cannot be assigned to a specific skill. Source
 data, especially for DQM4, may be incomplete or unverified.
+
+Talent details show **Evolves from** and **Evolves into** recipes, with clickable
+talent links and the required TP for each ingredient. Invest the listed points
+across the two parents, then synthesize and choose the evolved talent for the
+offspring; leveling alone does not evolve it. Combination recipes require all
+listed talents, while separate rows are alternatives.
+
+The optional `evolvesFrom` arrays in each talent dataset list prerequisite talent
+IDs for alternative evolution recipes. These use each game's separately pinned
+`TalentSynthesis` and `TalentSynthesisTalent` tables from the sources above;
+TP thresholds use that game's maximum recorded unlock cost. DQM3 includes 68
+recipes (including the missing Woosh Afficionado upgrade verified against
+[Game8](https://game8.co/games/DQM-Dark-Prince/archives/437509)); DQM4 includes 76,
+including its new combinations. No recorded recipe does not prove a talent
+cannot evolve. Regenerate with `node scripts/import-talent-evolutions.mjs`
+(use Node's `--use-system-ca` option if required by the local certificate store).
 
 The [DWM dataset](src/app/data/dwm-monsters.json) contains 215 monsters and
 965 recipes from [kalynrobinson/dwm-database](https://github.com/kalynrobinson/dwm-database)

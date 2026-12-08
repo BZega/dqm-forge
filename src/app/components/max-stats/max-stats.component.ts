@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SearchableSelectComponent } from '../searchable-select/searchable-select.component';
-import { calculateMaxStats, Monster, monsters, statNames } from './max-stats';
+import { calculateMaxStats, familyStatLabels, Monster, monsters, statNames } from './max-stats';
 
 @Component({
   selector: 'app-max-stats',
@@ -16,6 +16,9 @@ export class MaxStatsComponent {
     ...[...monsters].sort((a, b) => a.name.localeCompare(b.name)).map(monster => ({ value: monster.name, label: monster.name })),
   ];
   readonly families = ['None', 'Slime', 'Dragon', 'Nature', 'Beast', 'Material', 'Demon', 'Undead', 'Boss'];
+  readonly familyOptions = this.families.map((name, value) => ({
+    value, label: familyStatLabels[value] ? `${name} (${familyStatLabels[value]})` : name,
+  }));
   readonly statNames = statNames;
   name = monsters[0].name;
   parents: [number, number] = [0, 0];
