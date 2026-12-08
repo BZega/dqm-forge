@@ -21,7 +21,7 @@
         <input #plusInput class="control" id="dqm4-plus" type="number" min="0" [max]="plusCap ?? null" step="1"
           [disabled]="plusCap === undefined" [value]="options.plus" (input)="setPlus(plusInput)">
       </div>
-      <div class="field"><label for="dqm4-personality">Personality</label>
+      <div class="field personality-field"><label for="dqm4-personality">Personality</label>
         <app-searchable-select inputId="dqm4-personality" [options]="personalityOptions"
           [(value)]="options.personality" (valueChange)="clearResult()" />
         <small class="hint">+ = +100, ++ = +200, - = -100 stat cap.</small>

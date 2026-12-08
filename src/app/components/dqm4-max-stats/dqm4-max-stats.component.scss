@@ -3,6 +3,7 @@
 .bonus-grid label { text-transform: uppercase; }
 .talent-list { display: grid; gap: 12px; }
 .talent-row { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 12px; }
+.personality-field { grid-column: 1 / -1; }
 .calculate-button { width: 100%; margin-top: 20px; }
 .profile-name { margin-top: 18px; }
 .bonus-summary { margin-top: 16px; padding: 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); }
